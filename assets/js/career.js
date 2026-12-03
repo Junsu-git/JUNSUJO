@@ -118,19 +118,21 @@
     if(!group)return;
     const category=categoryFor(group.category);
     const entries=archive.events.filter(event=>event.group===id);
-    const eventImages=entries.flatMap(entry=>{
-      if(Array.isArray(entry.images))return entry.images;
-      if(entry.image)return [{src:entry.image,title:`${entry.date.replaceAll('-','.')} · ${entry.title}`,alt:entry.imageAlt || `${entry.title} 증빙 자료`,caption:entry.imageCaption || entry.title}];
-      return [];
-    });
+    const getImgs=entry=>Array.isArray(entry.images)?entry.images:(entry.image?[{src:entry.image,alt:entry.imageAlt || `${entry.title} 증빙 자료`,caption:entry.imageCaption || entry.title}]:[]);
+    const hasInlineEvidence=entries.some(entry=>getImgs(entry).length>0);
     const groupImages=Array.isArray(group.images)?group.images:(group.image?[{src:group.image,alt:group.imageAlt || `${group.name} 증빙 자료`,caption:group.imageCaption || '활동 증빙 자료'}]:[]);
-    const images=eventImages.length?eventImages:groupImages;
-    const evidenceHTML=images.length?`<div class="evidence-section-bar"><span class="evidence-section-title">증빙 자료 · ${images.length}건</span><button class="evidence-expand-all" type="button" data-toggle-all-evidence aria-pressed="false">모아보기</button></div><div class="evidence-dropdown-list">${images.map((item,idx)=>{
-      const extra=Array.isArray(item.extraImages)?item.extraImages.map(sub=>`<img class="evidence-preview" src="${sub.src}" alt="${escape(sub.alt || `${group.name} 추가 자료`)}">`).join(''):'';
-      const pdfLink=item.pdf?`<p class="evidence-caption" style="margin-top:8px"><a class="career-button secondary" href="${item.pdf}" target="_blank" rel="noopener noreferrer">첨부 보고서 PDF 보기 ↗</a></p>`:'';
-      return `<details class="evidence-dropdown-card"><summary class="evidence-dropdown-trigger"><span class="evidence-dropdown-label">${escape(item.title || item.caption || `${group.name} 증빙 ${idx+1}`)}</span><svg class="evidence-dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="evidence-dropdown-body"><img class="evidence-preview" src="${item.src}" alt="${escape(item.alt || `${group.name} 증빙 자료`)}">${extra}${item.caption?`<p class="evidence-caption">${escape(item.caption)}</p>`:''}${pdfLink}</div></details>`;
-    }).join('')}</div>`:'';
-    $('#activity-dialog-content').innerHTML=`<div class="dialog-kicker"><span class="activity-icon ${group.category}">${icon(category.icon)}</span><span>${category.label} · 전체 일정 ${entries.length}건</span></div><h2 id="activity-dialog-title">${escape(group.name)}</h2><p class="dialog-note">${escape(group.note)}</p>${group.context?`<p class="dialog-context">${escape(group.context)}</p>`:''}<ol class="dialog-events">${entries.map(event=>`<li class="dialog-event ${event.status}"><span class="event-point" aria-hidden="true"></span><div><time datetime="${event.date}">${event.date.replaceAll('-','.')}${event.approximate?' 무렵':''}</time><h3>${escape(event.title)}</h3>${statusBadge(event)}${event.note?`<p>${escape(event.note)}</p>`:''}${event.durationMinutes?'<p>제공된 시간 · 2시간 30분</p>':''}</div></li>`).join('')}</ol>${evidenceHTML}<div class="dialog-actions">${group.link?`<a class="career-button" href="${group.link}">${group.linkLabel} ↗</a>`:''}<button class="career-button secondary" type="button" data-filter-group="${group.id}">관련 기록 모아보기</button></div>`;
+    const renderDropdown=(imgs,label,pdf)=>{
+      const extra=imgs.slice(1).map(sub=>`<img class="evidence-preview" src="${sub.src}" alt="${escape(sub.alt || label)}">`).join('');
+      const pdfLink=pdf?`<p class="evidence-caption" style="margin-top:8px"><a class="career-button secondary" href="${pdf}" target="_blank" rel="noopener noreferrer">첨부 보고서 PDF 보기 ↗</a></p>`:'';
+      return `<details class="evidence-dropdown-card inline-evidence-card"><summary class="evidence-dropdown-trigger"><span class="evidence-dropdown-label">${escape(label)}</span><svg class="evidence-dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="evidence-dropdown-body"><img class="evidence-preview" src="${imgs[0].src}" alt="${escape(imgs[0].alt || label)}">${extra}${imgs[0].caption?`<p class="evidence-caption">${escape(imgs[0].caption)}</p>`:''}${pdfLink}</div></details>`;
+    };
+    const expandBar=(hasInlineEvidence || groupImages.length)?`<div class="evidence-section-bar"><span class="evidence-section-title">활동 타임라인 &amp; 증빙</span><button class="evidence-expand-all" type="button" data-toggle-all-evidence aria-pressed="false">증빙 모아보기</button></div>`:'';
+    const fallbackEvidence=!hasInlineEvidence && groupImages.length?`<div class="evidence-dropdown-list">${groupImages.map((item,idx)=>renderDropdown([item],item.title || item.caption || `${group.name} 증빙 ${idx+1}`,item.pdf)).join('')}</div>`:'';
+    $('#activity-dialog-content').innerHTML=`<div class="dialog-kicker"><span class="activity-icon ${group.category}">${icon(category.icon)}</span><span>${category.label} · 전체 일정 ${entries.length}건</span></div><h2 id="activity-dialog-title">${escape(group.name)}</h2><p class="dialog-note">${escape(group.note)}</p>${group.context?`<p class="dialog-context">${escape(group.context)}</p>`:''}${expandBar}<ol class="dialog-events">${entries.map(event=>{
+      const imgs=getImgs(event);
+      const inlineCard=imgs.length?renderDropdown(imgs,`증빙 자료 보기 · ${imgs.length}장`,event.pdf):'';
+      return `<li class="dialog-event ${event.status}"><span class="event-point" aria-hidden="true"></span><div><time datetime="${event.date}">${event.date.replaceAll('-','.')}${event.approximate?' 무렵':''}</time><h3>${escape(event.title)}</h3>${statusBadge(event)}${event.note?`<p>${escape(event.note)}</p>`:''}${event.durationMinutes?'<p>제공된 시간 · 2시간 30분</p>':''}${inlineCard}</div></li>`;
+    }).join('')}</ol>${fallbackEvidence}<div class="dialog-actions">${group.link?`<a class="career-button" href="${group.link}">${group.linkLabel} ↗</a>`:''}<button class="career-button secondary" type="button" data-filter-group="${group.id}">관련 기록 모아보기</button></div>`;
     showDialog($('#activity-dialog'),opener);
   }
   let modalImages=[];
@@ -181,7 +183,7 @@
       const nextOpen=cards.some(card=>!card.open);
       cards.forEach(card=>card.open=nextOpen);
       button.setAttribute('aria-pressed',String(nextOpen));
-      button.textContent=nextOpen?'모두 접기':'모아보기';
+      button.textContent=nextOpen?'모두 접기':'증빙 모아보기';
       return;
     }
     if(button.dataset.filterGroup){

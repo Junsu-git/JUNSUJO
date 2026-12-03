@@ -82,6 +82,7 @@
 .evidence-dropdown-arrow{flex:none;width:18px;height:18px;color:var(--muted);transition:transform .18s ease}
 .evidence-dropdown-card[open] .evidence-dropdown-arrow{transform:rotate(180deg);color:var(--blue-text)}
 .evidence-dropdown-body{padding:0 14px 14px;border-top:1px solid var(--line);background:var(--panel)}
+.inline-evidence-card{margin-top:10px}
 .log-dropdown-item{border-bottom:1px solid var(--line)}
 .log-dropdown-item:last-child{border-bottom:0}
 .log-dropdown-item > summary.log-row{list-style:none;cursor:pointer}
