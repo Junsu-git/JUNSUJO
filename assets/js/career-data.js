@@ -14,15 +14,22 @@
     {id:'life',label:'생활 역량',icon:'wheel'}
   ];
   const groups = [
-    {id:'capstone',name:'Bid & Defence',category:'project',note:'팀장 · 클라이언트·서버 개발',context:'3월 구상 → 8월 개발 착수',link:'projects/project-04-capstone.html',linkLabel:'프로젝트 보기'},
-    {id:'nexon',name:'넥토리얼 전형',category:'career',note:'지원서 제출 · AI 면접'},
-    {id:'mock',name:'모의 입사 경진대회',category:'competition',note:'서류 · 면접 · 장려상'},
-    {id:'portfolio',name:'포트폴리오 경진대회',category:'competition',note:'참가 신청 기록'},
+    {id:'capstone',name:'Bid & Defence',category:'project',note:'팀장 · 클라이언트·서버 개발',context:'3월 구상 → 8월 개발 착수',link:'projects/project-04-capstone.html',linkLabel:'프로젝트 보기',image:'assets/career/capstone-prototype.png',imageAlt:'Bid & Defence 웹 프로토타입 화면',imageCaption:'웹 프로토타입과 기획 문서를 통해 팀원을 모집하고 개발에 착수한 증빙 화면'},
+    {id:'nexon',name:'넥토리얼 전형',category:'career',note:'지원서 제출 · AI 면접 · 전형 종료(불합격)',images:[
+      {src:'assets/career/nexon-apply.png',alt:'넥토리얼 게임 프로그래머 지원 관리 화면',caption:'1. 마이페이지 지원 내역 (2026.09.04 작성)'},
+      {src:'assets/career/nexon-ai-interview.jpg',alt:'넥토리얼 AI 면접 응시 안내 메일',caption:'2. AI 면접 응시 안내 (2026.09.12)'},
+      {src:'assets/career/nexon-result.png',alt:'넥토리얼 지원결과 안내 메일',caption:'3. 최종 지원결과 안내 (불합격 · 전형 종료)'}
+    ]},
+    {id:'mock',name:'모의 입사 경진대회',category:'competition',note:'서류 · 면접 · 장려상 · 이수 완료',images:[
+      {src:'assets/career/mock-certificate.png',alt:'2026학년도 모의입사 경진대회 이수증',caption:'1. 교내 모의입사 경진대회 이수증 (2026.08.31 ~ 10.13)'},
+      {src:'assets/career/mock-result.png',alt:'2026 모의입사 경진대회 장려상 결과 발표 메일',caption:'2. 최종 결과 발표 · 장려상 선정 및 면접 피드백 (2026.10.13)'}
+    ]},
+    {id:'portfolio',name:'포트폴리오 경진대회',category:'competition',note:'참가 신청 · 프로그램 이수 완료',image:'assets/career/portfolio-certificate.png',imageAlt:'2026학년도 포트폴리오 경진대회 이수증',imageCaption:'교내 포트폴리오 경진대회 이수증 (2026.08.31 ~ 10.13)'},
     {id:'career-guide',name:'나의 진로 사용 설명서',category:'education',note:'진로 프로그램 참여'},
     {id:'interview-class',name:'실전 면접 대응 특강',category:'education',note:'면접 대응 특강 청강'},
     {id:'job-fair',name:'성남 청년인재 취업박람회',category:'career',note:'IT기술기반 취업박람회 참여',fullName:'2026 성남 IT기술기반 청년인재 취업박람회'},
     {id:'comento',name:'Comento 직무부트캠프',category:'education',aliases:'코멘토',note:'직무 업무 · 발표 · 멘토 피드백',context:'업무 자료는 추후 연결'},
-    {id:'game-night',name:'Game Insight Night',category:'exploration',note:'덕코프 팀 소다 인터뷰 접속',context:'접속 기록 · 시청 성과 미집계',image:'100_Projects/2026-11-19_3학년2학기_취업활동_아카이브/assets/2026-11-15_game-insight-night_connection.png'},
+    {id:'game-night',name:'Game Insight Night',category:'exploration',note:'덕코프 팀 소다 인터뷰 접속',context:'접속 기록 · 시청 성과 미집계',image:'100_Projects/2026-11-19_3학년2학기_취업활동_아카이브/assets/2026-11-15_game-insight-night_connection.png',imageAlt:'Game Insight Night 인터뷰 접속 화면',imageCaption:'보관된 접속 화면 · 학습 성과 미집계'},
     {id:'driving',name:'운전 연수',category:'life',note:'1차 연수 · 2시간 30분'},
     {id:'capstone-expo',name:'캡스톤 경진대회',category:'exploration',note:'경진대회 관람'},
     {id:'career-booster',name:'커리어 부스터',category:'education',note:'커리어 부스터 프로그램 참여'}
