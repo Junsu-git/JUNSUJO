@@ -2,14 +2,14 @@ const assert = require('node:assert/strict');
 const archive = require('../assets/js/career-data.js');
 
 const summary = archive.summarize();
-assert.deepEqual(summary, {groups:12, events:25, recorded:23, connection:1, planned:1, awards:1, assignments:3, presentations:1});
-assert.equal(new Set(archive.events.map(event=>event.id)).size,25);
+assert.deepEqual(summary, {groups:12, events:26, recorded:24, connection:1, planned:1, awards:1, assignments:3, presentations:1});
+assert.equal(new Set(archive.events.map(event=>event.id)).size,26);
 assert.equal(archive.getRecords({month:'2026-09',category:'competition'}).length,3,'month and category intersect');
 assert.equal(archive.getRecords({month:'2026-11',category:'education',includePlanned:false}).length,7);
 assert.equal(archive.getRecords({query:'넥토리얼'}).length,2,'group names are searchable');
 assert.equal(archive.getRecords({query:'존재하지않는활동'}).length,0);
-assert.equal(archive.getRecords({includePlanned:false}).length,24);
-assert.deepEqual(archive.monthly.map(month=>month.total),[1,8,4,11,1]);
+assert.equal(archive.getRecords({includePlanned:false}).length,25);
+assert.deepEqual(archive.monthly.map(month=>month.total),[1,8,4,11,2]);
 assert.equal(archive.monthly[3].connection,1);
 assert.equal(archive.monthly[3].planned,1);
 assert.equal(archive.events.find(event=>event.id==='e22').status,'planned','future date never implies completion');

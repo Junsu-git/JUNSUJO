@@ -157,7 +157,10 @@
     modalImgIndex=0;
     const periodText=`${event.date.replaceAll('-','.')}${event.approximate?' 무렵':''}${event.durationMinutes?' · 2시간 30분':''}`;
     const pdfBtn=event.pdf?`<a class="career-button secondary" href="${event.pdf}" target="_blank" rel="noopener noreferrer">보고서 PDF 열기 ↗</a>`:'';
-    $('#event-detail-content').innerHTML=`<div class="event-modal-layout"><div class="event-modal-media"></div><div class="event-modal-side"><div class="event-info-box"><span class="event-info-label">${escape(category.label)} · 행동 제목</span><h2 id="event-modal-title">${escape(group.name)} · ${escape(event.title)}</h2></div><div class="event-info-box"><span class="event-info-label">기간</span><p class="event-info-period">${periodText}</p></div><div class="event-info-box is-body"><span class="event-info-label">내용</span><p class="event-info-desc">${escape(event.detail || event.note || group.note)}</p>${pdfBtn}</div><div class="event-modal-footer"><button class="career-button" type="button" data-open-group="${group.id}">관련 기록 전체 보기 ↗</button></div></div></div>`;
+    const eventLink=event.link || group.link;
+    const eventLinkLabel=event.linkLabel || group.linkLabel || '프로젝트 보기';
+    const projectBtn=eventLink?`<a class="career-button secondary" href="${eventLink}">${escape(eventLinkLabel)} ↗</a>`:'';
+    $('#event-detail-content').innerHTML=`<div class="event-modal-layout"><div class="event-modal-media"></div><div class="event-modal-side"><div class="event-info-box"><span class="event-info-label">${escape(category.label)} · 행동 제목</span><h2 id="event-modal-title">${escape(group.name)} · ${escape(event.title)}</h2></div><div class="event-info-box"><span class="event-info-label">기간</span><p class="event-info-period">${periodText}</p></div><div class="event-info-box is-body"><span class="event-info-label">내용</span><p class="event-info-desc">${escape(event.detail || event.note || group.note)}</p>${pdfBtn}</div><div class="event-modal-footer">${projectBtn}<button class="career-button" type="button" data-open-group="${group.id}">관련 기록 전체 보기 ↗</button></div></div></div>`;
     renderEventModalImage();
     showDialog($('#event-detail-dialog'),opener);
   }
