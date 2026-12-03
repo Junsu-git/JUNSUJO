@@ -66,11 +66,7 @@
       if(!entries.length)return '';
       return `<section class="log-month" aria-label="${month.label} 기록"><div class="log-month-header"><h3>${month.label}</h3><span>${entries.length} RECORDS</span></div><div class="log-list">${entries.map(event=>{
         const group=groupFor(event.group),category=categoryFor(group.category);
-        const imgs=Array.isArray(event.images)?event.images:(event.image?[{src:event.image,alt:event.imageAlt || `${event.title} 증빙 자료`,caption:event.imageCaption || event.title}]:[]);
-        const bodyImgs=imgs.map(item=>`<img class="evidence-preview" src="${item.src}" alt="${escape(item.alt || `${event.title} 증빙 자료`)}">${item.caption?`<p class="evidence-caption">${escape(item.caption)}</p>`:''}`).join('');
-        const pdfBtn=event.pdf?`<a class="career-button secondary" href="${event.pdf}" target="_blank" rel="noopener noreferrer">보고서 PDF ↗</a>`:'';
-        const status=event.kind==='award' || event.status==='planned' || event.status==='connection'?statusBadge(event,false):'';
-        return `<details class="log-dropdown-item"><summary class="log-row ${event.status==='planned'?'planned-row':''}" aria-label="${escape(group.name)} ${dateLabel(event.date)} ${escape(event.title)}"><time datetime="${event.date}">${dateLabel(event.date)}</time><span class="activity-icon ${group.category}">${icon(category.icon)}</span><span class="log-copy"><strong>${escape(group.name)}</strong><small>${escape(event.title)}${event.approximate?' · 날짜 추정':''}</small></span><span class="log-row-right">${status}<svg class="log-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="log-dropdown-body">${bodyImgs || '<p class="log-dropdown-empty">등록된 증빙 이미지가 아직 없습니다.</p>'}<div class="log-dropdown-footer">${pdfBtn}<button class="career-button secondary" type="button" data-open-group="${group.id}">전체 기록 확인하기 ↗</button></div></div></details>`;
+        return `<button class="log-row ${event.status==='planned'?'planned-row':''}" type="button" data-open-event="${event.id}" aria-label="${escape(group.name)} ${dateLabel(event.date)} ${escape(event.title)}"><time datetime="${event.date}">${dateLabel(event.date)}</time><span class="activity-icon ${group.category}">${icon(category.icon)}</span><span class="log-copy"><strong>${escape(group.name)}</strong><small>${escape(event.title)}${event.approximate?' · 날짜 추정':''}</small></span>${statusBadge(event,false)}</button>`;
       }).join('')}</div></section>`;
     }).join('');
   }
@@ -102,12 +98,6 @@
     $('#activity-results').innerHTML=records.length?(state.view==='groups'?groupsHTML(records):timelineHTML(records)):'';
     $('#archive-empty').hidden=records.length>0;
     $('#download-records').disabled=!records.length;
-    const timelineToggle=$('#toggle-timeline-evidence');
-    if(timelineToggle){
-      timelineToggle.hidden=state.view!=='timeline' || !records.length;
-      timelineToggle.setAttribute('aria-pressed','false');
-      timelineToggle.textContent='증빙 모아보기';
-    }
     document.querySelectorAll('[data-category],[data-chart-category]').forEach(button=>button.setAttribute('aria-pressed',String((button.dataset.category || button.dataset.chartCategory)===state.category)));
     document.querySelectorAll('[data-month],[data-chart-month]').forEach(button=>button.setAttribute('aria-pressed',String((button.dataset.month || button.dataset.chartMonth)===state.month)));
     document.querySelectorAll('[data-record-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.recordView===state.view)));
@@ -121,6 +111,9 @@
     dialog.showModal();
   }
   function openGroup(id,opener) {
+    const activityDialog=$('#activity-dialog');
+    const eventDialog=$('#event-detail-dialog');
+    if(eventDialog?.open)eventDialog.close();
     const group=groupFor(id);
     if(!group)return;
     const category=categoryFor(group.category);
@@ -140,6 +133,32 @@
     $('#activity-dialog-content').innerHTML=`<div class="dialog-kicker"><span class="activity-icon ${group.category}">${icon(category.icon)}</span><span>${category.label} · 전체 일정 ${entries.length}건</span></div><h2 id="activity-dialog-title">${escape(group.name)}</h2><p class="dialog-note">${escape(group.note)}</p>${group.context?`<p class="dialog-context">${escape(group.context)}</p>`:''}<ol class="dialog-events">${entries.map(event=>`<li class="dialog-event ${event.status}"><span class="event-point" aria-hidden="true"></span><div><time datetime="${event.date}">${event.date.replaceAll('-','.')}${event.approximate?' 무렵':''}</time><h3>${escape(event.title)}</h3>${statusBadge(event)}${event.note?`<p>${escape(event.note)}</p>`:''}${event.durationMinutes?'<p>제공된 시간 · 2시간 30분</p>':''}</div></li>`).join('')}</ol>${evidenceHTML}<div class="dialog-actions">${group.link?`<a class="career-button" href="${group.link}">${group.linkLabel} ↗</a>`:''}<button class="career-button secondary" type="button" data-filter-group="${group.id}">관련 기록 모아보기</button></div>`;
     showDialog($('#activity-dialog'),opener);
   }
+  let modalImages=[];
+  let modalImgIndex=0;
+  function renderEventModalImage() {
+    const mediaBox=document.querySelector('#event-detail-content .event-modal-media');
+    if(!mediaBox)return;
+    if(!modalImages.length){
+      mediaBox.innerHTML='<p class="event-modal-empty">이 일정에는 아직 등록된 증빙 이미지가 없습니다.<br>우측 하단 버튼으로 전체 활동 기록을 확인할 수 있습니다.</p>';
+      return;
+    }
+    const current=modalImages[modalImgIndex];
+    const nav=modalImages.length>1?`<div class="event-modal-media-nav"><button type="button" data-event-img-prev aria-label="이전 이미지">‹ 이전</button><span>${modalImgIndex+1} / ${modalImages.length}</span><button type="button" data-event-img-next aria-label="다음 이미지">다음 ›</button></div>`:'';
+    mediaBox.innerHTML=`<img src="${current.src}" alt="${escape(current.alt || '증빙 자료')}">${current.caption?`<p class="event-modal-media-caption">${escape(current.caption)}</p>`:''}${nav}`;
+  }
+  function openEvent(eventId,opener) {
+    const event=archive.events.find(item=>item.id===eventId);
+    if(!event)return;
+    const group=groupFor(event.group);
+    const category=categoryFor(group.category);
+    modalImages=Array.isArray(event.images)?event.images:(event.image?[{src:event.image,alt:event.imageAlt || `${event.title} 증빙 자료`,caption:event.imageCaption || event.title}]:[]);
+    modalImgIndex=0;
+    const periodText=`${event.date.replaceAll('-','.')}${event.approximate?' 무렵':''}${event.durationMinutes?' · 2시간 30분':''}`;
+    const pdfBtn=event.pdf?`<a class="career-button secondary" href="${event.pdf}" target="_blank" rel="noopener noreferrer">보고서 PDF 열기 ↗</a>`:'';
+    $('#event-detail-content').innerHTML=`<div class="event-modal-layout"><div class="event-modal-media"></div><div class="event-modal-side"><div class="event-info-box"><span class="event-info-label">${escape(category.label)} · 행동 제목</span><h2 id="event-modal-title">${escape(group.name)} · ${escape(event.title)}</h2></div><div class="event-info-box"><span class="event-info-label">기간</span><p class="event-info-period">${periodText}</p></div><div class="event-info-box is-body"><span class="event-info-label">내용</span><p class="event-info-desc">${escape(event.detail || event.note || group.note)}</p>${pdfBtn}</div><div class="event-modal-footer"><button class="career-button" type="button" data-open-group="${group.id}">관련 기록 전체 보기 ↗</button></div></div></div>`;
+    renderEventModalImage();
+    showDialog($('#event-detail-dialog'),opener);
+  }
   function jumpToRecords() {
     const next=new URL(location.href);next.hash='records';
     try{history.replaceState(null,'',next.href);}catch{/* Preserve file preview support. */}
@@ -152,6 +171,9 @@
   document.addEventListener('click',event=>{
     const button=event.target.closest('button');
     if(!button)return;
+    if(button.dataset.openEvent){openEvent(button.dataset.openEvent,button);return;}
+    if(button.hasAttribute('data-event-img-prev')){modalImgIndex=(modalImgIndex-1+modalImages.length)%modalImages.length;renderEventModalImage();return;}
+    if(button.hasAttribute('data-event-img-next')){modalImgIndex=(modalImgIndex+1)%modalImages.length;renderEventModalImage();return;}
     if(button.dataset.openGroup){openGroup(button.dataset.openGroup,button);return;}
     if(button.hasAttribute('data-close-dialog')){button.closest('dialog').close();return;}
     if(button.hasAttribute('data-toggle-all-evidence')){
@@ -191,14 +213,6 @@
   $('#include-planned').addEventListener('change',event=>{state.includePlanned=event.target.checked;renderResults();});
   $('#reset-filters').addEventListener('click',reset);
   $('#empty-reset').addEventListener('click',reset);
-  $('#toggle-timeline-evidence')?.addEventListener('click',event=>{
-    const cards=[...document.querySelectorAll('#activity-results .log-dropdown-item')];
-    if(!cards.length)return;
-    const nextOpen=cards.some(card=>!card.open);
-    cards.forEach(card=>card.open=nextOpen);
-    event.currentTarget.setAttribute('aria-pressed',String(nextOpen));
-    event.currentTarget.textContent=nextOpen?'모두 접기':'증빙 모아보기';
-  });
   $('#download-records').title='현재 선택한 기록을 내려받습니다.';
   $('#download-records').addEventListener('click',()=>{
     const blob=new Blob(['\ufeff'+archive.toCSV(archive.getRecords(state))],{type:'text/csv;charset=utf-8'});
