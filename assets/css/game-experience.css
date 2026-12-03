@@ -1,0 +1,24 @@
+.ge-featured-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ge-featured-card{border:1px solid var(--line-strong);border-top:3px solid var(--blue);border-radius:14px;background:var(--panel);padding:20px;display:flex;flex-direction:column;gap:10px}
+.ge-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ge-platform-chip{font:600 .66rem/1.4 var(--font-mono);letter-spacing:.04em;color:var(--blue-text);background:var(--blue-subtle);padding:3px 8px;border-radius:999px}
+.ge-playtime{font:700 .8rem/1.4 var(--font-mono);color:var(--text)}
+.ge-featured-card h3{margin:0;font-size:1.05rem;font-weight:750;color:var(--text)}
+.ge-quote{margin:0;font-size:.84rem;line-height:1.68;color:var(--text-sub);word-break:keep-all}
+.ge-progress{margin:auto 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:.76rem;font-weight:600;color:var(--muted)}
+.ge-list-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ge-game-item{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:14px 16px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s ease}
+.ge-game-item:hover{border-color:var(--line-strong)}
+.ge-game-item-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.ge-game-item-head strong{font-size:.9rem;font-weight:700;color:var(--text)}
+.ge-hours{font:600 .74rem/1.4 var(--font-mono);color:var(--blue-text);white-space:nowrap}
+.ge-meta-line{margin:0;font-size:.78rem;line-height:1.6;color:var(--text-sub);word-break:keep-all}
+.ge-tag-row{display:flex;gap:6px;flex-wrap:wrap}
+.ge-cat-tag{font:600 .65rem/1.4 var(--font-mono);color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.ge-assignment-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ge-assignment-card{border:1px solid var(--line-strong);border-radius:12px;background:var(--panel);padding:18px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:border-color .15s ease,transform .15s ease}
+.ge-assignment-card:hover{border-color:var(--blue-text);transform:translateY(-2px)}
+.ge-assignment-card span{font:600 .68rem/1.4 var(--font-mono);color:var(--blue-text)}
+.ge-assignment-card strong{font-size:.92rem;line-height:1.45;color:var(--text);word-break:keep-all}
+.ge-assignment-card p{margin:0;font-size:.78rem;line-height:1.6;color:var(--text-sub);word-break:keep-all}
+@media(max-width:900px){.ge-featured-grid,.ge-list-grid,.ge-assignment-grid{grid-template-columns:minmax(0,1fr)}}
