@@ -272,11 +272,37 @@
       if (current === request) notify(copied ? '이메일이 복사되었습니다!' : '복사하지 못했습니다. 연락처의 주소를 직접 복사해 주세요.');
     }));
   }
+  function initSteamGalleries() {
+    document.querySelectorAll('.steam-gallery').forEach(gallery => {
+      const thumbs = [...gallery.querySelectorAll('.steam-thumb')];
+      const stageImg = gallery.querySelector('.steam-stage img');
+      const captionEl = gallery.querySelector('.steam-caption-text');
+      const counterEl = gallery.querySelector('.steam-counter');
+      const prevBtn = gallery.querySelector('[data-steam-prev]');
+      const nextBtn = gallery.querySelector('[data-steam-next]');
+      if (!thumbs.length || !stageImg) return;
+      let idx = 0;
+      const show = nextIdx => {
+        idx = (nextIdx + thumbs.length) % thumbs.length;
+        const btn = thumbs[idx];
+        stageImg.src = btn.dataset.src;
+        stageImg.alt = btn.dataset.alt || '';
+        if (captionEl) captionEl.textContent = btn.dataset.caption || '';
+        if (counterEl) counterEl.textContent = `${idx + 1} / ${thumbs.length}`;
+        thumbs.forEach((b, i) => b.setAttribute('aria-pressed', String(i === idx)));
+      };
+      thumbs.forEach((btn, i) => btn.addEventListener('click', () => show(i)));
+      prevBtn?.addEventListener('click', () => show(idx - 1));
+      nextBtn?.addEventListener('click', () => show(idx + 1));
+      show(0);
+    });
+  }
   document.addEventListener('DOMContentLoaded', () => {
     window.portfolioTheme = new ThemeManager();
     initTabs();
     initNavigation();
     initBackToTop();
     initEmailCopy();
+    initSteamGalleries();
   }, {once:true});
 })();

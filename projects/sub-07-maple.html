@@ -1,26 +1,33 @@
 <!doctype html>
-<html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>메이플 키우기 데이터 분석 | 조준수 포트폴리오</title><meta name="description" content="14일간 4개 계층의 지표를 기록하고 표시 전투력과 실제 데미지의 차이를 비교한 QA·밸런스 분석입니다."><script src="../assets/js/theme-init.js"></script><link rel="stylesheet" href="../assets/css/portfolio-system.css"><link rel="stylesheet" href="../assets/css/project-detail.css"></head><body><a class="skip-link" href="#main-content">본문 바로가기</a><header class="mobile-header"><a class="back-link-btn" href="../index.html#projects">← 프로젝트 목록</a><span class="header-caption">JUNSU JO / PORTFOLIO</span></header><div class="detail-layout-container"><aside class="toc-rail-container" aria-label="페이지 목차"><div class="toc-rail-title">ON THIS PAGE</div><nav class="toc-track-line" aria-label="상세 목차"><a class="toc-item-link" href="#profile">1. 프로젝트 한눈에 보기</a><a class="toc-item-link" href="#media">2. 분석 차트 및 사진</a><a class="toc-item-link" href="#core">3. 분석 방법과 데이터</a><a class="toc-item-link" href="#troubleshooting">4. 핵심 발견 및 제안</a><a class="toc-item-link" href="#result">5. 결과물 링크 &amp; 회고</a></nav></aside><main class="detail-main-content" id="main-content">
+<html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>메이플 키우기 데이터 분석 | 조준수 포트폴리오</title><meta name="description" content="14일간 4개 계층의 지표를 기록하고 표시 전투력과 실제 데미지의 차이를 비교한 QA·밸런스 분석입니다."><script src="../assets/js/theme-init.js"></script><link rel="stylesheet" href="../assets/css/portfolio-system.css"><link rel="stylesheet" href="../assets/css/project-detail.css"></head><body><a class="skip-link" href="#main-content">본문 바로가기</a><header class="mobile-header"><a class="back-link-btn" href="../index.html#projects">← 프로젝트 목록</a><span class="header-caption">JUNSU JO / PORTFOLIO</span></header><div class="detail-layout-container"><aside class="toc-rail-container" aria-label="페이지 목차"><div class="toc-rail-title">ON THIS PAGE</div><nav class="toc-track-line" aria-label="상세 목차"><a class="toc-item-link" href="#overview">1. 프로젝트 쇼케이스</a><a class="toc-item-link" href="#core">2. 내가 만든 핵심</a><a class="toc-item-link" href="#troubleshooting">3. 문제 해결 이야기</a><a class="toc-item-link" href="#result">4. 결과물 &amp; 회고</a></nav></aside><main class="detail-main-content" id="main-content">
 <div class="detail-page-heading"><span class="eyebrow">SUB PROJECT 07 · QA &amp; DATA ANALYSIS</span><h1>메이플 키우기 데이터 분석</h1><p class="detail-sub-title">14일 동안 플레이 데이터를 직접 기록해 화면에 보이는 전투력과 실제 데미지가 얼마나 다른지 비교한 분석입니다.</p></div>
-<section class="project-profile-card" id="profile" aria-label="프로젝트 한눈에 보기">
-  <div class="project-profile-top">
-    <div class="project-profile-icon"><span style="font:700 1.3rem/1 var(--font-mono);color:var(--blue-text);">S07</span></div>
-    <div>
-      <span class="project-profile-eyebrow">01 · PROJECT PROFILE</span>
-      <h2 class="project-profile-title">메이플 키우기 데이터 분석</h2>
-      <p class="project-profile-summary">게임 화면에 표시되는 '전투력 숫자'가 실제 사냥 데미지·경험치 효율과 맞는지 확인하기 위해 14일간 4단계 지표를 기록하고 검증한 QA·밸런스 분석 프로젝트입니다.</p>
+
+<section class="steam-showcase-card" id="overview" aria-label="프로젝트 쇼케이스 및 프로필">
+  <div class="steam-header-bar">
+    <div class="steam-title-group">
+      <div class="steam-app-icon"><span>S07</span></div>
+      <div class="steam-title-copy">
+        <h2>메이플 키우기 데이터 분석</h2>
+        <p>QA · 14일 실측 밸런스 분석</p>
+      </div>
     </div>
   </div>
-  <dl class="project-profile-meta">
-    <div class="project-profile-meta-item"><dt>프로젝트 기간</dt><dd>2026.03 ~ 2026.06 (3학년 1학기 · 14일 실측)</dd></div>
-    <div class="project-profile-meta-item"><dt>담당 역할</dt><dd>팀장 · 데이터 기록 기준 설계 · 분석 (토끼와거북이 팀)</dd></div>
-    <div class="project-profile-meta-item"><dt>최종 결과</dt><dd>14일 플레이 로깅 시트 &amp; SWTestQA 발표자료 완성</dd></div>
-    <div class="project-profile-meta-item"><dt>사용 툴</dt><dd>Google Sheets · 데이터 로깅 모델 · QA 비교 분석</dd></div>
-  </dl>
+  <div class="steam-showcase-grid">
+    <div class="steam-gallery">
+      <div class="steam-stage">
+        <div class="steam-stage-empty"><strong>갤러리 · 영상 준비 중</strong>실제 플레이 영상과 핵심 스크린샷을 이곳에 순서대로 채울 예정입니다.</div>
+      </div>
+      <div class="steam-caption-bar"><span class="steam-caption-text">이미지 및 영상 추가 예정</span><span class="steam-counter">0 / 0</span></div></div>
+    <div class="steam-meta-panel">
+      <div class="steam-meta-block"><span class="steam-meta-label">프로젝트 목표</span><p class="steam-meta-text">게임 화면에 표시되는 전투력 숫자와 실제 사냥 데미지 효율이 얼마나 일치하는지 14일간의 기록으로 검증하는 것이 목표였습니다.</p></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">기간</span><p class="steam-meta-text">2026.03 ~ 2026.06 (3학년 1학기 · 14일 실측)</p></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">장르 · 키워드</span><div class="steam-genre-chips"><span class="steam-genre-chip">#데이터 분석</span><span class="steam-genre-chip">#QA</span><span class="steam-genre-chip">#로깅 모델</span><span class="steam-genre-chip">#Google Sheets</span></div></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">역할</span><p class="steam-meta-text">팀 프로젝트 (토끼와거북이) · 팀장 / 로깅 기준 설계 / 분석</p></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">핵심 결론</span><p class="steam-meta-text">전투력 수치 왜곡 구간을 데이터로 찾아내 개선안을 제안하고 SWTestQA 발표자료로 정리했습니다.</p></div>
+    </div>
+  </div>
 </section>
-<section class="detail-section-card editorial-body" id="media">
-  <div class="detail-section-header"><h2>분석 차트 및 사진</h2><span class="detail-section-badge">02 · MEDIA</span></div>
-  <div class="media-placeholder-box"><strong>전투력 vs 실제 데미지 비교 차트 추가 예정</strong>14일간 기록한 데이터 시트 요약 그래프를 이곳에 추가할 예정입니다.</div>
-</section>
+
 <section class="detail-section-card editorial-body" id="core">
   <div class="detail-section-header"><h2>분석 방법과 데이터</h2><span class="detail-section-badge">03 · DATA &amp; METHOD</span></div>
   <div class="easy-box-grid">
