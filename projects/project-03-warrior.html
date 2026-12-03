@@ -1,216 +1,85 @@
 <!doctype html>
-<html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>최후의 전사 | 조준수 포트폴리오</title><meta name="description" content="4단 피라미드 보드의 고저차와 동시 행동 규칙을 설계하고 플레이테스트로 다듬은 4인 보드게임입니다."><script src="../assets/js/theme-init.js"></script><link rel="stylesheet" href="../assets/css/portfolio-system.css"><link rel="stylesheet" href="../assets/css/project-detail.css"></head><body><a class="skip-link" href="#main-content">본문 바로가기</a><header class="mobile-header"><a class="back-link-btn" href="../index.html#projects">← 프로젝트 목록</a><span class="header-caption">JUNSU JO / PORTFOLIO</span></header><div class="detail-layout-container"><aside class="toc-rail-container" aria-label="페이지 목차"><div class="toc-rail-title">ON THIS PAGE</div><nav class="toc-track-line" aria-label="상세 목차"><a class="toc-item-link" href="#growth">경험 평가와 배운 점</a><a class="toc-item-link" href="#overview">개요 및 기획 의도</a><a class="toc-item-link" href="#role">담당 역할 및 핵심 기여</a><a class="toc-item-link" href="#process">제작 프로세스 및 작업 타임라인</a><a class="toc-item-link" href="#troubleshooting">문제 해결 및 개선 사례</a><a class="toc-item-link" href="#showcase">핵심 결과물 및 시연 자료 목록</a><a class="toc-item-link" href="#takeaways">배운 점과 아쉬운 점 / 회고</a></nav></aside><main class="detail-main-content" id="main-content"><div class="detail-page-heading"><span class="eyebrow">PROJECT / WORK RECORD</span><h1>최후의 전사</h1><p class="detail-sub-title">4단 피라미드 보드의 고저차와 동시 행동 규칙을 설계하고 플레이테스트로 다듬은 4인 보드게임입니다.</p></div><div class="project-fact-strip"><span>대표 프로젝트 3</span><span>제작 PM · 시스템 기획</span><span>2학년 2학기 (2025.08 ~ 2025.11, 세부 작업 및 회의 로그 2025.09.22 ~ 2025.11.29)</span></div><section class="learning-growth-card editorial-body" id="growth"><h2>경험 평가와 배운 점</h2><h3>수행 전 (BEFORE: 직면한 문제와 한계)</h3>
-<ul>
-<li><strong>초기 아이디어 파편화와 룰의 빈틈</strong>: 1차 회의에서 팀원들이 원하는 재미 요소(텍사스 홀덤의 전략, 머핀타임의 상대 행동 예측, 달무티의 계급/권력 쟁취, 부루마블의 드로우 확률)가 제각각이었고, 이를 3D 입체 보드판 위의 턴제 규칙으로 합치는 과정에서 예외 상황(&#39;구멍 뚫린 룰&#39;)과 공격 범위 판정 부담가 발생했습니다.</li>
-<li><strong>초기 밸런싱 기준 부재로 인한 진영·직업 간 불균형</strong>: 초기 프로토타입에서 기본 이동/공격/방어 카드 비중이 너무 높아 직업 고유 스킬 카드가 잘 쓰이지 않았고, 상·하단 시작 진영 유불리와 특정 직업 편중 현상이 나타났습니다.</li>
-</ul>
-<h3>수행 후 (AFTER: 달성한 성과 및 역량 성장)</h3>
-<ul>
-<li><strong>Figma 디지털 프로토타이핑 기반 애자일(Agile) 순환 검증</strong>: 실물 보드판을 만들기 전 Figma로 디지털 보드판을 먼저 구축해 테스트하며, <strong>&#39;기본 이동 카드 2장 상시 보유 + 매 페이즈 3장 드로우(총 5장 손패)&#39;</strong> 규칙과 <strong>&#39;6색 공격 범위 체계&#39;</strong>, **&#39;고저차 이동/사거리 페널티 수치&#39;**를 명확히 확립했습니다.</li>
-<li><strong>5회의 플레이테스트와 실물 제작 완주</strong>: Figma 데모부터 1~4차 프로토타입, 정규 강의 공식 시연 데이, 반 학우 대상 설명회까지 총 5회의 테스트와 직업별 추가 밸런싱을 거쳐 <strong>총 142매의 카드(<code>직업 16 + 황금 14 + 일반 112</code>)와 <code>7x7x4</code> 3D 피라미드 보드판 풀 세트</strong>를 약 3만 원 예산 내외로 완성했습니다.</li>
-</ul>
-<hr>
+<html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>최후의 전사 | 조준수 포트폴리오</title><meta name="description" content="4단 피라미드 보드의 고저차와 동시 행동 규칙을 설계하고 플레이테스트로 다듬은 4인 보드게임입니다."><script src="../assets/js/theme-init.js"></script><link rel="stylesheet" href="../assets/css/portfolio-system.css"><link rel="stylesheet" href="../assets/css/project-detail.css"></head><body><a class="skip-link" href="#main-content">본문 바로가기</a><header class="mobile-header"><a class="back-link-btn" href="../index.html#projects">← 프로젝트 목록</a><span class="header-caption">JUNSU JO / PORTFOLIO</span></header><div class="detail-layout-container"><aside class="toc-rail-container" aria-label="페이지 목차"><div class="toc-rail-title">ON THIS PAGE</div><nav class="toc-track-line" aria-label="상세 목차"><a class="toc-item-link" href="#profile">1. 프로젝트 한눈에 보기</a><a class="toc-item-link" href="#media">2. 시연 영상 및 사진</a><a class="toc-item-link" href="#core">3. 내가 만든 핵심 규칙</a><a class="toc-item-link" href="#troubleshooting">4. 문제 해결 이야기</a><a class="toc-item-link" href="#result">5. 결과물 링크 &amp; 회고</a></nav></aside><main class="detail-main-content" id="main-content"><div class="detail-page-heading"><span class="eyebrow">PROJECT 03 · BOARD GAME</span><h1>최후의 전사</h1><p class="detail-sub-title">4층 피라미드 보드판 위에서 마지막 1명이 남을 때까지 싸우는 4인 전략 보드게임입니다.</p></div>
+
+<section class="project-profile-card" id="profile" aria-label="프로젝트 한눈에 보기">
+  <div class="project-profile-top">
+    <div class="project-profile-icon">
+      <img src="../assets/warrior/warrior-icon.png" alt="최후의 전사 프로젝트 아이콘">
+    </div>
+    <div>
+      <span class="project-profile-eyebrow">01 · PROJECT PROFILE</span>
+      <h2 class="project-profile-title">최후의 전사 (Last Warrior Standing)</h2>
+      <p class="project-profile-summary">네 명의 전사가 4층 피라미드 보드판 꼭대기에 올라 황금 카드를 얻고, 서로 공격하고 피하며 최후의 1인이 되는 보드게임입니다. 컴퓨터(Figma)로 5번 넘게 미리 테스트한 뒤 실제 보드판과 카드 142장까지 직접 만들었습니다.</p>
+    </div>
+  </div>
+  <dl class="project-profile-meta">
+    <div class="project-profile-meta-item"><dt>프로젝트 기간</dt><dd>2025.08 ~ 2025.11 (세부 작업 09.22 ~ 11.29)</dd></div>
+    <div class="project-profile-meta-item"><dt>담당 역할 · 팀</dt><dd>제작 PM · 게임 규칙 설계 (4인 팀 / 1조)</dd></div>
+    <div class="project-profile-meta-item"><dt>최종 결과</dt><dd>실물 보드게임 풀 세트 완성 (4층 피라미드 판, 카드 142장, 3D 프린팅 말, 공식 룰북)</dd></div>
+    <div class="project-profile-meta-item"><dt>사용 툴 · 예산</dt><dd>Figma · Notion · 3D 프린터 · 총 예산 약 3만 원</dd></div>
+  </dl>
 </section>
-<section class="content-section editorial-body" id="overview"><h2>개요 및 기획 의도</h2><h3>기획 의도</h3>
-<ul>
-<li><strong>팀원 4인의 핵심 재미 키워드 융합 (<code>1차 회의록 09.22</code>)</strong>:<ul>
-<li><strong>전략(텍사스 홀덤)</strong> + <strong>상대 행동 예측(머핀타임)</strong> + <strong>권력 쟁취(달무티)</strong> + **드로우 확률(부루마블)**에 과거 즐겼던 &#39;이누야샤 플래시 게임&#39;의 기억을 결합하여, 4인의 전사가 피라미드 정상(<code>1x1</code>)의 황금 카드를 차지하고 최후의 1인으로 살아남는 배틀로얄 보드게임을 기획했습니다.</li>
-</ul>
-</li>
-</ul>
-<h3 id="mechanics">핵심 게임 규칙 및 컴포넌트 명세</h3>
-<h4>) <code>7x7x4</code> 피라미드형 입체 전장과 고저차(높이) 시스템</h4>
-<ul>
-<li><strong>전장 구조</strong>: 1층 평지(<code>7x7</code>) → 2층(<code>5x5</code>) → 3층(<code>3x3</code>) → 4층 정상(<code>1x1</code>)으로 이루어진 4단계 입체 피라미드 보드판입니다. 게임 시작 시 플레이어는 1층 모서리 칸에서만 시작할 수 있습니다.</li>
-<li><strong>고저차 이동 페널티</strong>: 낮은 층에서 높은 층으로 올라갈 때는 <strong>한 페이즈 내에 이동 카드(또는 이동 가능한 공격 카드)를 2번 사용</strong>해야 올라갈 수 있습니다. (단, 이전 페이즈에 사용한 이동 카드는 다음 페이즈로 이월되지 않습니다.)</li>
-<li><strong>고저차 공격 사거리 페널티</strong>: 낮은 층에서 높은 층을 향해 공격할 때는 **사거리 2칸이 1칸으로 계산(사거리 반감)**됩니다. 반대로 높은 층에서 낮은 층을 공격할 때는 사거리 페널티 없이 유리하게 타격할 수 있습니다.</li>
-</ul>
-<h4>) 페이즈·턴 진행 및 손패 순환 시스템</h4>
-<ul>
-<li><strong>기본 이동 2장 상시 보유 + 3장 드로우 (5장 손패 체제)</strong>:<ul>
-<li>모든 플레이어는 <strong>기본 이동 카드 2장</strong>을 상시 손패에 들고 시작합니다.</li>
-<li><strong>전략 페이즈</strong>마다 자신의 덱에서 <strong>카드 3장을 드로우</strong>하여 총 5장의 손패를 갖춥니다.</li>
-</ul>
-</li>
-<li><strong>동시 비공개 3턴 세팅 &amp; 방향 지시 토큰</strong>:<ul>
-<li>1페이즈는 총 3턴으로 구성됩니다. 플레이어들은 매 턴에 사용할 카드 1장과 **공격/이동 방향을 지정하는 &#39;방향 지시 토큰&#39;**을 함께 세팅하여 총 3턴 분량의 카드를 동시에 뒤집어 둡니다.</li>
-<li><strong>전투 페이즈</strong>가 시작되면 1턴부터 3턴까지 순차적으로 카드를 공개하며 이동·공격·방어를 동시 정산합니다.</li>
-</ul>
-</li>
-</ul>
-<h4>) 정상(<code>1x1</code>) 정복 보상과 킬 메리트(Kill Merit)</h4>
-<ul>
-<li><strong>정상 정복과 순환 기믹</strong>: 4층 정상(<code>1x1</code>)에 도달하면 강력한 패시브/효과를 지닌 <strong>황금 카드</strong>를 획득합니다. 단, 정상 고착화를 막기 위해 황금 카드 획득 후 다음 카드 공개 시 정해진 규칙에 따라 하단 층으로 위치가 이동됩니다(7종 황금 카드를 모두 모은 경우 예외).</li>
-<li><strong>킬 메리트 (적 2명 탈락 보상)</strong>: 소극적인 생존 위주 플레이를 방지하기 위해, 한 플레이어가 <strong>적 2명을 탈락시키면 [체력 1 회복] 또는 [황금 카드 1장 획득] 중 하나를 선택</strong>해 즉시 보상받습니다.</li>
-</ul>
-<h4>) 직관적인 판정을 위한 &#39;카드 범위 6색 체계&#39;</h4>
-<p>초심자가 공격/이동 범위를 한눈에 구분할 수 있도록 카드 격자 색상을 6가지로 표준화했습니다.</p>
-<ul>
-<li><strong>회색</strong>: 범위 아님 / <strong>연노랑</strong>: 이동하기 전 내 위치 / <strong>노랑</strong>: 이동 위치(자기 위치 공격 안 함) / <strong>초록</strong>: 이동 위치(자기 위치도 공격함) / <strong>빨강</strong>: 공격 범위 / <strong>연분홍</strong>: 특수 조건 충족 시 활성화되는 공격 범위</li>
-</ul>
-<h4>) 4대 클래스 전용 스킬 카드(16매)·특수 토큰 및 황금 카드(14매) 전체 명세</h4>
-<div class="table-scroll" tabindex="0" role="region" aria-label="자료 비교표"><table>
-<thead>
-<tr>
-<th align="left">구분</th>
-<th align="left">클래스 / 카테고리</th>
-<th align="left">수록 카드 명칭 (<code>1조_룰북.pdf</code> 기준)</th>
-<th align="left">전용 특수 토큰 및 핵심 메커니즘</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><strong>클래스 1</strong></td>
-<td align="left"><strong>검객</strong> (<code>Swordsman</code>)</td>
-<td align="left"><code>강철 폭풍</code>, <code>납도</code>, <code>바람의 상처</code>, <code>발도</code> (4매)</td>
-<td align="left"><strong>납도 토큰</strong>: <code>납도</code> 사용 시 획득하며, 보유 시 <code>발도</code> 등 공격 기술의 범위·위력 강화</td>
-</tr>
-<tr>
-<td align="left"><strong>클래스 2</strong></td>
-<td align="left"><strong>검투사</strong> (<code>Gladiator</code>)</td>
-<td align="left"><code>반격</code>, <code>쇠사슬 던지기</code>, <code>창 던지기</code>, <code>창 찌르기</code> (4매)</td>
-<td align="left"><strong>압도 토큰</strong>: 적 처치 시 제공되는 고유 강화 토큰 및 중거리 견제·반격 특화</td>
-</tr>
-<tr>
-<td align="left"><strong>클래스 3</strong></td>
-<td align="left"><strong>궁수</strong> (<code>Archer</code>)</td>
-<td align="left"><code>꿰뚫는 사격(일격)</code>, <code>백 스텝샷</code>, <code>화살 로프</code>, <code>화살비</code> (4매)</td>
-<td align="left"><strong>화살 토큰</strong>: 사용 시마다 토큰이 누적되며 <code>화살비</code>의 공격 범위가 점진적으로 확대</td>
-</tr>
-<tr>
-<td align="left"><strong>클래스 4</strong></td>
-<td align="left"><strong>야만전사</strong> (<code>Barbarian</code>)</td>
-<td align="left"><code>분노의 표출</code>, <code>불굴의 진격</code>, <code>사냥감 표식</code>, <code>피의 격돌</code> (4매)</td>
-<td align="left"><strong>표식 토큰</strong>: 대상에게 표식을 남기고, 표식 대상 공격 적중 시 체력 회복</td>
-</tr>
-<tr>
-<td align="left"><strong>특수 보상</strong></td>
-<td align="left"><strong>황금 카드</strong> (7종×2매=14매)</td>
-<td align="left"><code>기동력 강화</code>, <code>덱 압축</code>, <code>보급속도 강화</code>, <code>숙련된 이동</code>, <code>전략적 우위</code>, <code>체력 한칸 증가(푸라닭)</code>, <code>한계 돌파</code></td>
-<td align="left">정상(<code>1x1</code>) 점령 또는 2킬 달성 시 획득하는 강력한 영구/특수 보너스 카드</td>
-</tr>
-<tr>
-<td align="left"><strong>기본 덱</strong></td>
-<td align="left"><strong>일반 카드 &amp; 공용 토큰</strong></td>
-<td align="left">인당 기본 세트(<code>이동 3 + 방어 2 + 공격 2</code>), 전체 인쇄 컴포넌트 112매</td>
-<td align="left">체력 토큰 16개, 방어 토큰 12개, 방향 지시 토큰 12개</td>
-</tr>
-</tbody></table></div>
-<hr>
+
+<section class="detail-section-card editorial-body" id="media">
+  <div class="detail-section-header"><h2>시연 영상 및 사진</h2><span class="detail-section-badge">02 · MEDIA</span></div>
+  <div class="media-placeholder-box">
+    <strong>실물 보드판 · 플레이 사진 추가 예정</strong>
+    현재 진입 카드 아이콘이 적용되어 있으며, 3D 피라미드 보드판과 실제 플레이 사진을 이곳에 추가할 예정입니다.
+  </div>
 </section>
-<section class="content-section editorial-body" id="role"><h2>담당 역할 및 핵심 기여</h2><h3>인 팀(1조) 내 본인 담당 영역 (제작 PM · 시스템 기획 담당)</h3>
-<ul>
-<li><strong>프로젝트 매니징 및 문서화 총괄</strong>:<ul>
-<li><code>Notion</code> 마일스톤 관리(44개 작업·회의 항목 운영) 및 <code>Google Docs</code> 전체 회의록(<code>전체 회의록_.docx</code>) 기록·관리</li>
-</ul>
-</li>
-<li><strong>핵심 규칙 및 <code>7x7x4</code> 입체 보드판 시스템 설계</strong>:<ul>
-<li>4단계 피라미드 보드판 구조, 고저차 이동 페널티(이동 카드 2장 소모) 및 사거리 반감(2칸→1칸) 규칙, 6색 범위 표시 체계 설계</li>
-<li>플레이테스트에서 발견된 예외 상황(&#39;구멍 뚫린 룰&#39;) 첨삭 및 전체 카드 디자인 리뉴얼 주도 (<code>2025.11.05 ~ 11.10</code>)</li>
-</ul>
-</li>
-<li><strong>Figma 디지털 프로토타이핑 및 밸런스 패치</strong>:<ul>
-<li>Figma를 활용해 온라인에서 즉시 테스트 가능한 디지털 보드게임 프로토타입(<code>G1_BoardGame-Prototyping</code>) 구축</li>
-<li>흥미 곡선 분석 기반의 밸런스 조정 및 시연 데이 이후 재미가 떨어지던 <strong>검객·검투사 추가 밸런싱</strong>(<code>2025.11.24 ~ 11.26</code>) 직접 수행</li>
-</ul>
-</li>
-<li><strong>룰북·원페이저·발표 PPT 제작 및 게임 마스터(GM) 수행</strong>:<ul>
-<li>초심자가 1시간 내 규칙을 습득할 수 있도록 <strong>공식 룰북(<code>1조_룰북.pdf</code>), 원페이저(<code>1조_원페이저.pdf</code>), 최종 발표 PPT</strong> 제작</li>
-<li>공식 시연 데이(<code>11.24</code>) 및 반 학우 대상 임시 룰북 설명회(<code>11.27</code>)에서 게임 마스터(GM) 수행</li>
-</ul>
-</li>
-<li><strong>실물 보드판·컴포넌트 제작 및 리스크 관리</strong>:<ul>
-<li>약 3만 원 예산 내 재료(16mm 토큰타일, 38mm 보드타일, 스티로폼 3cm, 프로텍터, 라벨지) 선정·구매, 1·2차 실물 보드판 제작, 3D 프린팅 일정 지연 대비 <strong>임시 기물 카드홀더 선제 제작</strong>(<code>11.12 ~ 11.16</code>) 및 최종 3D 프린터 기물 출력 완수</li>
-</ul>
-</li>
-</ul>
-<hr>
+
+<section class="detail-section-card editorial-body" id="core">
+  <div class="detail-section-header"><h2>내가 만든 핵심 규칙</h2><span class="detail-section-badge">03 · CORE DESIGN</span></div>
+  <div class="easy-box-grid">
+    <div class="easy-box">
+      <span class="easy-box-title">1) 4층 피라미드 보드판과 높이 규칙</span>
+      <p>1층(7×7)부터 4층 꼭대기(1×1)까지 올라가는 입체 판입니다. 높은 곳으로 올라갈 때는 한 차례에 <strong>이동 카드를 2번</strong> 써야 하고, 아래에서 위를 때릴 때는 공격 거리가 절반(2칸→1칸)으로 줄어듭니다.</p>
+    </div>
+    <div class="easy-box">
+      <span class="easy-box-title">2) 눈치 싸움: 3턴 동시 공개</span>
+      <p>한 라운드마다 기본 이동 2장 + 새로 뽑은 3장으로 총 5장을 듭니다. 3턴 동안 쓸 카드와 방향 토큰을 미리 뒤집어 둔 뒤, 동시에 한 장씩 공개하며 움직이고 싸웁니다.</p>
+    </div>
+    <div class="easy-box">
+      <span class="easy-box-title">3) 꼭대기 보상 &amp; 2킬 보너스</span>
+      <p>4층 꼭대기에 도착하면 강력한 <strong>황금 카드</strong>를 얻고 아래층으로 내려갑니다. 숨어만 있지 않도록 적을 2명 쓰러뜨려도 체력 회복이나 황금 카드를 바로 줍니다.</p>
+    </div>
+    <div class="easy-box">
+      <span class="easy-box-title">4) 6가지 색깔 공격 범위표 &amp; 4가지 직업</span>
+      <p>처음 하는 사람도 헷갈리지 않게 카드 칸을 6가지 색으로 통일했습니다. 검객·검투사·궁수·야만전사(각 4장씩)와 황금 카드 14장, 일반 카드 112장으로 총 142장을 만들었습니다.</p>
+    </div>
+  </div>
 </section>
-<section class="content-section editorial-body" id="process"><h2>제작 프로세스 및 작업 타임라인</h2><p>Notion <code>WorkingList</code> 및 <code>전체 회의록_.docx</code>에 기록된 실제 제작 과정입니다.</p>
-<div class="table-scroll" tabindex="0" role="region" aria-label="자료 비교표"><table>
-<thead>
-<tr>
-<th align="left">단계</th>
-<th align="left">기간</th>
-<th align="left">주요 수행 내용 (회의록 및 태스크 기록 기준)</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><strong>1단계: 핵심 재미 도출 및 입체 보드판 구상</strong></td>
-<td align="left"><code>2025.09.22 ~ 09.29</code></td>
-<td align="left">1차 온·오프라인 회의: 팀원별 선호 게임(텍사스 홀덤·머핀타임·달무티·부루마블)의 핵심 재미 4가지를 융합해 <code>7x7x4</code> 피라미드 배틀로얄 콘셉트 확정</td>
-</tr>
-<tr>
-<td align="left"><strong>2단계: 4대 클래스·황금카드 기획 및 1~2차 프로토타입</strong></td>
-<td align="left"><code>2025.10.13 ~ 11.03</code></td>
-<td align="left">4대 클래스 스킬 16매 및 황금카드 7종 기획, <strong>1차 프로토타입(<code>10.22</code>)</strong> 및 **2차 프로토타입(<code>10.29</code>)**Figma 온라인 테스트 진행, 흥미 곡선 비교 분석</td>
-</tr>
-<tr>
-<td align="left"><strong>3단계: 룰 첨삭, 3~4차 프로토타입 및 1·2차 실물화</strong></td>
-<td align="left"><code>2025.11.05 ~ 11.19</code></td>
-<td align="left">6색 카드 범위 체계 도입 및 카드 디자인 전면 개편(<code>11.05~11.10</code>), <strong>3~4차 프로토타입(<code>11.10~11.15</code>)</strong>, 약 3만 원 예산 내 실물 컴포넌트 발주, 룰북/원페이저 제작, 1·2차 실물 보드판 제작 및 임시 기물 홀더 제작</td>
-</tr>
-<tr>
-<td align="left"><strong>4단계: 공식 시연 데이(5차), 추가 밸런싱 및 최종 완성</strong></td>
-<td align="left"><code>2025.11.24 ~ 11.29</code></td>
-<td align="left">정규 강의 <strong>공식 시연 데이(<code>11.24</code>)</strong>, 실물 플레이 피드백 기반 <strong>검객·검투사 추가 밸런싱(<code>11.24~11.26</code>)</strong>, 3D 프린터 기물 최종 출력(<code>11.26~11.27</code>), 반 학우 대상 임시 룰북 설명회(<code>11.27</code>), 최종 제출(<code>11.29</code>)</td>
-</tr>
-</tbody></table></div>
-<hr>
+
+<section class="detail-section-card editorial-body" id="troubleshooting">
+  <div class="detail-section-header"><h2>문제 해결 이야기</h2><span class="detail-section-badge">04 · TROUBLESHOOTING</span></div>
+  <div class="easy-box-grid">
+    <div class="easy-box">
+      <span class="easy-box-title">사례 1. 카드 범위 계산이 어렵고 게임이 멈추던 문제</span>
+      <ul>
+        <li><strong>무슨 문제?</strong> 1차 테스트에서 공격 범위를 글로 읽고 계산하느라 게임이 너무 느려졌고, 사다리 칸을 막으면 아무도 못 올라갔습니다.</li>
+        <li><strong>어떻게 고쳤나?</strong> 카드를 <strong>6가지 색깔 칸</strong>으로 바꿔 한눈에 보이게 만들었고, 사다리 대신 <strong>이동 카드 2장</strong>을 쓰면 어디서든 올라갈 수 있게 고쳤습니다.</li>
+        <li><strong>결과</strong> 설명 시간이 크게 줄고, 공격과 이동이 활발해졌습니다.</li>
+      </ul>
+    </div>
+    <div class="easy-box">
+      <span class="easy-box-title">사례 2. 직업 스킬이 안 나오고 3D 프린터가 늦어지던 문제</span>
+      <ul>
+        <li><strong>무슨 문제?</strong> 기본 카드가 덱에 너무 많아 직업 스킬이 손에 안 잡혔고, 시연 날짜에 맞춰 3D 프린팅 말이 안 나올 위험이 있었습니다.</li>
+        <li><strong>어떻게 고쳤나?</strong> <strong>기본 이동 2장은 손에 고정</strong>하고 덱에서 3장만 뽑게 바꿨습니다. 말은 종이로 <strong>임시 카드홀더</strong>를 먼저 만들어 테스트를 무사히 마친 뒤 최종 3D 출력을 붙였습니다.</li>
+      </ul>
+    </div>
+  </div>
 </section>
-<section class="content-section editorial-body" id="troubleshooting"><h2>문제 해결 및 개선 사례</h2><h3>사례 1. 1차 프로토타입(<code>10.22</code>) — 공격 범위 판정 부담, 사다리 고착화, 처치 동기 부족 해결</h3>
-<ul>
-<li><strong>발생 문제</strong>: Figma 보드판과 외부 추첨기(<code>piliapp</code>)로 40분간 진행한 1차 테스트에서 ① 텍스트와 단색으로만 표시된 공격 범위를 매번 계산하기 피로하다는 점, ② 층간 이동을 특정 &#39;사다리 칸&#39;으로 제한할 경우 해당 길목이 막혀 게임이 고착화될 우려, ③ 위험을 감수하고 적을 공격해 처치할 메리트가 부족하다는 점이 드러났습니다.</li>
-<li><strong>해결 과정</strong>:<ol>
-<li>카드 격자를 <strong>6색 범위 체계</strong>(회색·연노랑·노랑·초록·빨강·연분홍)로 리뉴얼해 방향 토큰만 맞추면 즉시 타격 범위를 판정할 수 있게 개선했습니다.</li>
-<li>고정 사다리 칸 대신 <strong>&#39;한 페이즈 내 이동 카드 2장 소모 시 상위 층 등반&#39;</strong> 규칙을 채택해 어느 방향에서든 전략적 등반이 가능하도록 자유도를 높였습니다.</li>
-<li>적 2명 처치 시 체력 회복 또는 황금 카드를 즉시 제공하는 <strong>&#39;킬 메리트&#39;</strong> 규칙을 신설해 적극적인 교전을 유도했습니다.</li>
-</ol>
-</li>
-</ul>
-<h3>사례 2. 2차 프로토타입(<code>10.29</code>) — 기본 카드 비중 과다로 인한 직업 개성 약화 및 클래스 밸런스 조정</h3>
-<ul>
-<li><strong>발생 문제</strong>: 기본 이동·공격·방어 카드를 모두 덱에 넣어 드로우하게 했더니 기본 카드 비중이 너무 커서 정작 각 직업의 고유 스킬 카드가 손에 잘 잡히지 않았고, 초반 야만전사의 과강세, 검객의 &#39;납도&#39; 의존도 과다, 검투사의 메리트 부족, 궁수의 기동성 부족이 확인되었습니다.</li>
-<li><strong>해결 과정</strong>:<ol>
-<li><strong>&#39;기본 이동 카드 2장 상시 손패 보유 + 매 페이즈 3장 드로우(5장 손패)&#39;</strong> 체제로 개편하여 이동의 안정성을 보장하면서도 매 페이즈 직업 스킬 카드가 활발히 순환되도록 해결했습니다.</li>
-<li>3~4차 프로토타입(<code>11.10~11.15</code>)과 공식 시연 데이(<code>11.24</code>) 이후 핀포인트 패치(<code>11.24~11.26</code>)를 통해 각 직업의 전용 토큰(납도·압도·화살·표식) 효과와 공격 범위를 정밀 교정했습니다.</li>
-</ol>
-</li>
-</ul>
-<h3>사례 3. 1차 실물 보드판 구조 보완 및 3D 프린터 출력 지연 리스크 대응</h3>
-<ul>
-<li><strong>발생 문제</strong>: 스티로폼과 폼보드로 제작한 1차 실물 보드판의 단차 시인성 보완이 필요했고, 3D 프린터 기물 출력이 시연 일정보다 지연될 리스크가 있었습니다.</li>
-<li><strong>해결 과정</strong>: <code>11.13~11.14</code> 2차 실물화 작업을 통해 38mm 보드타일과 3cm 스티로폼 단차를 결합한 견고한 피라미드 보드판을 완성하고, 3D 프린팅 지연에 대비해 <strong><code>11.12~11.16</code> 기간에 &#39;임시 기물 카드홀더&#39;를 선제 제작</strong>하여 플레이테스트를 차질 없이 완수한 뒤 최종 3D 프린터 기물까지 출력했습니다.</li>
-</ul>
-<hr>
-</section>
-<section class="content-section editorial-body" id="showcase"><h2>핵심 결과물 및 시연 자료 목록</h2><ul>
-<li><strong>&#39;최후의 전사&#39; 실물 보드게임 풀 세트</strong>:<ul>
-<li><code>7x7 → 5x5 → 3x3 → 1x1</code> 4단계 3D 피라미드형 입체 보드판</li>
-<li>총 <strong>142매</strong> 카드 덱 (직업 특수 16매, 황금 카드 14매, 일반 카드 컴포넌트 112매)</li>
-<li>직업 전용 토큰(납도, 압도, 화살, 표식), 체력 토큰(16개), 방어 토큰(12개), 방향 지시 토큰(12개), 3D 프린터 출력 기물 및 임시 기물 홀더 (총 제작 예산 약 3만 원 내외)</li>
-</ul>
-</li>
-<li><strong>원본 링크 모음 (Google Drive &amp; Figma)</strong>:<ul>
-<li><strong>Google Drive 전체 자료 폴더</strong>: <a href="https://drive.google.com/drive/folders/1W3gCVJMAAcFXXPmWWhREGKB_PU-YJWGN?usp=drive_link" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li>
-<li><strong>Figma 디지털 프로토타입 보드</strong>: <a href="https://www.figma.com/design/8CI9f9a8aW8PeohPDVeCgs/G1_BoardGame-Prototyping?node-id=0-1&t=g4LMfk7SkQxNIq4Q-1" target="_blank" rel="noopener noreferrer">Figma 원본 보기</a></li>
-<li><strong>Figma 공식 룰북 디자인</strong>: <a href="https://www.figma.com/design/LNVrx4033vCf62FyP52WTT/G1_BoardGame-RuleBook?node-id=0-1&t=S0mgSU4QQ2hkH1aT-1" target="_blank" rel="noopener noreferrer">Figma 원본 보기</a></li>
-<li><strong>Figma 카드·토큰 출력물 디자인</strong>: <a href="https://www.figma.com/design/LguMDPTgfkIAJgHoQCQW7i/BoardGame-LabelDesign?node-id=40-2&t=qkkvISCEphGWIvdu-1" target="_blank" rel="noopener noreferrer">Figma 원본 보기</a></li>
-</ul>
-</li>
-</ul>
-<hr>
-</section>
-<section class="content-section editorial-body" id="takeaways"><h2>배운 점과 아쉬운 점 / 회고</h2><ul>
-<li><strong>배운 점 (Learned)</strong>:<ul>
-<li><strong>애자일(Agile) 디지털 프로토타이핑과 순환 검증의 힘</strong>: 실물 제작에 앞서 Figma로 디지털 프로토타입을 먼저 구축해 테스트하며, 문서상으로는 보이지 않던 규칙의 허점(드로우 비중, 판정 피로도, 고지 고착화)을 조기에 발견하고 수정하는 순환 개발 프로세스를 체득했습니다.</li>
-<li><strong>흥미 곡선(Interest Curve)과 유저 경험 이해</strong>: 설계자가 의도한 재미와 실제 플레이어가 현장에서 느끼는 흥미 곡선이 다를 수 있음을 깨달았고, 5회의 플레이테스트를 통해 그 간극을 좁히는 실무 감각을 길렀습니다.</li>
-</ul>
-</li>
-<li><strong>아쉬운 점 (Lacked)</strong>:<ul>
-<li><strong>초기 밸런싱 기준점(Baseline) 설정의 부재</strong>: 초기 기획 단계에서 수치 밸런싱의 기준점을 먼저 세우지 않아 중반부에 진영 유불리와 직업 간 격차를 잡는 데 예상보다 많은 시간이 소요되었습니다. 이 경험은 이후 게임 개발 프로젝트에서 초기 데이터 테이블 설계와 기준 수치 설정을 선행하는 습관으로 이어졌습니다.</li>
-</ul>
-</li>
-</ul>
+
+<section class="detail-section-card editorial-body" id="result">
+  <div class="detail-section-header"><h2>결과물 링크 &amp; 회고</h2><span class="detail-section-badge">05 · RESULT &amp; TAKEAWAY</span></div>
+  <ul>
+    <li><strong>Google Drive 전체 자료 폴더</strong>: <a href="https://drive.google.com/drive/folders/1W3gCVJMAAcFXXPmWWhREGKB_PU-YJWGN?usp=drive_link" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li>
+    <li><strong>Figma 디지털 프로토타입 보드</strong>: <a href="https://www.figma.com/design/8CI9f9a8aW8PeohPDVeCgs/G1_BoardGame-Prototyping?node-id=0-1&t=g4LMfk7SkQxNIq4Q-1" target="_blank" rel="noopener noreferrer">Figma 원본 보기</a></li>
+    <li><strong>Figma 공식 룰북</strong>: <a href="https://www.figma.com/design/LNVrx4033vCf62FyP52WTT/G1_BoardGame-RuleBook?node-id=0-1&t=S0mgSU4QQ2hkH1aT-1" target="_blank" rel="noopener noreferrer">Figma 원본 보기</a></li>
+    <li><strong>Figma 카드·토큰 디자인</strong>: <a href="https://www.figma.com/design/LguMDPTgfkIAJgHoQCQW7i/BoardGame-LabelDesign?node-id=40-2&t=qkkvISCEphGWIvdu-1" target="_blank" rel="noopener noreferrer">Figma 원본 보기</a></li>
+  </ul>
+  <p><strong>남긴 점</strong>: 머릿속으로 재밌을 것 같은 규칙도 직접 굴려보면 막히는 곳이 꼭 나온다는 걸 배웠습니다. 실물을 만들기 전에 Figma로 5번 테스트하며 고친 덕분에, 이후 게임 개발에서도 기준 수치를 먼저 정하고 테스트하는 습관이 생겼습니다.</p>
 </section><footer class="detail-footer-nav"><a class="detail-nav-btn" href="../index.html#projects">프로젝트 목록</a></footer></main></div><div class="floating-theme-fab" id="floatingThemeFab" aria-label="테마 설정">
     <div class="theme-fab-spheres" aria-hidden="true" id="theme-options" inert="">
       <button class="theme-fab-sphere" data-theme-set="light" title="라이트 모드" aria-label="라이트 모드" type="button" tabindex="-1">

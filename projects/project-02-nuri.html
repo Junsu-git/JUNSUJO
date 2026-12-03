@@ -1,157 +1,86 @@
 <!doctype html>
-<html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>누리살이 | 조준수 포트폴리오</title><meta name="description" content="7단계 곡물 가공과 운반 대기열, 강화·도감 수집을 연결한 2D 방치형 게임입니다. GameAIfy AI 기술상을 수상했습니다."><script src="../assets/js/theme-init.js"></script><link rel="stylesheet" href="../assets/css/portfolio-system.css"><link rel="stylesheet" href="../assets/css/project-detail.css"></head><body><a class="skip-link" href="#main-content">본문 바로가기</a><header class="mobile-header"><a class="back-link-btn" href="../index.html#projects">← 프로젝트 목록</a><span class="header-caption">JUNSU JO / PORTFOLIO</span></header><div class="detail-layout-container"><aside class="toc-rail-container" aria-label="페이지 목차"><div class="toc-rail-title">ON THIS PAGE</div><nav class="toc-track-line" aria-label="상세 목차"><a class="toc-item-link" href="#growth">경험 평가와 배운 점</a><a class="toc-item-link" href="#overview">개요 및 기획 의도</a><a class="toc-item-link" href="#role">담당 역할 및 핵심 기여</a><a class="toc-item-link" href="#architecture">C# 시스템 아키텍처 및 AI 제작 파이프라인</a><a class="toc-item-link" href="#troubleshooting">문제 해결 및 트러블슈팅 사례</a><a class="toc-item-link" href="#showcase">핵심 결과물 및 시연 자료 목록</a><a class="toc-item-link" href="#takeaways">배운 점과 아쉬운 점 / 회고</a></nav></aside><main class="detail-main-content" id="main-content"><div class="detail-page-heading"><span class="eyebrow">PROJECT / WORK RECORD</span><h1>누리살이</h1><p class="detail-sub-title">7단계 곡물 가공과 운반 대기열, 강화·도감 수집을 연결한 2D 방치형 게임입니다. GameAIfy AI 기술상을 수상했습니다.</p></div><div class="project-fact-strip"><span>대표 프로젝트 2</span><span>PM · 메인 프로그래밍</span><span>2학년 하계방학 (2025.06 ~ 2025.08 / 집중 개발 일지 2025.07.15 ~ 2025.08.31, 최종 수상 2025.09.15)</span></div><section class="learning-growth-card editorial-body" id="growth"><h2>경험 평가와 배운 점</h2><h3>수행 전 (BEFORE: 직면한 과제와 한계)</h3>
-<ul>
-<li><strong>2인 소규모 팀의 리소스 한계와 AI 툴의 제약</strong>: 2인 체제로 농사·도정 시설 7단계, 일꾼, 도감, UI, 사운드를 모두 제작해야 했으며, <code>GameAIfy</code>로 생성한 UI는 통짜 이미지로 출력되어 인게임에서 크기 조절·재사용이 불가능했고 <code>Open Pose</code> 기능 부재로 캐릭터 애니메이션 제작이 막히는 문제가 있었습니다.</li>
-<li><strong>데이터 변경과 UI 갱신의 결합 문제</strong>: 재화, 건물/알바 강화 단계, 도감 해금, 미션 진행도가 실시간으로 변하는 방치형 게임 특성상, 초기에는 <code>UniRx</code> 같은 반응형 구독 구조를 도입하지 못해 데이터 변경 시마다 UI의 <code>Load</code> 함수를 수동 호출하는 높은 결합도를 겪었습니다.</li>
-</ul>
-<h3>수행 후 (AFTER: 달성한 성과 및 역량 성장)</h3>
-<ul>
-<li><strong><code>ScriptableObject</code> 분리 설계 및 <code>BuildingQueue</code> 파이프라인 구축</strong>: 정적 템플릿(<code>ScriptableObject</code>)과 런타임 진행 데이터를 분리하고, <code>[드랍 생성 → 운반 알바 픽업 → 다음 건물 대기열(BuildingQueue) 등록 → 정제 후 재드랍]</code>으로 이어지는 7단계 자동화 파이프라인과 오프라인 보상·세이브 무결성을 완성했습니다.</li>
-<li><strong>AI 파이프라인 한계 돌파 및 <code>AI 기술상</code> 수상</strong>: 클립 스튜디오(Clip Studio Paint) 아웃라인 분할로 모듈형 UI를 구축하고, <code>GameAIfy Creative Reference</code>와 <code>Cartoon FX</code>를 결합해 모션 애니메이션을 구현하며 <code>Udio</code> AI로 BGM/효과음까지 통합해 **GameAIfy 공모전 <code>AI 기술상</code>**을 수상했습니다.</li>
-</ul>
-<hr>
+<html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>누리살이 | 조준수 포트폴리오</title><meta name="description" content="7단계 곡물 가공과 운반 대기열, 강화·도감 수집을 연결한 2D 방치형 게임입니다. GameAIfy AI 기술상을 수상했습니다."><script src="../assets/js/theme-init.js"></script><link rel="stylesheet" href="../assets/css/portfolio-system.css"><link rel="stylesheet" href="../assets/css/project-detail.css"></head><body><a class="skip-link" href="#main-content">본문 바로가기</a><header class="mobile-header"><a class="back-link-btn" href="../index.html#projects">← 프로젝트 목록</a><span class="header-caption">JUNSU JO / PORTFOLIO</span></header><div class="detail-layout-container"><aside class="toc-rail-container" aria-label="페이지 목차"><div class="toc-rail-title">ON THIS PAGE</div><nav class="toc-track-line" aria-label="상세 목차"><a class="toc-item-link" href="#profile">1. 프로젝트 한눈에 보기</a><a class="toc-item-link" href="#media">2. 시연 영상 및 사진</a><a class="toc-item-link" href="#core">3. 내가 만든 핵심 기능</a><a class="toc-item-link" href="#troubleshooting">4. 문제 해결 이야기</a><a class="toc-item-link" href="#result">5. 결과물 링크 &amp; 회고</a></nav></aside><main class="detail-main-content" id="main-content"><div class="detail-page-heading"><span class="eyebrow">PROJECT 02 · UNITY 2D IDLE GAME</span><h1>누리살이</h1><p class="detail-sub-title">수확한 벼를 7단계 건물로 옮겨 다듬고 도감을 모으는 2D 방치형 게임입니다.</p></div>
+
+<section class="project-profile-card" id="profile" aria-label="프로젝트 한눈에 보기">
+  <div class="project-profile-top">
+    <div class="project-profile-icon">
+      <span style="font:700 1.4rem/1 var(--font-mono);color:var(--blue-text);">P02</span>
+    </div>
+    <div>
+      <span class="project-profile-eyebrow">01 · PROJECT PROFILE</span>
+      <h2 class="project-profile-title">누리살이</h2>
+      <p class="project-profile-summary">황폐해진 땅에서 '청벼'를 수확해 건조·탈곡·마법 부여까지 7단계 건물로 가공하는 2D 방치형 게임입니다. 2인 팀에서 PM과 C# 프로그래밍을 전담해 완성했고, GameAIfy AI 기반 게임제작 공모전에서 AI 기술상을 받았습니다.</p>
+    </div>
+  </div>
+  <dl class="project-profile-meta">
+    <div class="project-profile-meta-item"><dt>프로젝트 기간</dt><dd>2025.06 ~ 2025.08 (집중 개발 07.15 ~ 08.31 · 수상 09.15)</dd></div>
+    <div class="project-profile-meta-item"><dt>담당 역할 · 팀</dt><dd>PM · 메인 C# 프로그래머 (2인 팀 / 현명한 청년들)</dd></div>
+    <div class="project-profile-meta-item"><dt>최종 결과</dt><dd>PC 실행 빌드 완성 · GameAIfy 공모전 AI 기술상 수상</dd></div>
+    <div class="project-profile-meta-item"><dt>사용 기술</dt><dd>Unity 6.0 · C# · ScriptableObject · GameAIfy · Udio AI</dd></div>
+  </dl>
 </section>
-<section class="content-section editorial-body" id="overview"><h2>개요 및 기획 의도</h2><h3>기획 의도 및 세계관</h3>
-<ul>
-<li><strong>&#39;마비노기 모바일&#39; 생활 콘텐츠 모티브의 방치형 재해석</strong>: 평소 즐겨 플레이하던 게임의 채집·가공 생활 콘텐츠에서 느낀 성취감을 모티브로, 바쁜 현대인이 짧은 조작과 방치만으로도 생산 라인이 돌아가는 시각적 만족감을 느낄 수 있는 힐링 방치형 시뮬레이션을 기획했습니다.</li>
-<li><strong>세계관 스토리</strong>: 마력 폭주로 황폐해진 대지에서 유일하게 정화의 힘을 지닌 마법의 벼 **&#39;청벼&#39;**를 발견한 주인공이, 정령들과 함께 벼를 수확하고 <strong>7단계의 정제(도정) 과정</strong>을 거쳐 고품질 곡물로 가공하며 오염된 땅과 생태계를 되살려 나가는 이야기입니다.</li>
-</ul>
-<h3 id="mechanics">핵심 게임 규칙 및 7단계 정제·자동화 루프</h3>
-<p>단순 클릭만으로 숫자가 오르는 클리커를 넘어, <strong>건물 간 물류 이동과 7단계 도정 공정</strong>이 맞물려 돌아가는 구조로 설계했습니다.</p>
-<pre><code class="language-text">[1단계: 수확] ➔ [2단계: 건조] ➔ [3단계: 탈곡] ➔ [4단계: 왕겨 제거]
-   ➔ [5단계: 미강 제거] ➔ [6단계: 세척 및 살균] ➔ [7단계: 마법 부여]
-       ↓
-[고품질 곡물 도감(Collection) 등록 &amp; 상위 탐색 생명체/알바 해금 &amp; 재투자]
-</code></pre>
-<ol>
-<li><strong>클리커 &amp; 자동 수확 정령</strong>:<ul>
-<li>플레이어가 논을 직접 클릭해 벼를 수확하거나, 소환된 정령이 일정 주기로 자동 수확을 수행합니다. 클리커 강화 시 1회 수확량과 도감 수집 확률 보정이 증가합니다.</li>
-</ul>
-</li>
-<li><strong>7단계 정제 건물과 전이 확률</strong>:<ul>
-<li>수확된 작물은 건조 → 탈곡 → 왕겨 제거 → 미강 제거 → 세척·살균 → 마법 부여의 7단계 건물을 거치며 가치가 상승합니다.</li>
-<li>각 건물을 강화하면 <strong>가공된 곡물의 가치</strong>, <strong>신규 도감 등장 확률</strong>, 그리고 <strong>다음 단계 건물로 넘어갈 전이(Transfer) 확률</strong>이 증가합니다.</li>
-</ul>
-</li>
-<li><strong>운반 생명체(알바)와 건물 대기열(<code>BuildingQueue</code>)</strong>:<ul>
-<li>각 공정에서 배출된 드랍 아이템을 운반 생명체(알바)가 픽업하여 다음 단계 건물의 대기열(<code>BuildingQueue</code>)로 운반합니다.</li>
-</ul>
-</li>
-<li><strong>강화소(<code>Forge UI</code>)와 선형 미션·대화 체인</strong>:<ul>
-<li>건물 클릭 시 열리는 통합 허브인 <code>Forge UI</code>에서 <strong>클리커 / 건물 / 알바</strong>를 한눈에 강화·해금할 수 있으며, 약 8개 챕터 분량의 선형 미션과 NPC 대화 스토리가 성장을 가이드합니다.</li>
-</ul>
-</li>
-</ol>
-<hr>
+
+<section class="detail-section-card editorial-body" id="media">
+  <div class="detail-section-header"><h2>시연 영상 및 사진</h2><span class="detail-section-badge">02 · MEDIA</span></div>
+  <div class="media-placeholder-box">
+    <strong>인게임 플레이 영상 · 건물 화면 추가 예정</strong>
+    7단계 곡물 가공 라인, 운반 알바 움직임, 강화소(Forge UI) 화면을 이곳에 추가할 예정입니다.
+  </div>
 </section>
-<section class="content-section editorial-body" id="role"><h2>담당 역할 및 핵심 기여</h2><h3>인 팀 (<code>현명한 청년들</code>) 역할 분담</h3>
-<ul>
-<li><strong>조준수 (본인 — 프로젝트 매니저(PM) &amp; 메인 프로그래머)</strong>:<ul>
-<li><strong>PM 및 총괄 기획</strong>: 전체 게임 루프 및 7단계 정제 시스템 기획, 개발 일정/마일스톤 관리(<code>2025.07.15 ~ 08.31</code>), 공모전 중간 미션 및 최종 제출 문서(<code>기획서</code>, <code>증빙자료</code>, <code>에셋리스트</code>) 작성, 플레이 영상 촬영 및 발표</li>
-<li><strong>클라이언트 시스템 프로그래밍 (<code>Unity 6.0 / C#</code> 전담)</strong>:<ul>
-<li><strong><code>ScriptableObject</code> 기반 아키텍처</strong>: 건물(<code>Building</code>) 및 일꾼(<code>Worker</code>)의 정적 템플릿 SO와 런타임 세이브 데이터를 분리 설계 (<code>07.15 ~ 07.25</code>)</li>
-<li><strong>드랍·운반·건물 대기열(<code>BuildingQueue</code>) 파이프라인</strong>: 드랍 아이템 생성 → 알바 픽업 → 다음 건물 대기열 등록 → 가공 완료 후 재드랍으로 이어지는 전이 파이프라인 및 큐 만석 시 재시도/자원 환산 예외 처리 구현 (<code>07.26 ~ 08.05</code>)</li>
-<li><strong>강화소(<code>Forge UI</code>) 및 비용 스케일링</strong>: 건물 클릭 연동 강화소 허브 UI 및 단계별 강화 비용/성능 스케일링 로직 구현 (<code>08.06 ~ 08.13</code>)</li>
-<li><strong>도감(<code>Collection</code>) 및 선형 미션·대화 체인</strong>: 곡물 등급별 도감 해금·보상 시스템과 미션↔NPC 대화가 선형으로 이어지는 스토리 체인(중복 수령 방지, CPS 텍스트 출력 속도 조절) 구현 (<code>08.14 ~ 08.25</code>)</li>
-<li><strong>오프라인 방치 보상·사운드·빌드 폴리싱</strong>: 미접속 시간 기반 오프라인 보상 정산, <code>Udio</code> AI 기반 BGM/효과음 매니저 연동, 화면 비율 고정·윈도우 모드·<code>VSync</code>·<code>ESC</code> 종료 패널 등 최종 빌드 안정화 (<code>08.26 ~ 08.31</code>)</li>
-</ul>
-</li>
-</ul>
-</li>
-<li><strong>조완우 (팀원 — 아트 &amp; 연출 담당)</strong>:<ul>
-<li>캐릭터/건물 페르소나 기획 및 <code>GameAIfy</code> 기반 2D 에셋 생성·후가공</li>
-<li>환경설정 UI 리소스, 클립 스튜디오 UI 분할 리소스, 캐릭터 스프라이트 애니메이션 및 <code>Cartoon FX</code> 이펙트 연출</li>
-</ul>
-</li>
-</ul>
-<hr>
+
+<section class="detail-section-card editorial-body" id="core">
+  <div class="detail-section-header"><h2>내가 만든 핵심 기능</h2><span class="detail-section-badge">03 · ARCHITECTURE &amp; C#</span></div>
+  <div class="easy-box-grid">
+    <div class="easy-box">
+      <span class="easy-box-title">1) 7단계 곡물 가공 &amp; 대기열(BuildingQueue)</span>
+      <p>수확 → 건조 → 탈곡 → 왕겨 제거 → 미강 제거 → 세척·살균 → 마법 부여로 이어집니다. 이전 건물에서 나온 곡물을 운반 알바가 주워 다음 건물 줄(<code>BuildingQueue</code>)에 넣어줍니다.</p>
+    </div>
+    <div class="easy-box">
+      <span class="easy-box-title">2) 기본 정보와 저장 데이터 분리</span>
+      <p>건물과 알바의 기본 능력치는 변하지 않는 틀(<code>ScriptableObject</code>)에 두고, 플레이하면서 바뀌는 레벨·돈·해금 기록만 따로 저장해 밸런스 수정이 편하게 만들었습니다.</p>
+    </div>
+    <div class="easy-box">
+      <span class="easy-box-title">3) 강화소(Forge UI) · 도감 · 미션 체인</span>
+      <p>건물을 누르면 열리는 강화소에서 클리커·건물·알바를 한꺼번에 업그레이드합니다. 미션을 깨면 NPC 대화가 이어지고, 끈 시간만큼 오프라인 보상도 계산해 줍니다.</p>
+    </div>
+    <div class="easy-box">
+      <span class="easy-box-title">4) 2인 팀을 위한 AI 에셋 제작 파이프라인</span>
+      <p>그림은 <code>GameAIfy</code> + 클립 스튜디오로, 배경음과 효과음은 <code>Udio AI</code>로 만들어 2명만으로도 모든 화면과 소리를 채웠습니다.</p>
+    </div>
+  </div>
+  <p><em>※ 향후 이 섹션에서 <code>BuildingQueue</code>, 데이터 저장, 미션 체인 C# 코드 리뷰 페이지로 바로 연결할 예정입니다.</em></p>
 </section>
-<section class="content-section editorial-body" id="architecture"><h2>C# 시스템 아키텍처 및 AI 제작 파이프라인</h2><h3>주요 클라이언트 구현 구조</h3>
-<ol>
-<li><strong><code>ScriptableObject</code> 템플릿과 런타임 데이터의 분리</strong>:<ul>
-<li>건물 7종과 일꾼(알바), 도감 아이템의 기본 능력치·해금 조건·아이콘 참조는 불변 <code>ScriptableObject</code> 템플릿으로 관리하고, 플레이 중 변동되는 레벨·해금 여부·보유 수량은 런타임 데이터 클래스로 분리하여 밸런싱 수정과 세이브/로드 무결성을 확보했습니다.</li>
-</ul>
-</li>
-<li><strong><code>BuildingQueue</code> 기반 물류 전이 파이프라인</strong>:<ul>
-<li>이전 건물에서 가공이 끝난 곡물이 드랍되면 유휴 상태의 운반 알바가 이를 탐색해 픽업하고, 다음 단계 건물의 <code>BuildingQueue</code>에 등록합니다.</li>
-<li>만약 다음 건물의 큐가 가득 찬(Full) 상태라면 대기 후 재시도하며, 전이 실패 또는 큐 초과 시에는 즉시 재화(자원)로 환산 처리하여 아이템 증발이나 데드락이 발생하지 않도록 방어했습니다.</li>
-</ul>
-</li>
-<li><strong>선형 미션 ↔ NPC 대화 체인 시스템</strong>:<ul>
-<li>특정 건물 해금, 강화 달성, 오프라인 보상 확인 등의 미션 조건이 충족되면 대응하는 NPC 대화 스크립트가 해금되고, 대화 및 보상 수령이 끝나면 다음 미션으로 자동 전이되는 선형 체인을 구축했습니다.</li>
-</ul>
-</li>
-</ol>
-<h3>AI 제작 파이프라인 (<code>GameAIfy</code> · <code>Udio</code> · <code>Gemini</code>)</h3>
-<ul>
-<li><strong>2D 그래픽 (<code>GameAIfy</code> + <code>Clip Studio Paint</code>)</strong>: 배경, 7단계 도정 건물, 농작물 아이콘, 정령·운반 생명체, UI 프레임을 <code>GameAIfy</code>로 생성하고 클립 스튜디오로 후가공했습니다.</li>
-<li><strong>사운드 (<code>Udio</code> AI)</strong>: 인게임 배경음악(BGM)과 수확·강화·버튼 클릭 등 효과음(SFX)을 음악 생성 AI인 **<code>Udio</code>(<code>http://Udio.com</code>)**로 제작해 AI로 제작한 사운드를 구축했습니다.</li>
-<li><strong>이펙트 및 폰트</strong>: <code>Cartoon FX Remaster Free</code> 파티클과 오픈 폰트 <code>학교안심 둥근미소</code>를 결합해 시각적 완성도를 높였습니다.</li>
-</ul>
-<hr>
+
+<section class="detail-section-card editorial-body" id="troubleshooting">
+  <div class="detail-section-header"><h2>문제 해결 이야기</h2><span class="detail-section-badge">04 · TROUBLESHOOTING</span></div>
+  <div class="easy-box-grid">
+    <div class="easy-box">
+      <span class="easy-box-title">사례 1. AI가 통짜 그림으로만 UI와 캐릭터를 주던 문제</span>
+      <ul>
+        <li><strong>무슨 문제?</strong> AI가 버튼과 글자를 한 장의 그림으로 묶어 버려서 Unity에서 버튼 크기를 늘릴 수 없었고, 캐릭터 움직임도 만들기 어려웠습니다.</li>
+        <li><strong>어떻게 고쳤나?</strong> '굵은 선' 조건으로 뽑은 뒤 클립 스튜디오에서 테두리별로 잘라 조립형 UI로 바꿨고, 같은 캐릭터를 참고시켜 눈 감은 모습·일하는 모습 프레임을 뽑아 애니메이션으로 만들었습니다.</li>
+      </ul>
+    </div>
+    <div class="easy-box">
+      <span class="easy-box-title">사례 2. 대기열이 꽉 차거나 저장 데이터가 꼬이던 문제</span>
+      <ul>
+        <li><strong>무슨 문제?</strong> 다음 건물의 대기열이 꽉 차면 곡물이 사라지거나 멈추는 위험이 있었고, 게임 초기화 시 예전 저장 기록이 남아 미션이 꼬였습니다.</li>
+        <li><strong>어떻게 고쳤나?</strong> 대기열이 꽉 차면 바로 돈으로 바꿔주도록 막았고, 초기화 시 잔존 데이터를 지우고 보상 중복 수령 방지 장치를 넣었습니다.</li>
+      </ul>
+    </div>
+  </div>
 </section>
-<section class="content-section editorial-body" id="troubleshooting"><h2>문제 해결 및 트러블슈팅 사례</h2><h3>사례 1. 잔존 세이브 데이터 충돌 및 운반 알바 방향(<code>flipX</code>)·해상도 버그 수정</h3>
-<ul>
-<li><strong>발생 문제 (<code>증빙자료 개발일지 08.26~08.31</code>)</strong>:<ol>
-<li>게임을 재시작하거나 초기화할 때 이전 세션의 잔존 세이브 데이터가 남아 해금 상태나 미션 진행도가 꼬이는 이슈가 발생했습니다.</li>
-<li>운반 생명체(알바)가 건물 사이를 왕복 이동할 때 이동 방향과 스프라이트 시선 방향이 반대로 뒤집히거나 스케일이 깨지는 현상이 나타났습니다.</li>
-<li>모니터 환경에 따라 화면 비율이 무너지거나 창 모드 전환 시 UI가 잘리는 문제가 있었습니다.</li>
-</ol>
-</li>
-<li><strong>해결 과정</strong>:<ol>
-<li>세이브 데이터 로드/초기화 시점에 잔존 데이터를 검증·정리하는 방어 로직과 미션 보상 중복 수령 방지 플래그를 추가했습니다.</li>
-<li>알바의 이동 목표 벡터에 따라 <code>SpriteRenderer.flipX</code>와 로컬 스케일을 일관되게 보정하도록 이동 컨트롤러를 수정했습니다.</li>
-<li>해상도 비율 유지 로직과 윈도우 모드 전환, <code>VSync</code> 토글 옵션, <code>ESC</code> 종료(<code>Quit</code>) 확인 패널을 추가해 PC 빌드 안정성을 확보했습니다.</li>
-</ol>
-</li>
-</ul>
-<h3>사례 2. <code>GameAIfy</code> 통짜 UI 생성 한계와 <code>Open Pose</code> 부재를 후가공 워크플로우로 해결</h3>
-<ul>
-<li><strong>발생 문제 (<code>증빙자료 AI 한계 극복 사례</code>)</strong>:<ol>
-<li><strong>UI 모듈화 불가</strong>: <code>GameAIfy</code>에 UI를 요청하면 텍스트와 버튼이 하나로 합쳐진 완성형 통짜 이미지로만 생성되어, Unity에서 버튼 크기를 늘리거나 레이아웃을 재구성할 수 없었습니다.</li>
-<li><strong>캐릭터 모션 생성 한계</strong>: 기존에 기대했던 <code>Open Pose</code> 모드가 제공되지 않아, 정지된 캐릭터 일러스트를 자연스러운 인게임 작업 애니메이션으로 만들기 어려웠습니다.</li>
-</ol>
-</li>
-<li><strong>해결 과정</strong>:<ol>
-<li><strong>굵은 외곽선 프롬프트 + 클립 스튜디오 분할</strong>: 프롬프트에 &#39;굵은 선(Bold outline)&#39; 조건을 부여해 형태가 뚜렷한 UI 에셋을 뽑은 뒤, **클립 스튜디오 페인터(Clip Studio Paint)**에서 아웃라인을 추출하고 프레임·배경·버튼 단위로 슬라이스(분할)하여 Unity UGUI에서 재조합 가능한 모듈형 UI로 탈바꿈시켰습니다.</li>
-<li><strong><code>Creative Reference</code> 기반 모션 파생 + 이펙트 결합</strong>: 원본 캐릭터 이미지를 <code>GameAIfy</code>의 **<code>Creative Reference</code>**에 입력한 뒤, &#39;눈을 감은 모습&#39; 프롬프트로 숨쉬기(Idle) 프레임을, &#39;기를 모으거나 쏘는 모습&#39; 프롬프트로 작업(Work) 프레임을 파생 생성하여 스프라이트 애니메이션으로 연결하고, 여기에 <code>Cartoon FX Remaster Free</code> 이펙트를 얹어 생동감 있는 생산 연출을 완성했습니다.</li>
-</ol>
-</li>
-</ul>
-<h3>사례 3. 데이터 변경 시 수동 <code>Load</code> 호출로 인한 UI 결합도 성찰</h3>
-<ul>
-<li><strong>발생 문제 및 회고</strong>: 방치형 게임 특성상 재화, 건물 레벨, 대기열 상태가 매 순간 변했으나, 당시에는 반응형 구독 구조(<code>UniRx</code> 등)를 쓰지 못해 데이터 변경 지점마다 UI 갱신용 <code>Load</code> 함수를 수동으로 호출했습니다.</li>
-<li><strong>후속 프로젝트로의 발전</strong>: 이 경험을 통해 데이터와 UI의 느슨한 결합(Decoupling)이 왜 필수적인지 체감했으며, 이후 3학년 프로젝트(<code>내 약국에는 정상이 없다</code>, <code>RootMarket</code>)에서 C# <code>event</code>/<code>Action</code> 브로드캐스팅과 <code>R3</code> 기반 MVVM 아키텍처를 도입하는 직접적인 밑거름이 되었습니다.</li>
-</ul>
-<hr>
-</section>
-<section class="content-section editorial-body" id="showcase"><h2>핵심 결과물 및 시연 자료 목록</h2><ul>
-<li><strong>완성된 Unity 6.0 기반 2D 방치형 게임 &#39;누리살이&#39; PC 빌드</strong>: 7단계 정제 건물, <code>BuildingQueue</code> 운반 파이프라인, <code>Forge UI</code> 강화소, 도감, 선형 미션/대화, 오프라인 보상이 모두 구현된 실행 빌드</li>
-<li><strong>공모전 수상</strong>: <code>GameAIfy AI 기반 게임제작 공모전 2025</code> <strong>AI 기술상</strong> 수상 (2025.09.15, 앵커노드)</li>
-<li><strong>Google Drive 원본 파일 직링크 목록</strong>:<ul>
-<li><strong>공모전 전체 폴더</strong>: <a href="https://drive.google.com/drive/folders/1rjeZ_7pTQD0LA6gi8YFiXn-aO8zhfR0r?usp=drive_link" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li>
-<li><strong>기획서 (<code>현명한 청년들_기획서.pdf</code>)</strong>: <a href="https://drive.google.com/file/d/1HTh0tr88M5W5NuMBjVj4bVfie03aJ72s/view?usp=drive_link" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li>
-<li><strong>개발 일지 &amp; AI 한계 극복 증빙 (<code>현명한 청년들_증빙자료.pdf</code>)</strong>: <a href="https://drive.google.com/file/d/1teIQwFexBMw1RThzQ0LEyH3dkeSaUohz/view?usp=drive_link" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li>
-<li><strong>에셋 리스트 (<code>현명한 청년들_에셋리스트.pdf</code>)</strong>: <a href="https://drive.google.com/file/d/1hKJnkVEsGxN1v3w64d5fy-Gag632CgYo/view?usp=drive_link" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li>
-<li><strong>인게임 플레이 영상 (<code>현명한 청년들_플레이 영상.mp4</code>)</strong>: <a href="https://drive.google.com/file/d/1d7AEnCYodCg1QVBBF5FjoElMdFnXo1Tx/view?usp=drive_link" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li>
-<li><strong>게임 실행 빌드 (<code>현명한 청년들_게임빌드.zip</code>)</strong>: <a href="https://drive.google.com/file/d/1i7GT-XDToGwggMsS2VX0tp0ZpJReJHr-/view?usp=drive_link" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li>
-</ul>
-</li>
-</ul>
-<hr>
-</section>
-<section class="content-section editorial-body" id="takeaways"><h2>배운 점과 아쉬운 점 / 회고</h2><ul>
-<li><strong>배운 점 (Learned)</strong>:<ul>
-<li><strong>풀 사이클 개발 완주와 수상</strong>: 기획부터 <code>ScriptableObject</code> 데이터 설계, <code>BuildingQueue</code> 물류 자동화 구현, 빌드 폴리싱, 공모전 입상(<code>AI 기술상</code>)까지 전 과정을 PM이자 메인 프로그래머로 완주하며 큰 자신감을 얻었습니다.</li>
-<li><strong>도구의 한계를 엔지니어링·워크플로우로 보완하는 자세</strong>: AI 도구(<code>GameAIfy</code>, <code>Udio</code>)가 만능이 아니라는 점을 직시하고, 프롬프트 제어·클립 스튜디오 슬라이싱·<code>Creative Reference</code> 파생 모션 등 실무에 쓸 수 있는 형태로 가공해 파이프라인에 녹여내는 방법을 체득했습니다.</li>
-</ul>
-</li>
-<li><strong>아쉬운 점 (Lacked)</strong>:<ul>
-<li><strong>반응형 UI 아키텍처의 부재</strong>: 데이터 변경 시마다 수동으로 UI의 <code>Load</code> 함수를 호출했던 강한 결합 구조가 가장 큰 기술적 아쉬움으로 남았으며, 이는 후속 프로젝트에서 이벤트 기반 아키텍처와 MVVM 패턴을 도입하는 결정적 계기가 되었습니다.</li>
-<li><strong>콘텐츠 볼륨 조절</strong>: 방학 일정 내에 7단계 곡물 정제 루프의 완성도를 높이기 위해 초기에 구상했던 &#39;벌목&#39;, &#39;채광&#39; 등 타 생활 콘텐츠까지 확장하지 못한 점이 아쉬움으로 남습니다.</li>
-</ul>
-</li>
-</ul>
+
+<section class="detail-section-card editorial-body" id="result">
+  <div class="detail-section-header"><h2>결과물 링크 &amp; 회고</h2><span class="detail-section-badge">05 · RESULT &amp; TAKEAWAY</span></div>
+  <ul>
+    <li><strong>공모전 전체 폴더</strong>: <a href="https://drive.google.com/drive/folders/1rjeZ_7pTQD0LA6gi8YFiXn-aO8zhfR0r?usp=drive_link" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li>
+    <li><strong>기획서 PDF</strong>: <a href="https://drive.google.com/file/d/1HTh0tr88M5W5NuMBjVj4bVfie03aJ72s/view?usp=drive_link" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li>
+    <li><strong>개발 일지 &amp; AI 증빙자료</strong>: <a href="https://drive.google.com/file/d/1teIQwFexBMw1RThzQ0LEyH3dkeSaUohz/view?usp=drive_link" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li>
+    <li><strong>인게임 플레이 영상 (.mp4)</strong>: <a href="https://drive.google.com/file/d/1d7AEnCYodCg1QVBBF5FjoElMdFnXo1Tx/view?usp=drive_link" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li>
+    <li><strong>게임 실행 빌드 (.zip)</strong>: <a href="https://drive.google.com/file/d/1i7GT-XDToGwggMsS2VX0tp0ZpJReJHr-/view?usp=drive_link" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li>
+  </ul>
+  <p><strong>남긴 점</strong>: 이때는 숫자가 바뀔 때마다 화면(UI)을 일일이 수동으로 새로고침해야 해서 번거로웠습니다. 이 불편함 덕분에 다음 프로젝트부터는 값이 바뀌면 화면이 알아서 바뀌는 이벤트 구조를 쓰게 되었습니다.</p>
 </section><footer class="detail-footer-nav"><a class="detail-nav-btn" href="../index.html#projects">프로젝트 목록</a></footer></main></div><div class="floating-theme-fab" id="floatingThemeFab" aria-label="테마 설정">
     <div class="theme-fab-spheres" aria-hidden="true" id="theme-options" inert="">
       <button class="theme-fab-sphere" data-theme-set="light" title="라이트 모드" aria-label="라이트 모드" type="button" tabindex="-1">

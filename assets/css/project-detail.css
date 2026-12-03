@@ -11,6 +11,32 @@
 .editorial-body [id]{scroll-margin-top:90px}
 .project-fact-strip{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 24px;font-size:.75rem;color:var(--muted)}
 .project-fact-strip span{border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.project-profile-card{border:1px solid var(--line-strong);border-top:3px solid var(--blue);border-radius:var(--radius-md);background:var(--panel);padding:24px;margin:0 0 28px;scroll-margin-top:90px}
+.project-profile-top{display:grid;grid-template-columns:104px minmax(0,1fr);gap:20px;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.project-profile-icon{width:104px;height:104px;border-radius:14px;border:1px solid var(--line);background:var(--bg-deep);overflow:hidden;display:grid;place-items:center}
+.project-profile-icon img{width:100%;height:100%;object-fit:cover;display:block}
+.project-profile-eyebrow{display:inline-block;font:600 .72rem/1.4 var(--font-mono);letter-spacing:.08em;color:var(--blue-text);text-transform:uppercase;margin-bottom:6px}
+.project-profile-title{margin:0 0 8px;font-size:1.35rem;font-weight:750;line-height:1.3;color:var(--text);word-break:keep-all}
+.project-profile-summary{margin:0;font-size:.94rem;line-height:1.7;color:var(--text-sub);word-break:keep-all}
+.project-profile-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin:20px 0 0;padding:0}
+.project-profile-meta-item{margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel-strong)}
+.project-profile-meta-item dt{font:600 .72rem/1.4 var(--font-mono);letter-spacing:.04em;color:var(--muted);margin:0 0 4px;text-transform:uppercase}
+.project-profile-meta-item dd{margin:0;font-size:.88rem;line-height:1.6;color:var(--text);font-weight:600;word-break:keep-all}
+.detail-section-card{border:1px solid var(--line-strong);border-top:3px solid var(--blue);border-radius:var(--radius-md);background:var(--panel);padding:24px;margin:0 0 24px;scroll-margin-top:90px}
+.detail-section-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:14px;margin:0 0 18px;border-bottom:1px solid var(--line)}
+.detail-section-header h2{margin:0;font-size:1.18rem;font-weight:750;line-height:1.35;color:var(--text);word-break:keep-all}
+.detail-section-badge{font:600 .7rem/1.4 var(--font-mono);letter-spacing:.06em;color:var(--blue-text);background:var(--blue-subtle);padding:3px 9px;border-radius:999px;text-transform:uppercase}
+.detail-section-card > :last-child{margin-bottom:0}
+.detail-section-card h3{margin-top:20px}
+.detail-section-card .detail-section-header + h3{margin-top:0}
+.media-placeholder-box{border:1px dashed var(--line-strong);border-radius:10px;background:var(--panel-strong);padding:28px 20px;text-align:center;color:var(--muted);font-size:.86rem;line-height:1.7}
+.media-placeholder-box strong{display:block;color:var(--text);margin-bottom:4px;font-size:.92rem}
+.easy-box-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.easy-box{border:1px solid var(--line);border-radius:10px;background:var(--panel-strong);padding:14px 16px}
+.easy-box-title{display:block;font-size:.82rem;font-weight:750;color:var(--text);margin-bottom:6px}
+.easy-box p,.easy-box ul{margin:0;font-size:.86rem;line-height:1.65;color:var(--text-sub)}
+.easy-box ul{padding-left:18px;margin-top:4px}
+@media(max-width:700px){.project-profile-card,.detail-section-card{padding:18px}.project-profile-top{grid-template-columns:76px minmax(0,1fr);gap:14px}.project-profile-icon{width:76px;height:76px;border-radius:12px}.project-profile-meta,.easy-box-grid{grid-template-columns:minmax(0,1fr);gap:10px}}
 .coursework-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .coursework-card{min-width:0;border:1px solid var(--line);border-radius:var(--radius-md);padding:24px;background:var(--panel);display:flex;flex-direction:column;align-items:flex-start}
 .coursework-card h3{margin:12px 0 14px}.coursework-card p{flex:1}.coursework-card .detail-nav-btn{margin-top:10px}
