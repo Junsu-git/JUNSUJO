@@ -10,7 +10,8 @@
         <h2>아기 해달 뀨아</h2>
         <p>JavaScript · Redbrick 2D 생존 게임</p>
       </div>
-    </div>
+      <span class="detail-section-badge">01 · OVERVIEW</span>
+  </div>
   </div>
   <div class="steam-showcase-grid">
     <div class="steam-gallery">
@@ -23,27 +24,27 @@
       <div class="steam-meta-block"><span class="steam-meta-label">기간</span><p class="steam-meta-text">2025.05 ~ 2025.07 (2학년 1학기)</p></div>
       <div class="steam-meta-block"><span class="steam-meta-label">장르</span><div class="steam-genre-chips"><span class="steam-genre-chip">#2D 생존</span><span class="steam-genre-chip">#아케이드</span><span class="steam-genre-chip">#수중 물리</span></div></div>
       <div class="steam-meta-block"><span class="steam-meta-label">역할</span><p class="steam-meta-text">1인 개발 (기획 · JavaScript 프로그래밍 전담)</p></div>
+          <div class="steam-meta-block"><span class="steam-meta-label">핵심 결론</span><p class="steam-meta-text">대각선 이동 속도 정규화와 복제 객체 정리 로직을 적용해 Redbrick 웹에 실행 가능한 게임을 배포했습니다.</p></div>
     </div>
   </div>
-  <div class="steam-conclusion-bar"><span class="steam-meta-label">핵심 결론</span><p class="steam-meta-text">대각선 이동 속도 정규화와 복제 객체 정리 로직을 적용해 Redbrick 웹에 실행 가능한 게임을 배포했습니다.</p></div>
 </section>
 
 <section class="detail-section-card editorial-body" id="core">
-  <div class="detail-section-header"><h2>내가 만든 핵심 기능</h2><span class="detail-section-badge">03 · CORE IMPLEMENTATION</span></div>
+  <div class="detail-section-header"><h2>내가 만든 핵심 기능</h2><span class="detail-section-badge">02 · CORE IMPLEMENTATION</span></div>
   <div class="easy-box-grid">
     <div class="easy-box"><span class="easy-box-title">1) 물속에서 미끄러지는 부드러운 이동</span><p><code>smoothstep</code> 곡선을 써서 키를 떼면 바로 멈추지 않고 물속처럼 서서히 속도가 줄어들게 만들었습니다.</p></div>
     <div class="easy-box"><span class="easy-box-title">2) 확률표(spawnTable)로 물고기 등장시키기</span><p>스테이지마다 어떤 물고기가 몇 % 확률로 나올지 표로 정리해, 팩토리 함수가 자동으로 물고기를 만들어냅니다.</p></div>
   </div>
 </section>
 <section class="detail-section-card editorial-body" id="troubleshooting">
-  <div class="detail-section-header"><h2>문제 해결 이야기</h2><span class="detail-section-badge">04 · TROUBLESHOOTING</span></div>
+  <div class="detail-section-header"><h2>문제 해결 이야기</h2><span class="detail-section-badge">03 · TROUBLESHOOTING</span></div>
   <div class="easy-box-grid">
     <div class="easy-box"><span class="easy-box-title">사례 1. 대각선으로 이동할 때 너무 빨라지던 버그</span><ul><li><strong>무슨 문제?</strong> 위+오른쪽 키를 같이 누르면 가로·세로 속도가 합쳐져 대각선으로만 1.4배 빨라졌습니다.</li><li><strong>어떻게 고쳤나?</strong> 대각선 방향 길이를 1로 맞추는 계산(정규화)을 넣어 어느 방향으로 가든 속도가 똑같게 고쳤습니다.</li></ul></div>
     <div class="easy-box"><span class="easy-box-title">사례 2. 물고기 복제본이 너무 많아져 느려지던 문제</span><ul><li><strong>무슨 문제?</strong> 화면에 물고기를 계속 복제(<code>clone</code>)해서 띄우다 보니 게임이 버벅거렸습니다.</li><li><strong>어떻게 고쳤나?</strong> 화면 밖으로 나간 물고기를 정리하고 최대 개수를 제한해 속도를 지켰습니다.</li></ul></div>
   </div>
 </section>
 <section class="detail-section-card editorial-body" id="result">
-  <div class="detail-section-header"><h2>결과물 링크 &amp; 회고</h2><span class="detail-section-badge">05 · RESULT &amp; TAKEAWAY</span></div>
+  <div class="detail-section-header"><h2>결과물 링크 &amp; 회고</h2><span class="detail-section-badge">04 · RESULT &amp; TAKEAWAY</span></div>
   <ul><li><strong>Redbrick 게임 바로 해보기</strong>: <a href="https://redbrick.space/game?pId=3f0e03b3-0d60-5675-b33b-c0f2d59586ab&search=%EB%80%A8%EC%95%84" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li></ul>
   <p><strong>남긴 점</strong>: 대각선 이동 정규화나 객체 정리처럼, 게임 개발에서 꼭 챙겨야 하는 기본 수학·최적화 감각을 1인 개발로 익혔습니다.</p>
 </section><footer class="detail-footer-nav"><a class="detail-nav-btn" href="../index.html#projects">프로젝트 목록</a></footer></main></div><div class="floating-theme-fab" id="floatingThemeFab" aria-label="테마 설정">
