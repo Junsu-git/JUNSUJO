@@ -71,6 +71,11 @@
 .steam-conclusion-bar{margin-top:16px;padding:14px 16px;border:1px solid var(--line-strong);border-left:4px solid var(--blue);border-radius:10px;background:var(--panel-strong)}
 .steam-conclusion-bar .steam-meta-label{margin-bottom:4px}
 .steam-conclusion-bar .steam-meta-text{font-weight:600}
+@keyframes steamSlideNext{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
+@keyframes steamSlidePrev{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:translateX(0)}}
+.steam-stage img.is-entering-next{animation:steamSlideNext .26s cubic-bezier(.22,1,.36,1)}
+.steam-stage img.is-entering-prev{animation:steamSlidePrev .26s cubic-bezier(.22,1,.36,1)}
+@media(prefers-reduced-motion:reduce){.steam-stage img.is-entering-next,.steam-stage img.is-entering-prev{animation:none}}
 @media(max-width:900px){.steam-showcase-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.project-profile-card,.detail-section-card,.steam-showcase-card{padding:18px}.project-profile-top{grid-template-columns:76px minmax(0,1fr);gap:14px}.project-profile-icon{width:76px;height:76px;border-radius:12px}.project-profile-meta,.easy-box-grid{grid-template-columns:minmax(0,1fr);gap:10px}}
 .coursework-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}

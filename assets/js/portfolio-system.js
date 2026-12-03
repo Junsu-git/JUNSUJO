@@ -282,19 +282,26 @@
       const nextBtn = gallery.querySelector('[data-steam-next]');
       if (!thumbs.length || !stageImg) return;
       let idx = 0;
-      const show = nextIdx => {
+      const show = (nextIdx, animate = true, dirHint = 0) => {
+        const prevIdx = idx;
         idx = (nextIdx + thumbs.length) % thumbs.length;
         const btn = thumbs[idx];
+        stageImg.classList.remove('is-entering-next', 'is-entering-prev');
         stageImg.src = btn.dataset.src;
         stageImg.alt = btn.dataset.alt || '';
+        if (animate && idx !== prevIdx) {
+          void stageImg.offsetWidth;
+          const goNext = dirHint !== 0 ? dirHint > 0 : idx > prevIdx;
+          stageImg.classList.add(goNext ? 'is-entering-next' : 'is-entering-prev');
+        }
         if (captionEl) captionEl.textContent = btn.dataset.caption || '';
         if (counterEl) counterEl.textContent = `${idx + 1} / ${thumbs.length}`;
         thumbs.forEach((b, i) => b.setAttribute('aria-pressed', String(i === idx)));
       };
-      thumbs.forEach((btn, i) => btn.addEventListener('click', () => show(i)));
-      prevBtn?.addEventListener('click', () => show(idx - 1));
-      nextBtn?.addEventListener('click', () => show(idx + 1));
-      show(0);
+      thumbs.forEach((btn, i) => btn.addEventListener('click', () => show(i, true)));
+      prevBtn?.addEventListener('click', () => show(idx - 1, true, -1));
+      nextBtn?.addEventListener('click', () => show(idx + 1, true, 1));
+      show(0, false);
     });
   }
   document.addEventListener('DOMContentLoaded', () => {
