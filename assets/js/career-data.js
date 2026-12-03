@@ -46,29 +46,29 @@
     {id:'career-booster',name:'커리어 부스터',category:'education',note:'커리어 부스터 프로그램 참여'}
   ];
   const events = [
-    {id:'e01',group:'capstone',date:'2026-08-24',title:'팀 선정 · 개발 착수',kind:'start',approximate:true},
-    {id:'e02',group:'nexon',date:'2026-09-05',title:'지원서 제출',kind:'application'},
+    {id:'e01',group:'capstone',date:'2026-08-24',title:'팀 선정 · 개발 착수',kind:'start',approximate:true,image:'assets/career/capstone-prototype.png',imageAlt:'Bid & Defence 웹 프로토타입 화면',imageCaption:'웹 프로토타입 및 기획 문서 기반 개발 착수'},
+    {id:'e02',group:'nexon',date:'2026-09-05',title:'지원서 제출',kind:'application',image:'assets/career/nexon-apply.png',imageAlt:'넥토리얼 지원 관리 화면',imageCaption:'마이페이지 지원 내역 (2026.09.04 작성)'},
     {id:'e03',group:'mock',date:'2026-09-12',title:'대회 참가 신청',kind:'application'},
-    {id:'e04',group:'portfolio',date:'2026-09-12',title:'대회 참가 신청',kind:'application'},
-    {id:'e05',group:'nexon',date:'2026-09-12',title:'AI 면접 응시',kind:'interview'},
-    {id:'e06',group:'career-guide',date:'2026-09-16',title:'진로 프로그램 참여',kind:'participation'},
-    {id:'e07',group:'interview-class',date:'2026-09-28',title:'면접 대응 특강 청강',kind:'lecture'},
-    {id:'e08',group:'mock',date:'2026-09-30',title:'서류 합격',kind:'pass'},
-    {id:'e09',group:'job-fair',date:'2026-09-30',title:'취업박람회 참여',kind:'participation'},
+    {id:'e04',group:'portfolio',date:'2026-09-12',title:'대회 참가 신청',kind:'application',image:'assets/career/portfolio-certificate.png',imageAlt:'2026학년도 포트폴리오 경진대회 이수증',imageCaption:'교내 포트폴리오 경진대회 이수증'},
+    {id:'e05',group:'nexon',date:'2026-09-12',title:'AI 면접 응시',kind:'interview',images:[{src:'assets/career/nexon-ai-interview.jpg',alt:'넥토리얼 AI 면접 안내 메일',caption:'AI 면접 응시 안내 (2026.09.12)'},{src:'assets/career/nexon-result.png',alt:'넥토리얼 최종 결과 메일',caption:'최종 지원결과 안내 (불합격)'}]},
+    {id:'e06',group:'career-guide',date:'2026-09-16',title:'진로 프로그램 참여',kind:'participation',image:'assets/career/career-guide-tci.png',imageAlt:'나의 진로 사용설명서 TCI 결과지 메일',imageCaption:'학생상담센터 진로캠페인 참여 및 TCI 결과지 수령'},
+    {id:'e07',group:'interview-class',date:'2026-09-28',title:'면접 대응 특강 청강',kind:'lecture',image:'assets/career/interview-class.jpg',imageAlt:'실전 면접 대응 특강 현장',imageCaption:'2026 실전 면접 대응 특강 현장'},
+    {id:'e08',group:'mock',date:'2026-09-30',title:'서류 합격',kind:'pass',image:'assets/career/mock-doc-pass.png',imageAlt:'모의입사 경진대회 서류 합격 메일',imageCaption:'서류전형 합격 및 면접심사 안내'},
+    {id:'e09',group:'job-fair',date:'2026-09-30',title:'취업박람회 참여',kind:'participation',image:'assets/career/job-fair-badge.jpg',imageAlt:'성남 청년인재 취업박람회 명찰',imageCaption:'2026 성남 IT기술기반 청년인재 취업박람회 참가 명찰'},
     {id:'e10',group:'capstone',date:'2026-10-07',title:'캡스톤 선정 팀 선정',kind:'selection'},
     {id:'e11',group:'mock',date:'2026-10-07',title:'면접심사 참여',kind:'interview'},
-    {id:'e12',group:'mock',date:'2026-10-13',title:'장려상 수상',kind:'award'},
-    {id:'e13',group:'comento',date:'2026-10-28',title:'직무부트캠프 합격',kind:'pass'},
-    {id:'e14',group:'comento',date:'2026-11-01',title:'직무 에센스 강의 · Q&A',kind:'lecture'},
-    {id:'e15',group:'comento',date:'2026-11-06',title:'1차 업무 진행',kind:'assignment',note:'업무 주제 · 산출물 추가 예정'},
-    {id:'e16',group:'comento',date:'2026-11-13',title:'2차 업무 진행',kind:'assignment',note:'업무 주제 · 산출물 추가 예정'},
-    {id:'e17',group:'comento',date:'2026-11-15',title:'과제 발표 · 멘토 피드백',kind:'presentation',note:'데이터 엔지니어링 · 산업별 특성 특강'},
-    {id:'e18',group:'game-night',date:'2026-11-15',title:'팀 소다 인터뷰 접속',kind:'connection',status:'connection',note:'접속 화면 보관 · 시청 완료 아님'},
+    {id:'e12',group:'mock',date:'2026-10-13',title:'장려상 수상',kind:'award',images:[{src:'assets/career/mock-certificate.png',alt:'모의입사 경진대회 이수증',caption:'모의입사 경진대회 이수증'},{src:'assets/career/mock-result.png',alt:'모의입사 경진대회 장려상 메일',caption:'장려상 선정 및 면접 피드백 메일'}]},
+    {id:'e13',group:'comento',date:'2026-10-28',title:'직무부트캠프 합격',kind:'pass',image:'assets/career/comento-pass.png',imageAlt:'코멘토 캠프 참여 확정 메일',imageCaption:'코멘토 직무부트캠프 참여 확정 (2026.10.28)'},
+    {id:'e14',group:'comento',date:'2026-11-01',title:'직무 에센스 강의 · Q&A',kind:'lecture',image:'assets/career/comento-lecture1.png',imageAlt:'코멘토 1주차 강의',imageCaption:'1주차 현직자 직무 에센스 강의 및 Q&A'},
+    {id:'e15',group:'comento',date:'2026-11-06',title:'1차 업무 진행',kind:'assignment',note:'업무 주제 · 산출물 추가 예정',images:[{src:'assets/career/comento-task1-submit.png',alt:'1차 과제 제출',caption:'1차 과제 제출 및 보고서'},{src:'assets/career/comento-task1-report.png',alt:'1차 보고서 첫 페이지',caption:'1차 업무 보고서'}],pdf:'assets/career/comento-task1-report.pdf'},
+    {id:'e16',group:'comento',date:'2026-11-13',title:'2차 업무 진행',kind:'assignment',note:'업무 주제 · 산출물 추가 예정',images:[{src:'assets/career/comento-task2-submit.png',alt:'2차 과제 제출',caption:'2차 과제 제출'},{src:'assets/career/comento-task2-erd.jpg',alt:'DBeaver ERD 실습 화면',caption:'DBeaver ERD 실습 화면'}]},
+    {id:'e17',group:'comento',date:'2026-11-15',title:'과제 발표 · 멘토 피드백',kind:'presentation',note:'데이터 엔지니어링 · 산업별 특성 특강',image:'assets/career/comento-lecture2.png',imageAlt:'코멘토 3주차 발표 및 피드백',imageCaption:'과제 발표 및 리드멘토 2차 과제 피드백'},
+    {id:'e18',group:'game-night',date:'2026-11-15',title:'팀 소다 인터뷰 접속',kind:'connection',status:'connection',note:'접속 화면 보관 · 시청 완료 아님',image:'100_Projects/2026-11-19_3학년2학기_취업활동_아카이브/assets/2026-11-15_game-insight-night_connection.png',imageAlt:'Game Insight Night 접속 화면',imageCaption:'보관된 접속 화면 · 학습 성과 미집계'},
     {id:'e19',group:'driving',date:'2026-11-16',title:'1차 운전 연수',kind:'training',durationMinutes:150},
-    {id:'e20',group:'capstone-expo',date:'2026-11-18',title:'캡스톤 경진대회 관람',kind:'visit'},
+    {id:'e20',group:'capstone-expo',date:'2026-11-18',title:'캡스톤 경진대회 관람',kind:'visit',image:'assets/career/capstone-expo.jpg',imageAlt:'캡스톤 경진대회 관람 사진',imageCaption:'2026학년도 캡스톤디자인 경진대회 관람 및 리플릿'},
     {id:'e21',group:'career-booster',date:'2026-11-19',title:'커리어 부스터 참여',kind:'participation'},
-    {id:'e22',group:'comento',date:'2026-11-20',title:'3차 업무 일정',kind:'assignment',status:'planned',note:'11월 19일 기준 예정'},
-    {id:'e23',group:'comento',date:'2026-11-29',title:'데이터 엔지니어링 직무부트캠프 수료 완료',kind:'completion',note:'전체 과제 및 최종 세션 수료증 발급'}
+    {id:'e22',group:'comento',date:'2026-11-20',title:'3차 업무 일정',kind:'assignment',status:'planned',note:'11월 19일 기준 예정',images:[{src:'assets/career/comento-task3-submit.png',alt:'3차 과제 제출',caption:'3차 과제 제출'},{src:'assets/career/comento-task3-report.png',alt:'3차 보고서 첫 페이지',caption:'3차 업무 보고서'}],pdf:'assets/career/comento-task3-report.pdf'},
+    {id:'e23',group:'comento',date:'2026-11-29',title:'데이터 엔지니어링 직무부트캠프 수료 완료',kind:'completion',note:'전체 과제 및 최종 세션 수료증 발급',images:[{src:'assets/career/comento-lecture3.jpg',alt:'코멘토 5주차 최종 세션',caption:'5주차 최종 라이브 세션 참여'},{src:'assets/career/comento-certificate.png',alt:'코멘토 수료증',caption:'데이터베이스(DB) 직무부트캠프 수료증'}]}
   ].map(event=>Object.freeze({status:'recorded',...event}));
   const statusLabels={recorded:'활동 기록',connection:'접속 기록',planned:'예정'};
   function getRecords(filters = {}) {

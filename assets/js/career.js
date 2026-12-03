@@ -66,7 +66,11 @@
       if(!entries.length)return '';
       return `<section class="log-month" aria-label="${month.label} 기록"><div class="log-month-header"><h3>${month.label}</h3><span>${entries.length} RECORDS</span></div><div class="log-list">${entries.map(event=>{
         const group=groupFor(event.group),category=categoryFor(group.category);
-        return `<button class="log-row ${event.status==='planned'?'planned-row':''}" type="button" data-open-group="${group.id}" aria-label="${escape(group.name)} ${dateLabel(event.date)} ${escape(event.title)}"><time datetime="${event.date}">${dateLabel(event.date)}</time><span class="activity-icon ${group.category}">${icon(category.icon)}</span><span class="log-copy"><strong>${escape(group.name)}</strong><small>${escape(event.title)}${event.approximate?' · 날짜 추정':''}</small></span>${statusBadge(event,false)}</button>`;
+        const imgs=Array.isArray(event.images)?event.images:(event.image?[{src:event.image,alt:event.imageAlt || `${event.title} 증빙 자료`,caption:event.imageCaption || event.title}]:[]);
+        const bodyImgs=imgs.map(item=>`<img class="evidence-preview" src="${item.src}" alt="${escape(item.alt || `${event.title} 증빙 자료`)}">${item.caption?`<p class="evidence-caption">${escape(item.caption)}</p>`:''}`).join('');
+        const pdfBtn=event.pdf?`<a class="career-button secondary" href="${event.pdf}" target="_blank" rel="noopener noreferrer">보고서 PDF ↗</a>`:'';
+        const status=event.kind==='award' || event.status==='planned' || event.status==='connection'?statusBadge(event,false):'';
+        return `<details class="log-dropdown-item"><summary class="log-row ${event.status==='planned'?'planned-row':''}" aria-label="${escape(group.name)} ${dateLabel(event.date)} ${escape(event.title)}"><time datetime="${event.date}">${dateLabel(event.date)}</time><span class="activity-icon ${group.category}">${icon(category.icon)}</span><span class="log-copy"><strong>${escape(group.name)}</strong><small>${escape(event.title)}${event.approximate?' · 날짜 추정':''}</small></span><span class="log-row-right">${status}<svg class="log-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="log-dropdown-body">${bodyImgs || '<p class="log-dropdown-empty">등록된 증빙 이미지가 아직 없습니다.</p>'}<div class="log-dropdown-footer">${pdfBtn}<button class="career-button secondary" type="button" data-open-group="${group.id}">전체 기록 확인하기 ↗</button></div></div></details>`;
       }).join('')}</div></section>`;
     }).join('');
   }
@@ -98,6 +102,12 @@
     $('#activity-results').innerHTML=records.length?(state.view==='groups'?groupsHTML(records):timelineHTML(records)):'';
     $('#archive-empty').hidden=records.length>0;
     $('#download-records').disabled=!records.length;
+    const timelineToggle=$('#toggle-timeline-evidence');
+    if(timelineToggle){
+      timelineToggle.hidden=state.view!=='timeline' || !records.length;
+      timelineToggle.setAttribute('aria-pressed','false');
+      timelineToggle.textContent='증빙 모아보기';
+    }
     document.querySelectorAll('[data-category],[data-chart-category]').forEach(button=>button.setAttribute('aria-pressed',String((button.dataset.category || button.dataset.chartCategory)===state.category)));
     document.querySelectorAll('[data-month],[data-chart-month]').forEach(button=>button.setAttribute('aria-pressed',String((button.dataset.month || button.dataset.chartMonth)===state.month)));
     document.querySelectorAll('[data-record-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.recordView===state.view)));
@@ -181,6 +191,14 @@
   $('#include-planned').addEventListener('change',event=>{state.includePlanned=event.target.checked;renderResults();});
   $('#reset-filters').addEventListener('click',reset);
   $('#empty-reset').addEventListener('click',reset);
+  $('#toggle-timeline-evidence')?.addEventListener('click',event=>{
+    const cards=[...document.querySelectorAll('#activity-results .log-dropdown-item')];
+    if(!cards.length)return;
+    const nextOpen=cards.some(card=>!card.open);
+    cards.forEach(card=>card.open=nextOpen);
+    event.currentTarget.setAttribute('aria-pressed',String(nextOpen));
+    event.currentTarget.textContent=nextOpen?'모두 접기':'증빙 모아보기';
+  });
   $('#download-records').title='현재 선택한 기록을 내려받습니다.';
   $('#download-records').addEventListener('click',()=>{
     const blob=new Blob(['\ufeff'+archive.toCSV(archive.getRecords(state))],{type:'text/csv;charset=utf-8'});
