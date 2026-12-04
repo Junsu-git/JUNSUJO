@@ -289,13 +289,19 @@ a {
   color: var(--on-accent);
   font-size: 0.92rem;
   font-weight: 600;
-  transition: background-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+  transition: background-color 140ms ease, transform 130ms var(--ease-out), box-shadow 140ms ease;
   box-shadow: var(--shadow-xs);
 }
 
-.btn-primary:hover {
-  background-color: var(--accent-primary-hover);
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .btn-primary:hover {
+    background-color: var(--accent-primary-hover);
+    transform: translateY(-1px);
+  }
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
 }
 
 .btn-secondary {
@@ -311,12 +317,19 @@ a {
   color: var(--text-primary);
   font-size: 0.92rem;
   font-weight: 600;
-  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 130ms var(--ease-out);
 }
 
-.btn-secondary:hover {
-  border-color: var(--border-strong);
-  background-color: var(--bg-subtle);
+@media (hover: hover) {
+  .btn-secondary:hover {
+    border-color: var(--border-strong);
+    background-color: var(--bg-subtle);
+    transform: translateY(-1px);
+  }
+}
+
+.btn-secondary:active {
+  transform: scale(0.97);
 }
 
 .btn-ghost {
@@ -332,7 +345,17 @@ a {
   color: var(--accent-primary);
   font-size: 0.85rem;
   font-weight: 600;
-  transition: background-color 0.16s ease;
+  transition: background-color 140ms ease, transform 130ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .btn-ghost:hover {
+    background: var(--accent-primary-soft);
+  }
+}
+
+.btn-ghost:active {
+  transform: scale(0.97);
 }
 
 .btn-ghost:hover {
@@ -400,13 +423,15 @@ a {
 }
 
 /* ============================================================================
-   HERO OPENING SCREEN — FULL-VIEWPORT CALM POSITIONING
+   HERO OPENING SCREEN — FULL-VIEWPORT ARCHITECTURAL STAGE
    ============================================================================ */
 .hero-band {
   position: relative;
   border-bottom: 1px solid var(--border-hairline);
   background:
-    radial-gradient(960px 460px at 50% -10%, var(--accent-primary-soft), transparent 72%),
+    radial-gradient(960px 440px at 50% -10%, var(--accent-primary-soft), transparent 70%),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px) 0 0 / 48px 48px,
     var(--bg-canvas);
 }
 
@@ -425,11 +450,68 @@ a {
 .hero-opening-center {
   margin: auto;
   width: 100%;
-  max-width: 1020px;
+  max-width: 1040px;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
+}
+
+@keyframes heroLeadIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroSupportIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.hero-enter-decor {
+  animation: heroFadeIn 380ms var(--ease-out) both;
+}
+
+.hero-enter-lead {
+  animation: heroLeadIn 520ms var(--ease-out) both;
+}
+
+.hero-enter-support-1 {
+  animation: heroSupportIn 460ms var(--ease-out) 65ms both;
+}
+
+.hero-enter-support-2 {
+  animation: heroSupportIn 440ms var(--ease-out) 115ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter-decor,
+  .hero-enter-lead,
+  .hero-enter-support-1,
+  .hero-enter-support-2 {
+    animation: heroFadeIn 180ms ease both;
+    animation-delay: 0ms;
+  }
 }
 
 .hero-status-pill {
@@ -457,10 +539,10 @@ a {
 
 .hero-headline {
   margin: 0;
-  font-size: clamp(2.05rem, 4.4vw, 3.6rem);
+  font-size: clamp(2.1rem, 4.5vw, 3.65rem);
   font-weight: 800;
   letter-spacing: -0.035em;
-  line-height: 1.18;
+  line-height: 1.16;
   color: var(--text-primary);
   text-wrap: balance;
   word-break: keep-all;
@@ -484,29 +566,37 @@ a {
   gap: 12px;
 }
 
-.hero-pillar-strip {
-  margin-top: 40px;
+/* Unified Architectural Spec Bar (replaces 4 generic SaaS cards) */
+.hero-spec-bar {
+  margin-top: 44px;
   width: 100%;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+  overflow: hidden;
   text-align: left;
 }
 
-.hero-pillar-chip {
-  padding: 14px 16px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-surface);
-  transition: border-color 0.16s ease, transform 0.16s ease;
+.hero-spec-cell {
+  padding: 16px 20px;
+  border-right: 1px solid var(--border-hairline);
+  transition: background-color 140ms ease;
 }
 
-.hero-pillar-chip:hover {
-  border-color: var(--border-strong);
-  transform: translateY(-2px);
+.hero-spec-cell:last-child {
+  border-right: 0;
 }
 
-.hero-pillar-chip span {
+@media (hover: hover) {
+  .hero-spec-cell:hover {
+    background: var(--bg-subtle);
+  }
+}
+
+.hero-spec-cell span {
   display: block;
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -514,14 +604,56 @@ a {
   color: var(--accent-primary);
 }
 
-.hero-pillar-chip strong {
+.hero-spec-cell strong {
   display: block;
   margin-top: 5px;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 700;
   color: var(--text-primary);
-  line-height: 1.35;
+  line-height: 1.4;
   word-break: keep-all;
+}
+
+/* Interactive Architecture Diagram Pulses & Nodes (Archify / Diagram Design) */
+@keyframes pulseDash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.arch-pulse-line {
+  stroke-dasharray: 5 7;
+  animation: pulseDash 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch-pulse-line {
+    animation: none;
+  }
+}
+
+.arch-node-group {
+  cursor: pointer;
+}
+
+.arch-contract-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.arch-contract-bar strong {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--accent-primary);
+  white-space: nowrap;
 }
 
 @keyframes scrollBob {
@@ -1520,6 +1652,17 @@ a {
   overscroll-behavior: contain;
 }
 
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 .modal-panel {
   width: min(760px, 100%);
   max-height: 86dvh;
@@ -1530,6 +1673,7 @@ a {
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
   padding: 24px;
+  animation: modalEnter 220ms var(--ease-out) both;
 }
 
 .modal-head {
@@ -1982,8 +2126,14 @@ a {
    RESPONSIVE BREAKPOINTS
    ============================================================================ */
 @media (max-width: 1024px) {
-  .hero-pillar-strip {
+  .hero-spec-bar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hero-spec-cell:nth-child(2n) {
+    border-right: 0;
+  }
+  .hero-spec-cell:nth-child(-n+2) {
+    border-bottom: 1px solid var(--border-hairline);
   }
   .bento-span-7,
   .bento-span-5,
@@ -2016,9 +2166,16 @@ a {
     min-height: calc(100dvh - var(--nav-height));
     padding: 28px 16px 24px;
   }
-  .hero-pillar-strip {
+  .hero-spec-bar {
     grid-template-columns: 1fr;
     margin-top: 28px;
+  }
+  .hero-spec-cell {
+    border-right: 0;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+  .hero-spec-cell:last-child {
+    border-bottom: 0;
   }
   .section-wrap {
     padding: 48px 16px;

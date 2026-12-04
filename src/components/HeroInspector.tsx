@@ -1,11 +1,19 @@
 import { type KeyboardEvent, useState } from 'react';
 import { Link } from 'react-router-dom';
 
+interface ArchNode {
+  id: string;
+  label: string;
+  sub: string;
+  contract: string;
+}
+
 interface InspectorTab {
   id: 'client' | 'network' | 'telemetry';
   code: string;
   label: string;
   filePath: string;
+  nodes: ArchNode[];
   specs: { key: string; value: string }[];
   tags: string[];
   route: string;
@@ -18,6 +26,12 @@ const INSPECTOR_TABS: InspectorTab[] = [
     code: '01 · UNITY',
     label: '4계층 클라이언트',
     filePath: 'Pharmacy/Core/GameManager.cs',
+    nodes: [
+      { id: 'core', label: 'Core', sub: 'Init · CSV', contract: 'GameManager · CSVDataManager — 정적 데이터 초기화 및 게임 상태 소유' },
+      { id: 'view', label: 'View', sub: 'Cam · UI', contract: 'Camera / HUD — Action·event 구독 전용 (규칙 직접 호출 차단)' },
+      { id: 'rule', label: 'Rule', sub: 'Loop · Queue', contract: '24h 영업 루프 · 처방/래그돌/배치 모드 상태 전이 제어' },
+      { id: 'actor', label: 'Actor', sub: 'NPC · Player', contract: 'NPCFactory + Addressables — CSV 18명 외모·대사 동적 조립' }
+    ],
     specs: [
       { key: 'DEPENDENCY', value: 'Core → View → Rule → Actor' },
       { key: 'DATA PIPELINE', value: 'CSV 18명 → NPCFactory 조립' },
@@ -33,6 +47,11 @@ const INSPECTOR_TABS: InspectorTab[] = [
     code: '02 · SERVER · TCP',
     label: '네트워크 · 캐시 연동',
     filePath: 'RootMarket.Server/CacheIntegritySync.cs',
+    nodes: [
+      { id: 'supabase', label: 'Supabase', sub: '데이터 원본', contract: 'Supabase Origin DB — 마스터 아이템·계정·매치 원본 저장소' },
+      { id: 'server', label: 'C# TCP Server', sub: '캐시 · 무결성', contract: '원본 기반 메모리 캐시 생성 · 무결성 검증 · SemaphoreSlim 직렬 송신' },
+      { id: 'client', label: 'Unity Client', sub: '16B 패킷 수신', contract: '16B 길이 프리픽스 프레이밍 파싱 및 MVVM 로비 상태 반영' }
+    ],
     specs: [
       { key: 'DATA SOURCE', value: 'Supabase 원본 → 서버 캐시 생성' },
       { key: 'INTEGRITY', value: '원본–캐시 무결성 검증 · 16B TCP' },
@@ -48,6 +67,11 @@ const INSPECTOR_TABS: InspectorTab[] = [
     code: '03 · TELEMETRY',
     label: '4계층 로그 분석',
     filePath: 'GamePlayLogger/Schema_4Tier.sql',
+    nodes: [
+      { id: 'session', label: 'Play Session', sub: '14일 · 39종', contract: '14일간 누적 세션 및 39종 타이틀 정량 플레이 기준 수집' },
+      { id: 'logger', label: '4-Tier Logger', sub: 'Session · Tech', contract: 'Session / Combat / Tech / BM 4계층 구조화 로그 적재' },
+      { id: 'sql', label: 'SQL & Metrics', sub: '인덱스 · 괴리 검증', contract: '표시 전투력 vs 실데미지 검증 · MySQL 실행 계획 개선' }
+    ],
     specs: [
       { key: 'LOG WINDOW', value: '14일 4계층 실측 스키마' },
       { key: 'VALIDATION', value: '표시 전투력 vs 실데미지 검증' },
@@ -62,7 +86,14 @@ const INSPECTOR_TABS: InspectorTab[] = [
 
 export function HeroInspector() {
   const [activeIdx, setActiveIdx] = useState(0);
+  const [activeNodeIdx, setActiveNodeIdx] = useState(0);
   const current = INSPECTOR_TABS[activeIdx];
+  const activeNode = current.nodes[activeNodeIdx] ?? current.nodes[0];
+
+  const handleSelectTab = (idx: number) => {
+    setActiveIdx(idx);
+    setActiveNodeIdx(0);
+  };
 
   const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let nextIndex = -1;
@@ -72,9 +103,8 @@ export function HeroInspector() {
     else if (event.key === 'End') nextIndex = INSPECTOR_TABS.length - 1;
     if (nextIndex >= 0) {
       event.preventDefault();
-      setActiveIdx(nextIndex);
-      const nextBtn = document.getElementById(`inspector-tab-${INSPECTOR_TABS[nextIndex].id}`);
-      nextBtn?.focus();
+      handleSelectTab(nextIndex);
+      document.getElementById(`inspector-tab-${INSPECTOR_TABS[nextIndex].id}`)?.focus();
     }
   };
 
@@ -104,7 +134,7 @@ export function HeroInspector() {
               aria-controls={`inspector-panel-${tab.id}`}
               tabIndex={selected ? 0 : -1}
               className="inspector-tab-btn"
-              onClick={() => setActiveIdx(idx)}
+              onClick={() => handleSelectTab(idx)}
               onKeyDown={(e) => handleTabKeyDown(e, idx)}
             >
               <span className="inspector-tab-code" translate="no">
@@ -124,64 +154,122 @@ export function HeroInspector() {
       >
         <div className="inspector-diagram-box">
           {current.id === 'client' ? (
-            <svg viewBox="0 0 440 120" role="img" aria-label="4계층 매니저 및 CSV 동적 조립 흐름">
-              <rect x="8" y="18" width="88" height="48" rx="8" fill="var(--accent-primary-soft)" stroke="var(--accent-primary)" />
-              <text x="52" y="39" textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--accent-primary)">Core</text>
-              <text x="52" y="55" textAnchor="middle" fontSize="9.5" fill="var(--text-secondary)">Init · CSV</text>
-              <path d="M100 42h16" stroke="var(--border-strong)" strokeWidth="1.8" />
-              <rect x="120" y="18" width="88" height="48" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" />
-              <text x="164" y="39" textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--text-primary)">View</text>
-              <text x="164" y="55" textAnchor="middle" fontSize="9.5" fill="var(--text-secondary)">Cam · UI</text>
-              <path d="M212 42h16" stroke="var(--border-strong)" strokeWidth="1.8" />
-              <rect x="232" y="18" width="88" height="48" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" />
-              <text x="276" y="39" textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--text-primary)">Rule</text>
-              <text x="276" y="55" textAnchor="middle" fontSize="9.5" fill="var(--text-secondary)">Loop · Queue</text>
-              <path d="M324 42h16" stroke="var(--border-strong)" strokeWidth="1.8" />
-              <rect x="344" y="18" width="88" height="48" rx="8" fill="var(--accent-emerald-soft)" stroke="var(--accent-emerald)" />
-              <text x="388" y="39" textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--accent-emerald)">Actor</text>
-              <text x="388" y="55" textAnchor="middle" fontSize="9.5" fill="var(--text-secondary)">NPC · Player</text>
-              <rect x="8" y="80" width="424" height="30" rx="6" fill="var(--bg-surface)" stroke="var(--border-hairline)" />
-              <text x="220" y="99" textAnchor="middle" fontSize="10.5" fontWeight="600" fill="var(--text-secondary)">
-                Action · event 경계 분리 + UniTask 비동기 잠금 해제
-              </text>
-            </svg>
-          ) : current.id === 'network' ? (
-            <svg viewBox="0 0 440 120" role="img" aria-label="Supabase 원본 데이터, 서버 캐시·무결성 검사, Unity 클라이언트 연결 흐름">
-              <rect x="8" y="18" width="114" height="52" rx="8" fill="var(--accent-amber-soft)" stroke="var(--accent-amber)" />
-              <text x="65" y="40" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--accent-amber)">Supabase</text>
-              <text x="65" y="56" textAnchor="middle" fontSize="9.5" fill="var(--text-secondary)">데이터 원본</text>
-              <path d="M126 44h20m-6-5 6 5-6 5" fill="none" stroke="var(--border-strong)" strokeWidth="1.8" strokeLinecap="round" />
-              <rect x="150" y="18" width="136" height="52" rx="8" fill="var(--accent-primary-soft)" stroke="var(--accent-primary)" />
-              <text x="218" y="40" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--accent-primary)">C# TCP Server</text>
-              <text x="218" y="56" textAnchor="middle" fontSize="9.5" fill="var(--text-secondary)">캐시 생성 · 무결성 검사</text>
-              <path d="M290 44h20m-6-5 6 5-6 5" fill="none" stroke="var(--accent-emerald)" strokeWidth="1.8" strokeLinecap="round" />
-              <rect x="314" y="18" width="118" height="52" rx="8" fill="var(--accent-emerald-soft)" stroke="var(--accent-emerald)" />
-              <text x="373" y="40" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--accent-emerald)">Unity Client</text>
-              <text x="373" y="56" textAnchor="middle" fontSize="9.5" fill="var(--text-secondary)">16B TCP 패킷 수신</text>
-              <rect x="8" y="82" width="424" height="28" rx="6" fill="var(--bg-surface)" stroke="var(--border-hairline)" />
-              <text x="220" y="100" textAnchor="middle" fontSize="10.5" fontWeight="600" fill="var(--text-secondary)">
-                원본 DB → 서버 캐싱·무결성 검증 → 클라이언트 동기화
-              </text>
+            <svg viewBox="0 0 440 94" role="img" aria-label="4계층 매니저 및 CSV 동적 조립 흐름 (노드 클릭 가능)">
+              <line x1="96" y1="45" x2="120" y2="45" stroke="var(--accent-primary)" strokeWidth="2" className="arch-pulse-line" />
+              <line x1="208" y1="45" x2="232" y2="45" stroke="var(--accent-primary)" strokeWidth="2" className="arch-pulse-line" />
+              <line x1="320" y1="45" x2="344" y2="45" stroke="var(--accent-emerald)" strokeWidth="2" className="arch-pulse-line" />
+              {current.nodes.map((node, i) => {
+                const x = 8 + i * 112;
+                const selected = i === activeNodeIdx;
+                return (
+                  <g
+                    key={node.id}
+                    className="arch-node-group"
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`${node.label}: ${node.sub}`}
+                    onClick={() => setActiveNodeIdx(i)}
+                    onMouseEnter={() => setActiveNodeIdx(i)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setActiveNodeIdx(i);
+                      }
+                    }}
+                  >
+                    <rect
+                      x={x}
+                      y="18"
+                      width="88"
+                      height="54"
+                      rx="8"
+                      fill={selected ? 'var(--accent-primary-soft)' : 'var(--bg-surface)'}
+                      stroke={selected ? 'var(--accent-primary)' : 'var(--border-strong)'}
+                      strokeWidth={selected ? '2' : '1.2'}
+                    />
+                    <text
+                      x={x + 44}
+                      y="41"
+                      textAnchor="middle"
+                      fontSize="11"
+                      fontWeight="700"
+                      fill={selected ? 'var(--accent-primary)' : 'var(--text-primary)'}
+                    >
+                      {node.label}
+                    </text>
+                    <text x={x + 44} y="57" textAnchor="middle" fontSize="9.5" fill="var(--text-secondary)">
+                      {node.sub}
+                    </text>
+                  </g>
+                );
+              })}
             </svg>
           ) : (
-            <svg viewBox="0 0 440 120" role="img" aria-label="4계층 플레이 로깅 및 실측 검증 파이프라인">
-              <rect x="10" y="20" width="124" height="50" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" />
-              <text x="72" y="41" textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--text-primary)">Play Session</text>
-              <text x="72" y="57" textAnchor="middle" fontSize="9.5" fill="var(--text-secondary)">14일 · 39종 타이틀</text>
-              <path d="M138 45h22" stroke="var(--border-strong)" strokeWidth="1.8" />
-              <rect x="164" y="20" width="126" height="50" rx="8" fill="var(--accent-primary-soft)" stroke="var(--accent-primary)" />
-              <text x="227" y="41" textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--accent-primary)">4-Tier Logger</text>
-              <text x="227" y="57" textAnchor="middle" fontSize="9.5" fill="var(--text-secondary)">Session · Tech · BM</text>
-              <path d="M294 45h22" stroke="var(--border-strong)" strokeWidth="1.8" />
-              <rect x="320" y="20" width="110" height="50" rx="8" fill="var(--accent-amber-soft)" stroke="var(--accent-amber)" />
-              <text x="375" y="41" textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--accent-amber)">SQL &amp; Metrics</text>
-              <text x="375" y="57" textAnchor="middle" fontSize="9.5" fill="var(--text-secondary)">인덱스 · 괴리 검증</text>
-              <rect x="10" y="84" width="420" height="26" rx="6" fill="var(--bg-surface)" stroke="var(--border-hairline)" />
-              <text x="220" y="101" textAnchor="middle" fontSize="10.5" fontWeight="600" fill="var(--text-secondary)">
-                표시 전투력 대비 실데미지 오차 검증 · MySQL 실행 계획 개선
-              </text>
+            <svg viewBox="0 0 440 94" role="img" aria-label="3단 데이터 및 서버 연결 흐름 (노드 클릭 가능)">
+              <line x1="126" y1="45" x2="152" y2="45" stroke="var(--accent-primary)" strokeWidth="2" className="arch-pulse-line" />
+              <line x1="288" y1="45" x2="314" y2="45" stroke="var(--accent-emerald)" strokeWidth="2" className="arch-pulse-line" />
+              {current.nodes.map((node, i) => {
+                const coords = [
+                  { x: 8, w: 118 },
+                  { x: 152, w: 136 },
+                  { x: 314, w: 118 }
+                ][i];
+                const selected = i === activeNodeIdx;
+                return (
+                  <g
+                    key={node.id}
+                    className="arch-node-group"
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`${node.label}: ${node.sub}`}
+                    onClick={() => setActiveNodeIdx(i)}
+                    onMouseEnter={() => setActiveNodeIdx(i)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setActiveNodeIdx(i);
+                      }
+                    }}
+                  >
+                    <rect
+                      x={coords.x}
+                      y="18"
+                      width={coords.w}
+                      height="54"
+                      rx="8"
+                      fill={selected ? 'var(--accent-primary-soft)' : 'var(--bg-surface)'}
+                      stroke={selected ? 'var(--accent-primary)' : 'var(--border-strong)'}
+                      strokeWidth={selected ? '2' : '1.2'}
+                    />
+                    <text
+                      x={coords.x + coords.w / 2}
+                      y="41"
+                      textAnchor="middle"
+                      fontSize="11"
+                      fontWeight="700"
+                      fill={selected ? 'var(--accent-primary)' : 'var(--text-primary)'}
+                    >
+                      {node.label}
+                    </text>
+                    <text
+                      x={coords.x + coords.w / 2}
+                      y="57"
+                      textAnchor="middle"
+                      fontSize="9.5"
+                      fill="var(--text-secondary)"
+                    >
+                      {node.sub}
+                    </text>
+                  </g>
+                );
+              })}
             </svg>
           )}
+        </div>
+
+        <div className="arch-contract-bar" role="status" aria-live="polite">
+          <strong translate="no">{activeNode.label}</strong>
+          <span style={{ flex: 1, minWidth: 0 }}>{activeNode.contract}</span>
         </div>
 
         <div className="inspector-spec-grid">

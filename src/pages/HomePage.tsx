@@ -94,28 +94,28 @@ export default function HomePage() {
 
   return (
     <>
-      {/* 1ST SCREEN: FULL-VIEWPORT CALM CLIENT DEVELOPER POSITIONING */}
+      {/* 1ST SCREEN: FULL-VIEWPORT ARCHITECTURAL CLIENT HERO */}
       <section className="hero-band" aria-labelledby="hero-heading">
         <div className="hero-opening">
           <div className="hero-opening-center">
-            <div className="hero-status-pill">
+            <div className="hero-status-pill hero-enter-decor">
               <span className="status-dot" aria-hidden="true" />
               <span>게임 클라이언트 개발자 지망 · 유한대 게임콘텐츠전공 3학년 (4.5 / 4.5)</span>
             </div>
 
-            <h1 id="hero-heading" className="hero-headline">
+            <h1 id="hero-heading" className="hero-headline hero-enter-lead">
               게임 클라이언트 개발자,
               <br />
               조준수입니다.
             </h1>
 
-            <p className="hero-subcopy">
+            <p className="hero-subcopy hero-enter-support-1">
               <span translate="no">C · C# · Unity</span>를 기반으로 게임 클라이언트 구조를 직접 구현하며,
               네트워크·서버 데이터 연동(<span translate="no">Supabase → 서버 캐시·무결성 → 클라이언트</span>),{' '}
               <span translate="no">SQLD</span> 데이터 역량, 그리고 AI 활용 개발 생산성까지 연결합니다.
             </p>
 
-            <div className="hero-cta-row">
+            <div className="hero-cta-row hero-enter-support-2">
               <button
                 type="button"
                 className="btn-primary"
@@ -135,9 +135,9 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="hero-pillar-strip" aria-label="클라이언트 개발 핵심 역량 4가지">
+            <div className="hero-spec-bar hero-enter-support-2" aria-label="클라이언트 개발 핵심 역량 4가지">
               {HERO_PILLARS_PREVIEW.map((item) => (
-                <div key={item.label} className="hero-pillar-chip">
+                <div key={item.label} className="hero-spec-cell">
                   <span translate="no">{item.label}</span>
                   <strong>{item.value}</strong>
                 </div>
