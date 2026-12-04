@@ -66,7 +66,7 @@
       if(!entries.length)return '';
       return `<section class="log-month" aria-label="${month.label} 기록"><div class="log-month-header"><h3>${month.label}</h3><span>${entries.length} RECORDS</span></div><div class="log-list">${entries.map(event=>{
         const group=groupFor(event.group),category=categoryFor(group.category);
-        return `<button class="log-row ${event.status==='planned'?'planned-row':''}" type="button" data-open-event="${event.id}" aria-label="${escape(group.name)} ${dateLabel(event.date)} ${escape(event.title)}"><time datetime="${event.date}">${dateLabel(event.date)}</time><span class="activity-icon ${group.category}">${icon(category.icon)}</span><span class="log-copy"><strong>${escape(group.name)}</strong><small>${escape(event.title)}${event.approximate?' · 날짜 추정':''}</small></span>${statusBadge(event,false)}</button>`;
+        return `<button class="log-row ${event.status==='planned'?'planned-row':''}" type="button" data-open-event="${event.id}" aria-label="${escape(event.title)} · ${escape(group.name)} (${dateLabel(event.date)})"><time datetime="${event.date}">${dateLabel(event.date)}</time><span class="activity-icon ${group.category}">${icon(category.icon)}</span><span class="log-copy"><strong>${escape(event.title)}</strong><small>${escape(group.name)}${event.approximate?' · 날짜 추정':''}</small></span>${statusBadge(event,false)}</button>`;
       }).join('')}</div></section>`;
     }).join('');
   }
