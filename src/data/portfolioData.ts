@@ -43,7 +43,7 @@ export const PORTFOLIO_GITHUB = 'https://github.com/Junsu-git';
 
 export const HERO_PILLARS_PREVIEW = [
   { label: 'Client Stack', value: 'C · C# · Unity' },
-  { label: 'Network & Server', value: '서버 S+ · Supabase 캐시·무결성 연동' },
+  { label: 'Network & Server', value: '.NET TCP · Supabase 캐시·무결성' },
   { label: 'Data & SQL', value: 'SQLD · 데이터 엔지니어링 수료' },
   { label: 'AI & Leadership', value: 'AI 실전 개발 · 다수 프로젝트 팀장' }
 ] as const;
@@ -56,14 +56,14 @@ export const HERO_METRICS = [
 
 export const PROOF_STATS = [
   { value: 'C · C# · Unity', label: '클라이언트 아키텍처·비동기 제어' },
-  { value: '서버 S+ · TCP', label: 'Supabase 원본→캐시·무결성→클라 연동' },
+  { value: '.NET TCP · 캐시', label: 'Supabase 원본→캐시·무결성→클라 연동' },
   { value: 'SQLD · 부트캠프', label: '데이터 자격 취득 및 4차 과제 수료' },
   { value: 'AI · 팀 리드', label: 'AI 병렬 설계·다수 프로젝트 팀장 책임감' }
 ] as const;
 
 export const COMPETENCY_BARS = [
   { label: 'C · C# · Unity', pct: 94, count: '4건+' },
-  { label: '네트워크 · 서버', pct: 86, count: 'S+ · TCP' },
+  { label: '네트워크 · 서버', pct: 86, count: 'TCP · DB' },
   { label: 'SQLD · 데이터', pct: 82, count: '자격·수료' },
   { label: 'AI 활용 개발', pct: 88, count: '실전 적용' },
   { label: '팀장 · 협업 리드', pct: 90, count: '8건+' }
@@ -88,10 +88,10 @@ export const CAPABILITY_PILLARS: CapabilityPillar[] = [
     id: 'network-server',
     index: '02',
     title: '네트워크 프로그래밍 & 서버–클라 연동',
-    badge: '서버 S+ · TCP',
+    badge: '.NET TCP · Supabase',
     summary: '클라이언트가 서버와 어떻게 통신하고 데이터를 신뢰해야 하는지 이해하기 위해, 서버·프로토콜·DB 연동까지 직접 구축했습니다.',
     bullets: [
-      '서버 프로그래밍 S+ 성취 · C# .NET TCP 서버와 16B 길이 프리픽스 패킷 프레이밍 구현',
+      'C# .NET TCP 소켓 서버 및 16B 길이 프리픽스 패킷 프레이밍·송신 직렬화 직접 구현',
       'AI 도구를 활용해 서버 · 공용 프로토콜(DTO) · Unity 클라이언트를 일관된 규약으로 제작',
       'Supabase(데이터 원본) → 서버(원본 기반 캐시 데이터 생성 및 무결성 검사) → 실제 클라이언트 연결 검증'
     ],

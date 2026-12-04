@@ -37,9 +37,9 @@ const INSPECTOR_TABS: InspectorTab[] = [
       { key: 'DATA SOURCE', value: 'Supabase 원본 → 서버 캐시 생성' },
       { key: 'INTEGRITY', value: '원본–캐시 무결성 검증 · 16B TCP' },
       { key: 'AUTHORITY', value: 'AI 협업 프로토콜·서버–클라 연동' },
-      { key: 'GRADE · AWARD', value: '서버 S+ · 캡스톤 우수작품 선정' }
+      { key: 'RECOGNITION', value: '캡스톤 디자인 우수작품 선정' }
     ],
-    tags: ['C#', '.NET TCP', 'Supabase', 'Server S+'],
+    tags: ['C#', '.NET TCP', 'Supabase', 'Cache Sync'],
     route: '/projects/project-04-capstone',
     linkText: '캡스톤 상세 보기'
   },
@@ -160,7 +160,7 @@ export function HeroInspector() {
               <text x="373" y="56" textAnchor="middle" fontSize="9.5" fill="var(--text-secondary)">16B TCP 패킷 수신</text>
               <rect x="8" y="82" width="424" height="28" rx="6" fill="var(--bg-surface)" stroke="var(--border-hairline)" />
               <text x="220" y="100" textAnchor="middle" fontSize="10.5" fontWeight="600" fill="var(--text-secondary)">
-                원본 DB → 서버 캐싱·무결성 검증 → 클라이언트 동기화 (서버 S+)
+                원본 DB → 서버 캐싱·무결성 검증 → 클라이언트 동기화
               </text>
             </svg>
           ) : (

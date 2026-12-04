@@ -1681,6 +1681,304 @@ a {
 }
 
 /* ============================================================================
+   CAREER LOG ROWS & EVIDENCE MODALS (COMPACT ARCHIVE DESIGN)
+   ============================================================================ */
+.career-month-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.log-month-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding: 0 4px;
+}
+
+.log-month-header h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.log-month-header span {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.log-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-surface);
+}
+
+.log-row {
+  display: grid;
+  grid-template-columns: 54px 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 20px;
+  border: 0;
+  border-bottom: 1px solid var(--border-hairline);
+  background: transparent;
+  color: var(--text-primary);
+  width: 100%;
+  text-align: left;
+  transition: background-color 0.14s ease;
+}
+
+.log-row:last-child {
+  border-bottom: 0;
+}
+
+.log-row:hover {
+  background: var(--bg-subtle);
+}
+
+.log-row time {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.activity-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--bg-subtle);
+  color: var(--accent-primary);
+  flex: none;
+}
+
+.activity-icon.competition {
+  background: var(--accent-amber-soft);
+  color: var(--accent-amber);
+}
+
+.activity-icon.education {
+  background: var(--accent-emerald-soft);
+  color: var(--accent-emerald);
+}
+
+.activity-icon.career {
+  background: var(--accent-primary-soft);
+  color: var(--accent-primary);
+}
+
+.log-copy {
+  min-width: 0;
+}
+
+.log-copy strong {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 650;
+  color: var(--text-primary);
+  line-height: 1.45;
+}
+
+.log-copy small {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.log-row-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.event-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-hairline);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.event-status.award {
+  background: var(--accent-amber-soft);
+  border-color: var(--accent-amber-border);
+  color: var(--accent-amber);
+}
+
+.event-status.evidence {
+  background: var(--accent-primary-soft);
+  border-color: var(--accent-primary-border);
+  color: var(--accent-primary);
+}
+
+.row-arrow {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+/* Wide Event Detail Modal (Left Media + Right Metadata) */
+.modal-panel-wide {
+  width: min(980px, 100%);
+}
+
+.event-modal-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.event-modal-media {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  padding: 14px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  background: var(--bg-canvas);
+}
+
+.event-modal-media img {
+  max-width: 100%;
+  max-height: 54dvh;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.event-modal-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.event-modal-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.event-info-box {
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  background: var(--bg-canvas);
+  padding: 13px 15px;
+}
+
+.event-info-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  margin-bottom: 4px;
+}
+
+.dialog-events {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 20px;
+}
+
+.dialog-event {
+  position: relative;
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  column-gap: 14px;
+  padding-bottom: 20px;
+}
+
+.dialog-event:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 16px;
+  bottom: 0;
+  width: 1px;
+  background: var(--border-hairline);
+}
+
+.event-point {
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--accent-primary);
+  border-radius: 50%;
+  background: var(--accent-primary-soft);
+  margin-top: 4px;
+}
+
+.evidence-inline-box {
+  margin-top: 10px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  background: var(--bg-canvas);
+  overflow: hidden;
+}
+
+.evidence-inline-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 13px;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.evidence-inline-trigger:hover {
+  background: var(--bg-subtle);
+}
+
+.evidence-inline-body {
+  padding: 12px 13px;
+  border-top: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+}
+
+.evidence-inline-body img {
+  width: 100%;
+  max-height: 240px;
+  object-fit: contain;
+  border-radius: 6px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-canvas);
+}
+
+@media (max-width: 768px) {
+  .event-modal-layout {
+    grid-template-columns: 1fr;
+  }
+  .log-row {
+    grid-template-columns: 44px 30px minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 13px 14px;
+  }
+}
+
+/* ============================================================================
    RESPONSIVE BREAKPOINTS
    ============================================================================ */
 @media (max-width: 1024px) {
