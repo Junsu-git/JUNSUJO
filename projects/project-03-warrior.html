@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>최후의 전사 | 조준수 포트폴리오</title><meta name="description" content="4단 피라미드 보드의 고저차와 동시 행동 규칙을 설계하고 플레이테스트로 다듬은 4인 보드게임입니다."><script src="../assets/js/theme-init.js"></script><link rel="stylesheet" href="../assets/css/portfolio-system.css"><link rel="stylesheet" href="../assets/css/project-detail.css"></head><body><a class="skip-link" href="#main-content">본문 바로가기</a><header class="mobile-header"><a class="back-link-btn" href="../index.html#projects">← 프로젝트 목록</a><span class="header-caption">JUNSU JO / PORTFOLIO</span></header><div class="detail-layout-container"><aside class="toc-rail-container" aria-label="페이지 목차"><div class="toc-rail-title">ON THIS PAGE</div><nav class="toc-track-line" aria-label="상세 목차"><a class="toc-item-link" href="#overview">1. 프로젝트 쇼케이스</a><a class="toc-item-link" href="#core">2. 기획 의도와 재미 포인트</a><a class="toc-item-link" href="#troubleshooting">3. 플레이테스트와 문제 해결</a><a class="toc-item-link" href="#deliverables">4. 결과물</a><a class="toc-item-link" href="#retrospective">5. 회고</a></nav></aside><main class="detail-main-content" id="main-content"><div class="detail-page-heading"><span class="eyebrow">PROJECT 03 · BOARD GAME</span><h1>최후의 전사</h1><p class="detail-sub-title">4층 피라미드 보드판 위에서 마지막 1명이 남을 때까지 싸우는 4인 전략 보드게임입니다.</p></div>
+<html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>최후의 전사 | 조준수 포트폴리오</title><meta name="description" content="4단 피라미드 보드의 고저차와 동시 행동 규칙을 설계하고 플레이테스트로 다듬은 4인 보드게임입니다."><script src="../assets/js/theme-init.js"></script><link rel="stylesheet" href="../assets/css/portfolio-system.css"><link rel="stylesheet" href="../assets/css/project-detail.css"></head><body><a class="skip-link" href="#main-content">본문 바로가기</a><header class="mobile-header"><a class="back-link-btn" href="../index.html#projects">← 프로젝트 목록</a><span class="header-caption">JUNSU JO / PORTFOLIO</span></header><div class="detail-layout-container"><aside class="toc-rail-container" aria-label="페이지 목차"><div class="toc-rail-title">ON THIS PAGE</div><nav class="toc-track-line" aria-label="상세 목차"><a class="toc-item-link" href="#overview">1. 프로젝트 쇼케이스</a><a class="toc-item-link" href="#intent">2. 기획 의도</a><a class="toc-item-link" href="#core">3. 핵심 규칙</a><a class="toc-item-link" href="#troubleshooting">4. 플레이테스트와 문제 해결</a><a class="toc-item-link" href="#deliverables">5. 결과물</a><a class="toc-item-link" href="#retrospective">6. 회고</a></nav></aside><main class="detail-main-content" id="main-content"><div class="detail-page-heading"><span class="eyebrow">PROJECT 03 · BOARD GAME</span><h1>최후의 전사</h1><p class="detail-sub-title">4층 피라미드 보드판 위에서 마지막 1명이 남을 때까지 싸우는 4인 전략 보드게임입니다.</p></div>
 
 
 <section class="steam-showcase-card" id="overview" aria-label="프로젝트 쇼케이스 및 프로필">
@@ -32,31 +32,54 @@
   </div>
 </section>
 
-<section class="detail-section-card editorial-body" id="core">
-  <div class="detail-section-header"><h2>기획 의도와 핵심 규칙 (직접 설계)</h2><span class="detail-section-badge">02 · CORE DESIGN</span></div>
-  <p><strong>기획 의도</strong>: 팀원 4인의 핵심 재미 키워드(<strong>전략 · 상대 행동 예측 · 권력 쟁취 · 드로우 확률</strong>)를 <code>7×7×4</code> 3D 피라미드 보드판 위에 결합해, 모두가 동시에 눈치 싸움을 벌이며 최후의 1인을 가리는 배틀로얄 보드게임을 설계했습니다.</p>
+<section class="detail-section-card editorial-body" id="intent">
+  <div class="detail-section-header"><h2>기획 의도</h2><span class="detail-section-badge">02 · INTENT</span></div>
+  <p>처음부터 거창한 룰이 있던 것은 아니었습니다. <strong>1차 킥오프 회의(2025.09.22)</strong>에서 팀원들이 각자 재미있게 즐겼던 게임과 원하는 재미 요소를 꺼내 보자, 서로 다른 4가지 키워드가 모였습니다.</p>
   <div class="easy-box-grid">
-    <div class="easy-box">
-      <span class="easy-box-title">1) 짜임새 있는 3단계 페이즈 구조</span>
-      <p><strong>드로우 페이즈 → 카드 셋업 페이즈 → 카드 오픈 페이즈</strong>로 라운드 흐름을 명확히 나누어, 카드 수급부터 전략 배치·전투 정산까지 군더더기 없이 이어지도록 설계했습니다.</p>
+    <div class="easy-box"><span class="easy-box-title">텍사스 홀덤 · 전략과 수 싸움</span><p>상대의 패와 심리를 읽고 최적의 타이밍에 승부를 거는 긴장감</p></div>
+    <div class="easy-box"><span class="easy-box-title">머핀타임 · 상대 행동 예측</span><p>상대가 무엇을 노리는지 예측하고 허를 찌르는 반전의 재미</p></div>
+    <div class="easy-box"><span class="easy-box-title">달무티 · 계급과 권력 쟁취</span><p>더 높은 자리로 올라갈수록 유리한 힘을 손에 쥐는 성취감</p></div>
+    <div class="easy-box"><span class="easy-box-title">부루마블 · 드로우 확률 변수</span><p>어떤 카드가 손에 들어올지 모르는 운과 변수 속에서의 대응</p></div>
+  </div>
+  <p>여기에 과거 즐겼던 <strong>'이누야샤 데몬 토너먼트(플래시 게임)'</strong>의 동시 턴 싸움 기억을 결합해, 4명의 전사가 <code>7×7×4</code> 피라미드 정상의 황금 카드를 차지하고 최후의 1인으로 살아남는 배틀로얄 보드게임 <strong>'최후의 전사'</strong>가 탄생했습니다.</p>
+</section>
+
+<section class="detail-section-card editorial-body" id="core">
+  <div class="detail-section-header"><h2>핵심 규칙 (직접 설계)</h2><span class="detail-section-badge">03 · CORE RULES</span></div>
+  <div class="easy-box-grid">
+    <div class="rule-icon-card">
+      <div class="rule-icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/><path d="m17 15 3 3-3 3"/></svg></div>
+      <div class="rule-icon-content">
+        <span class="easy-box-title">1) 짜임새 있는 3단계 페이즈 구조</span>
+        <p><strong>드로우 페이즈 → 카드 셋업 페이즈 → 카드 오픈 페이즈</strong>로 라운드 흐름을 나누어, 카드 수급부터 전략 배치·전투 정산까지 군더더기 없이 이어지게 설계했습니다.</p>
+      </div>
     </div>
-    <div class="easy-box">
-      <span class="easy-box-title">2) 산(피라미드) 등반과 고저차 규칙</span>
-      <p>산을 올라 추가 <strong>황금 카드</strong>를 얻는 목표를 주기 위해, 높은 곳으로 올라가는 조건(한 페이즈 내 이동 2회)과 높이에 따른 공격 사거리 유불리(아래→위 사거리 반감)를 세부적으로 설계했습니다.</p>
+    <div class="rule-icon-card">
+      <div class="rule-icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 20 7-12 4 6 3-4 4 10H3z"/></svg></div>
+      <div class="rule-icon-content">
+        <span class="easy-box-title">2) 산(피라미드) 등반과 고저차 규칙</span>
+        <p>산을 올라 추가 <strong>황금 카드</strong>를 얻는 보상을 주기 위해, 높은 층으로 오르는 조건(한 페이즈 내 이동 2회)과 높이에 따른 공격 사거리 유불리(아래→위 사거리 반감)를 세부 설계했습니다.</p>
+      </div>
     </div>
-    <div class="easy-box">
-      <span class="easy-box-title">3) 방향 토큰 세팅 &amp; 3턴 동시 공개 판정</span>
-      <p>카드를 덮어 둘 때 <strong>방향 토큰으로 카드의 공격·이동 방향까지 함께 설정</strong>하는 것이 핵심 재미입니다. 이누야샤 데몬 토너먼트처럼 매 페이즈 3턴 동안 모든 플레이어가 <strong>동시에 1장씩 공개</strong>해 최종 위치와 공격 범위가 겹치면 판정이 일어납니다.</p>
+    <div class="rule-icon-card">
+      <div class="rule-icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m12 7 3 5-3 5-3-5 3-5z"/></svg></div>
+      <div class="rule-icon-content">
+        <span class="easy-box-title">3) 방향 토큰 세팅 &amp; 3턴 동시 공개 판정</span>
+        <p>카드를 덮어 둘 때 <strong>방향 토큰으로 카드의 공격·이동 방향까지 함께 설정</strong>하는 것이 핵심 재미입니다. 매 페이즈 3턴 동안 동시에 1장씩 공개해 최종 위치와 공격 범위가 겹치면 판정이 일어납니다.</p>
+      </div>
     </div>
-    <div class="easy-box">
-      <span class="easy-box-title">4) 정상 정복 후 초기 위치 복귀 전략</span>
-      <p>산 정상(<code>1×1</code>)에 올라 특수 황금 카드를 얻고 나면 <strong>다시 초기 위치로 돌아가도록</strong> 설계해, 단순히 올라가는 것뿐 아니라 돌아오는 수까지 미리 계산하는 전략을 유도했습니다.</p>
+    <div class="rule-icon-card">
+      <div class="rule-icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></div>
+      <div class="rule-icon-content">
+        <span class="easy-box-title">4) 정상 정복 후 초기 위치 복귀 전략</span>
+        <p>산 정상(<code>1×1</code>)에 올라 특수 황금 카드를 얻고 나면 <strong>다시 초기 위치로 돌아가도록</strong> 설계해, 올라가는 것뿐만 아니라 돌아오는 수까지 미리 계산하는 전략을 유도했습니다.</p>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="detail-section-card editorial-body" id="troubleshooting">
-  <div class="detail-section-header"><h2>플레이테스트와 문제 해결</h2><span class="detail-section-badge">03 · TROUBLESHOOTING</span></div>
+  <div class="detail-section-header"><h2>플레이테스트와 문제 해결</h2><span class="detail-section-badge">04 · TROUBLESHOOTING</span></div>
   <div class="easy-box-grid">
     <div class="easy-box">
       <span class="easy-box-title">사례 1. 공격 범위 계산 피로와 사다리 고착화</span>
@@ -76,7 +99,7 @@
 </section>
 
 <section class="detail-section-card editorial-body" id="deliverables">
-  <div class="detail-section-header"><h2>결과물</h2><span class="detail-section-badge">04 · DELIVERABLES</span></div>
+  <div class="detail-section-header"><h2>결과물</h2><span class="detail-section-badge">05 · DELIVERABLES</span></div>
   <ul>
     <li><strong>실물 보드게임 풀 세트</strong>: 7×7×4 4단계 3D 피라미드 보드판, 카드 총 142매(직업 16 · 황금 14 · 일반 112), 전용 토큰·3D 프린팅 기물 (약 3만 원 예산 내 완성)</li>
     <li><strong>공식 룰북 PDF (<code>1조_룰북.pdf</code>)</strong>: <a href="https://drive.google.com/file/d/1LfvZm020wj5FKS_m0Az87gxgWfIqfzLl/view?usp=drive_link" target="_blank" rel="noopener noreferrer">룰북 보기 ↗</a></li>
@@ -87,7 +110,7 @@
 </section>
 
 <section class="detail-section-card editorial-body" id="retrospective">
-  <div class="detail-section-header"><h2>회고</h2><span class="detail-section-badge">05 · RETROSPECTIVE</span></div>
+  <div class="detail-section-header"><h2>회고</h2><span class="detail-section-badge">06 · RETROSPECTIVE</span></div>
   <div class="easy-box-grid">
     <div class="easy-box">
       <span class="easy-box-title">잘된 점 · 배운 점</span>

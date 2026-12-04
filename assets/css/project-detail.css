@@ -36,6 +36,12 @@
 .easy-box-title{display:block;font-size:.82rem;font-weight:750;color:var(--text);margin-bottom:6px}
 .easy-box p,.easy-box ul{margin:0;font-size:.86rem;line-height:1.65;color:var(--text-sub)}
 .easy-box ul{padding-left:18px;margin-top:4px}
+.rule-icon-card{display:grid;grid-template-columns:46px minmax(0,1fr);gap:14px;align-items:start;border:1px solid var(--line);border-radius:10px;background:var(--panel-strong);padding:16px}
+.rule-icon-box{width:46px;height:46px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--blue-text);display:grid;place-items:center}
+.rule-icon-box svg{width:22px;height:22px}
+.rule-icon-content{min-width:0}
+.rule-icon-content .easy-box-title{margin-bottom:5px}
+.rule-icon-content p{margin:0;font-size:.86rem;line-height:1.65;color:var(--text-sub);word-break:keep-all}
 .steam-showcase-card{border:1px solid var(--line-strong);border-top:3px solid var(--blue);border-radius:var(--radius-md);background:var(--panel);padding:22px;margin:0 0 26px;scroll-margin-top:90px}
 .steam-header-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-bottom:16px;margin-bottom:18px;border-bottom:1px solid var(--line)}
 .steam-title-group{display:flex;align-items:center;gap:14px;min-width:0}
