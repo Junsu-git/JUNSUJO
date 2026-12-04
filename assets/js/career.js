@@ -131,7 +131,8 @@
     $('#activity-dialog-content').innerHTML=`<div class="dialog-kicker"><span class="activity-icon ${group.category}">${icon(category.icon)}</span><span>${category.label} · 전체 일정 ${entries.length}건</span></div><h2 id="activity-dialog-title">${escape(group.name)}</h2><p class="dialog-note">${escape(group.note)}</p>${group.context?`<p class="dialog-context">${escape(group.context)}</p>`:''}${expandBar}<ol class="dialog-events">${entries.map(event=>{
       const imgs=getImgs(event);
       const inlineCard=imgs.length?renderDropdown(imgs,`증빙 자료 보기 · ${imgs.length}장`,event.pdf):'';
-      return `<li class="dialog-event ${event.status}"><span class="event-point" aria-hidden="true"></span><div><time datetime="${event.date}">${event.date.replaceAll('-','.')}${event.approximate?' 무렵':''}</time><h3>${escape(event.title)}</h3>${statusBadge(event)}${event.note?`<p>${escape(event.note)}</p>`:''}${event.durationMinutes?'<p>제공된 시간 · 2시간 30분</p>':''}${inlineCard}</div></li>`;
+      const badge=(event.kind==='award' || event.status==='planned' || event.status==='connection')?statusBadge(event,false):'';
+      return `<li class="dialog-event ${event.status}"><span class="event-point" aria-hidden="true"></span><div><time datetime="${event.date}">${event.date.replaceAll('-','.')}${event.approximate?' 무렵':''}</time><h3>${escape(event.title)}</h3>${badge}${event.note?`<p>${escape(event.note)}</p>`:''}${event.durationMinutes?'<p>제공된 시간 · 2시간 30분</p>':''}${inlineCard}</div></li>`;
     }).join('')}</ol>${fallbackEvidence}<div class="dialog-actions">${group.link?`<a class="career-button" href="${group.link}">${group.linkLabel} ↗</a>`:''}<button class="career-button secondary" type="button" data-filter-group="${group.id}">관련 기록 모아보기</button></div>`;
     showDialog($('#activity-dialog'),opener);
   }
