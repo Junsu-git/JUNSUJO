@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const archive = require('../assets/js/career-data.js');
 
 const summary = archive.summarize();
-assert.deepEqual(summary, {groups:12, events:27, recorded:26, connection:1, planned:0, awards:1, assignments:4, presentations:1});
+assert.deepEqual(summary, {groups:12, events:27, recorded:27, connection:0, planned:0, awards:1, assignments:4, presentations:1});
 assert.equal(new Set(archive.events.map(event=>event.id)).size,27);
 assert.equal(archive.getRecords({month:'2026-09',category:'competition'}).length,3,'month and category intersect');
 assert.equal(archive.getRecords({month:'2026-11',category:'education',includePlanned:false}).length,8);
@@ -10,10 +10,10 @@ assert.equal(archive.getRecords({query:'넥토리얼'}).length,2,'group names ar
 assert.equal(archive.getRecords({query:'존재하지않는활동'}).length,0);
 assert.equal(archive.getRecords({includePlanned:false}).length,27);
 assert.deepEqual(archive.monthly.map(month=>month.total),[1,8,4,12,2]);
-assert.equal(archive.monthly[3].connection,1);
+assert.equal(archive.monthly[3].connection,0);
 assert.equal(archive.monthly[3].planned,0);
 assert.equal(archive.events.find(event=>event.id==='e22').status,'recorded','task 3 completed');
-assert.equal(archive.events.find(event=>event.id==='e18').status,'connection','the interview stays a connection record');
+assert.equal(archive.events.find(event=>event.id==='e18').status,'recorded','interview connection recorded');
 assert(!archive.events.some(event=>event.date.startsWith('2026-03')),'ideation is context, not a semester event');
 const csv=archive.toCSV(archive.getRecords({query:'코멘토'}));
 assert.equal(csv.trim().split('\r\n').length,10,'Comento exports nine events and a header');
