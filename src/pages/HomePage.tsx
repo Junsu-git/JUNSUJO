@@ -1,13 +1,9 @@
-import { startTransition, useEffect, useState } from 'react';
+import { type ReactNode, startTransition, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { HeroInspector } from '../components/HeroInspector';
 import {
-  ActivityIcon,
-  AwardIcon,
   CopyIcon,
-  DatabaseIcon,
   ExternalIcon,
-  LayersIcon,
   SearchIcon
 } from '../components/Icons';
 import { ProjectCarouselCard } from '../components/ProjectCarouselCard';
@@ -19,11 +15,12 @@ import {
   EDUCATION_TIMELINE,
   FEATURED_PROJECTS,
   HERO_METRICS,
+  HERO_PILLARS_PREVIEW,
   PORTFOLIO_EMAIL,
-  PORTFOLIO_GITHUB,
-  PROOF_STATS
+  PORTFOLIO_GITHUB
 } from '../data/portfolioData';
 import { useCopyEmail } from '../hooks/useCopyEmail';
+import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 
 type DirectoryFilter = 'all' | 'dev' | 'design' | 'data' | 'coursework';
 
@@ -35,7 +32,29 @@ const DIRECTORY_FILTERS: { id: DirectoryFilter; label: string }[] = [
   { id: 'coursework', label: '과제 컬렉션' }
 ];
 
-const PROOF_ICONS = [LayersIcon, AwardIcon, ActivityIcon, DatabaseIcon] as const;
+function RevealSection({
+  id,
+  className = 'section-wrap',
+  labelledBy,
+  children
+}: {
+  id?: string;
+  className?: string;
+  labelledBy?: string;
+  children: ReactNode;
+}) {
+  const { ref, visible } = useRevealOnScroll<HTMLElement>();
+  return (
+    <section
+      ref={ref}
+      id={id}
+      className={`${className} reveal-block${visible ? ' is-visible' : ''}`}
+      aria-labelledby={labelledBy}
+    >
+      {children}
+    </section>
+  );
+}
 
 export default function HomePage() {
   const [searchParams] = useSearchParams();
@@ -45,7 +64,7 @@ export default function HomePage() {
   const { copyEmail } = useCopyEmail();
 
   useEffect(() => {
-    document.title = '조준수 | 게임 클라이언트 개발 포트폴리오';
+    document.title = '조준수 | 게임 클라이언트 개발자 포트폴리오';
   }, []);
 
   useEffect(() => {
@@ -75,89 +94,83 @@ export default function HomePage() {
 
   return (
     <>
-      {/* 1. HERO SPLIT: Positioning + Interactive Architecture Inspector */}
+      {/* 1ST SCREEN: FULL-VIEWPORT CALM CLIENT DEVELOPER POSITIONING */}
       <section className="hero-band" aria-labelledby="hero-heading">
-        <div className="hero-inner">
-          <div>
+        <div className="hero-opening">
+          <div className="hero-opening-center">
             <div className="hero-status-pill">
               <span className="status-dot" aria-hidden="true" />
-              <span>유한대 게임콘텐츠전공 3학년 · 2027 졸업예정</span>
+              <span>게임 클라이언트 개발자 지망 · 유한대 게임콘텐츠전공 3학년 (4.5 / 4.5)</span>
             </div>
 
             <h1 id="hero-heading" className="hero-headline">
-              규칙과 흐름을
+              게임 클라이언트 개발자,
               <br />
-              안정적인 구조로 구현합니다
+              조준수입니다.
             </h1>
 
             <p className="hero-subcopy">
-              <span translate="no">Unity</span>와 <span translate="no">C#</span> 기반의 클라이언트 구조 분리,{' '}
-              <span translate="no">.NET TCP</span> 서버 동기화, 그리고 4계층 플레이 로그와{' '}
-              <span translate="no">SQL</span> 데이터로 팀 협업의 기준을 세우는 개발자 조준수입니다.
+              <span translate="no">C · C# · Unity</span>를 기반으로 게임 클라이언트 구조를 직접 구현하며,
+              네트워크·서버 데이터 연동(<span translate="no">Supabase → 서버 캐시·무결성 → 클라이언트</span>),{' '}
+              <span translate="no">SQLD</span> 데이터 역량, 그리고 AI 활용 개발 생산성까지 연결합니다.
             </p>
 
             <div className="hero-cta-row">
               <button
                 type="button"
                 className="btn-primary"
+                onClick={() => scrollToSection('skills')}
+              >
+                4대 핵심 역량 보기
+              </button>
+              <button
+                type="button"
+                className="btn-secondary"
                 onClick={() => scrollToSection('featured-projects')}
               >
-                대표 프로젝트 보기
+                대표 프로젝트 4종
               </button>
-              <Link to="/career" className="btn-secondary">
-                취업 활동 아카이브
-              </Link>
-              <Link to="/game-experience" className="btn-ghost">
-                게임 플레이 39종
+              <Link to="/career" className="btn-ghost">
+                취업 활동 27건
               </Link>
             </div>
 
-            <div className="hero-meta-strip" aria-label="핵심 요약 지표">
-              {HERO_METRICS.map((metric) => (
-                <div key={metric.label} className="hero-meta-item">
-                  <strong className="tabular">{metric.value}</strong>
-                  <span>{metric.label}</span>
+            <div className="hero-pillar-strip" aria-label="클라이언트 개발 핵심 역량 4가지">
+              {HERO_PILLARS_PREVIEW.map((item) => (
+                <div key={item.label} className="hero-pillar-chip">
+                  <span translate="no">{item.label}</span>
+                  <strong>{item.value}</strong>
                 </div>
               ))}
             </div>
           </div>
 
-          <HeroInspector />
+          <button
+            type="button"
+            className="hero-scroll-cue"
+            onClick={() => scrollToSection('skills')}
+            aria-label="아래로 스크롤하여 핵심 역량과 프로젝트 보기"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+            <span>아래로 내려 핵심 역량과 구현 기록 확인</span>
+          </button>
         </div>
       </section>
 
-      {/* 2. PROOF BAR */}
-      <section className="proof-band" aria-label="검증 지표 요약">
-        <div className="proof-grid">
-          {PROOF_STATS.map((stat, idx) => {
-            const IconComp = PROOF_ICONS[idx % PROOF_ICONS.length];
-            return (
-              <div key={stat.label} className="proof-cell">
-                <div className="proof-icon">
-                  <IconComp size={18} />
-                </div>
-                <div>
-                  <strong>{stat.value}</strong>
-                  <span>{stat.label}</span>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* 3. CORE ENGINEERING PILLARS (BENTO) */}
-      <section className="section-wrap" id="skills" aria-labelledby="skills-heading">
+      {/* SECTION 01: 4 CORE CLIENT CAPABILITIES + LEADERSHIP */}
+      <RevealSection id="skills" labelledBy="skills-heading">
         <div className="section-head">
           <div>
             <span className="section-kicker" translate="no">
-              01 · ENGINEERING CAPABILITIES
+              01 · CLIENT DEVELOPER CAPABILITIES
             </span>
             <h2 id="skills-heading" className="section-title">
-              보유 기술과 구현 근거
+              클라이언트 개발을 중심으로 쌓은 4가지 역량
             </h2>
             <p className="section-desc">
-              단순 기능 구현에 그치지 않고 계층 분리, 비동기 잠금 제어, 서버 권위 판정, 로그 스키마까지 검증했습니다.
+              단순히 동작만 하는 코드가 아니라, 서버·데이터와 안전하게 연결되고 팀과 끝까지 완주할 수 있는 클라이언트 역량을 준비했습니다.
             </p>
           </div>
           <Link to="/projects/sub-11-coursework" className="btn-secondary">
@@ -166,62 +179,23 @@ export default function HomePage() {
         </div>
 
         <div className="bento-grid">
-          <article className="bento-card bento-span-7">
-            <div className="bento-card-head">
-              <h3>역량별 프로젝트 증거 분포</h3>
-              <span className="chip" translate="no">
-                14 projects
-              </span>
-            </div>
-            <div className="bar-meter-list">
-              {COMPETENCY_BARS.map((bar) => (
-                <div key={bar.label} className="bar-meter-row">
-                  <span className="bar-meter-label" translate="no">
-                    {bar.label}
-                  </span>
-                  <div className="bar-meter-track" aria-hidden="true">
-                    <div className="bar-meter-fill" style={{ width: `${bar.pct}%` }} />
-                  </div>
-                  <span className="bar-meter-val">{bar.count}</span>
-                </div>
-              ))}
-            </div>
-          </article>
-
-          <article className="bento-card bento-span-5">
-            <div>
-              <div className="bento-card-head">
-                <h3>포트폴리오 구성</h3>
-                <span className="chip chip-accent" translate="no">
-                  Total 15
-                </span>
-              </div>
-              <ul className="bento-list">
-                <li>대표 구현 프로젝트 4건 (클라이언트 · TCP 서버 · 시스템)</li>
-                <li>개발 · UX 기획 · 데이터 분석 10건 (리드/팀장 8건)</li>
-                <li>전공 수업 과제 11종 (Java 람다 · TOP50 · BM · 웹 게임)</li>
-                <li>2026 취업 활동 27건 및 게임 플레이 정량 이력 39종</li>
-              </ul>
-            </div>
-            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-              <Link to="/career" className="btn-secondary" style={{ minHeight: 38, fontSize: '0.84rem' }}>
-                활동 내역 27건
-              </Link>
-              <Link to="/game-experience" className="btn-secondary" style={{ minHeight: 38, fontSize: '0.84rem' }}>
-                플레이 39종
-              </Link>
-            </div>
-          </article>
-
           {CAPABILITY_PILLARS.map((pillar) => (
             <article key={pillar.id} className="bento-card bento-span-6">
               <div>
                 <div className="bento-card-head">
-                  <h3 translate="no">{pillar.title}</h3>
-                  <span className="chip" translate="no">
+                  <div>
+                    <span className="mono" style={{ fontSize: '0.74rem', color: 'var(--accent-primary)', fontWeight: 700 }} translate="no">
+                      PILLAR {pillar.index}
+                    </span>
+                    <h3 style={{ marginTop: 4 }}>{pillar.title}</h3>
+                  </div>
+                  <span className="chip chip-accent" translate="no">
                     {pillar.badge}
                   </span>
                 </div>
+                <p style={{ margin: '10px 0 0', fontSize: '0.91rem', color: 'var(--text-primary)', fontWeight: 500, lineHeight: 1.55 }}>
+                  {pillar.summary}
+                </p>
                 <ul className="bento-list">
                   {pillar.bullets.map((line) => (
                     <li key={line}>{line}</li>
@@ -236,14 +210,86 @@ export default function HomePage() {
             </article>
           ))}
         </div>
-      </section>
 
-      {/* 4. FEATURED PROJECTS (2x2 SAAS SHOWCASE) */}
-      <section className="section-wrap section-divider" id="featured-projects" aria-labelledby="featured-heading">
+        <div className="leadership-banner">
+          <div style={{ maxWidth: '58ch' }}>
+            <span className="mono" style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--accent-emerald)' }} translate="no">
+              TEAM LEADERSHIP &amp; OWNERSHIP
+            </span>
+            <h3 style={{ margin: '4px 0 6px', fontSize: '1.1rem', color: 'var(--text-primary)' }}>
+              학부 프로젝트 다수 팀장 수행으로 기른 완주 책임감
+            </h3>
+            <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+              4~5인 팀 프로젝트(약국 경영 게임, 누리살이, 최후의 전사, 캡스톤 비드 앤 디펜스 등)에서 팀장·리드 개발자를 맡아
+              역할 경계를 나누고, 일정 지연이나 방향 전환 시 팀원 간 합의를 이끌어 최종 빌드까지 책임졌습니다.
+            </p>
+          </div>
+          <div className="leadership-banner-stats">
+            {HERO_METRICS.map((m) => (
+              <div key={m.label}>
+                <strong>{m.value}</strong>
+                <span>{m.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </RevealSection>
+
+      {/* SECTION 02: INTERACTIVE ARCHITECTURE PREVIEW + COMPETENCY EVIDENCE */}
+      <RevealSection id="architecture" className="section-wrap section-divider" labelledBy="arch-heading">
         <div className="section-head">
           <div>
             <span className="section-kicker" translate="no">
-              02 · FEATURED SYSTEMS
+              02 · SYSTEM ARCHITECTURE PREVIEW
+            </span>
+            <h2 id="arch-heading" className="section-title">
+              클라이언트 · 서버 · 데이터 연동 구조 살펴보기
+            </h2>
+            <p className="section-desc">
+              탭을 전환해 Unity 4계층 구조, Supabase→서버 캐시·무결성→클라이언트 연동 흐름, 4계층 플레이 로깅을 바로 확인할 수 있습니다.
+            </p>
+          </div>
+        </div>
+
+        <div className="credentials-grid" style={{ alignItems: 'start' }}>
+          <HeroInspector />
+
+          <div className="panel-card">
+            <div className="bento-card-head" style={{ marginBottom: 16 }}>
+              <h3 style={{ margin: 0, fontSize: '1.08rem' }}>역량별 실증 분포</h3>
+              <span className="chip" translate="no">
+                Evidence
+              </span>
+            </div>
+            <div className="bar-meter-list">
+              {COMPETENCY_BARS.map((bar) => (
+                <div key={bar.label} className="bar-meter-row">
+                  <span className="bar-meter-label">{bar.label}</span>
+                  <div className="bar-meter-track" aria-hidden="true">
+                    <div className="bar-meter-fill" style={{ width: `${bar.pct}%` }} />
+                  </div>
+                  <span className="bar-meter-val">{bar.count}</span>
+                </div>
+              ))}
+            </div>
+            <div style={{ marginTop: 22, paddingTop: 16, borderTop: '1px solid var(--border-hairline)', display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+              <Link to="/career" className="btn-secondary" style={{ minHeight: 38, fontSize: '0.84rem' }}>
+                취업 활동 27건 보기
+              </Link>
+              <Link to="/game-experience" className="btn-secondary" style={{ minHeight: 38, fontSize: '0.84rem' }}>
+                게임 플레이 이력 39종
+              </Link>
+            </div>
+          </div>
+        </div>
+      </RevealSection>
+
+      {/* SECTION 03: FEATURED PROJECTS (2x2) */}
+      <RevealSection id="featured-projects" className="section-wrap section-divider" labelledBy="featured-heading">
+        <div className="section-head">
+          <div>
+            <span className="section-kicker" translate="no">
+              03 · FEATURED PROJECTS
             </span>
             <h2 id="featured-heading" className="section-title">
               대표 프로젝트
@@ -262,14 +308,14 @@ export default function HomePage() {
             <ProjectCarouselCard key={project.id} project={project} />
           ))}
         </div>
-      </section>
+      </RevealSection>
 
-      {/* 5. OTHER PROJECTS & COURSEWORK DIRECTORY */}
-      <section className="section-wrap section-divider" id="other-projects" aria-labelledby="other-heading">
+      {/* SECTION 04: OTHER PROJECTS & COURSEWORK DIRECTORY */}
+      <RevealSection id="other-projects" className="section-wrap section-divider" labelledBy="other-heading">
         <div className="section-head">
           <div>
             <span className="section-kicker" translate="no">
-              03 · FULL ARCHIVE
+              04 · FULL ARCHIVE
             </span>
             <h2 id="other-heading" className="section-title">
               그 외 프로젝트 및 아카이브
@@ -376,14 +422,14 @@ export default function HomePage() {
             </button>
           </div>
         )}
-      </section>
+      </RevealSection>
 
-      {/* 6. EDUCATION & ACHIEVEMENTS */}
-      <section className="section-wrap section-divider" id="credentials" aria-labelledby="credentials-heading">
+      {/* SECTION 05: EDUCATION & ACHIEVEMENTS */}
+      <RevealSection id="credentials" className="section-wrap section-divider" labelledBy="credentials-heading">
         <div className="section-head">
           <div>
             <span className="section-kicker" translate="no">
-              04 · CREDENTIALS
+              05 · CREDENTIALS
             </span>
             <h2 id="credentials-heading" className="section-title">
               학력 · 이력 · 자격 및 수상
@@ -433,13 +479,13 @@ export default function HomePage() {
             </ul>
           </div>
         </div>
-      </section>
+      </RevealSection>
 
-      {/* 7. BOTTOM CONVERSION CTA */}
-      <section className="section-wrap section-wrap-tight" id="contact" aria-labelledby="contact-heading">
+      {/* SECTION 06: CONTACT CTA */}
+      <RevealSection id="contact" className="section-wrap section-wrap-tight" labelledBy="contact-heading">
         <div className="cta-band">
           <div>
-            <h2 id="contact-heading">함께 안정적인 게임 구조를 만들 팀을 찾고 있습니다</h2>
+            <h2 id="contact-heading">함께 안정적인 게임 클라이언트를 만들 팀을 찾고 있습니다</h2>
             <p>
               포트폴리오 자료, 소스 코드, 취업 활동 증빙은 아래 채널에서 바로 확인하실 수 있습니다.
             </p>
@@ -464,7 +510,7 @@ export default function HomePage() {
             </a>
           </div>
         </div>
-      </section>
+      </RevealSection>
     </>
   );
 }

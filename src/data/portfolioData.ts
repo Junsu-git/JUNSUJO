@@ -29,8 +29,10 @@ export interface DirectoryItem {
 
 export interface CapabilityPillar {
   id: string;
+  index: string;
   title: string;
   badge: string;
+  summary: string;
   bullets: string[];
   linkLabel: string;
   route: string;
@@ -39,75 +41,90 @@ export interface CapabilityPillar {
 export const PORTFOLIO_EMAIL = 'wnstn2228@naver.com';
 export const PORTFOLIO_GITHUB = 'https://github.com/Junsu-git';
 
+export const HERO_PILLARS_PREVIEW = [
+  { label: 'Client Stack', value: 'C · C# · Unity' },
+  { label: 'Network & Server', value: '서버 S+ · Supabase 캐시·무결성 연동' },
+  { label: 'Data & SQL', value: 'SQLD · 데이터 엔지니어링 수료' },
+  { label: 'AI & Leadership', value: 'AI 실전 개발 · 다수 프로젝트 팀장' }
+] as const;
+
 export const HERO_METRICS = [
   { value: '4.5 / 4.5', label: '유한대 3학년 평점' },
-  { value: '14건+', label: '구현 · 기획 · 분석 프로젝트' },
-  { value: '39종', label: '정량 게임 플레이 이력' }
+  { value: '8건+', label: '팀장 · 리드 프로젝트 수행' },
+  { value: '14건+', label: '클라이언트·서버·분석 산출물' }
 ] as const;
 
 export const PROOF_STATS = [
-  { value: '4계층', label: 'Unity 매니저·데이터 분리 설계' },
-  { value: '2회 수상', label: 'GameAify AI 기술상 · 모의입사 장려상' },
-  { value: '27건', label: '직무부트캠프·취업 활동 기록' },
-  { value: 'SQLD', label: '한국데이터산업진흥원 자격 취득' }
+  { value: 'C · C# · Unity', label: '클라이언트 아키텍처·비동기 제어' },
+  { value: '서버 S+ · TCP', label: 'Supabase 원본→캐시·무결성→클라 연동' },
+  { value: 'SQLD · 부트캠프', label: '데이터 자격 취득 및 4차 과제 수료' },
+  { value: 'AI · 팀 리드', label: 'AI 병렬 설계·다수 프로젝트 팀장 책임감' }
 ] as const;
 
 export const COMPETENCY_BARS = [
-  { label: 'Unity & C#', pct: 92, count: '4건+' },
-  { label: '구조 · 제어', pct: 85, count: '4건' },
-  { label: '기획 · UX/UI', pct: 85, count: '5건' },
-  { label: '데이터 · SQLD', pct: 74, count: '3건+' },
-  { label: 'TCP · 멀티', pct: 52, count: '1건' }
+  { label: 'C · C# · Unity', pct: 94, count: '4건+' },
+  { label: '네트워크 · 서버', pct: 86, count: 'S+ · TCP' },
+  { label: 'SQLD · 데이터', pct: 82, count: '자격·수료' },
+  { label: 'AI 활용 개발', pct: 88, count: '실전 적용' },
+  { label: '팀장 · 협업 리드', pct: 90, count: '8건+' }
 ] as const;
 
 export const CAPABILITY_PILLARS: CapabilityPillar[] = [
   {
-    id: 'unity-cs',
-    title: 'C# & Unity Engine',
-    badge: 'Architecture',
+    id: 'client-unity',
+    index: '01',
+    title: 'C · C# · Unity 클라이언트 구현',
+    badge: 'Primary Focus',
+    summary: 'C, C#, Unity를 기반으로 게임 규칙·UI·비동기 흐름이 꼬이지 않는 클라이언트 구조를 직접 설계하고 완주합니다.',
     bullets: [
-      'GameState 기반 상태 전환 및 씬 라이프사이클 제어',
-      '정적 CSV와 런타임 상태 데이터 계층 분리',
-      'Addressables 기반 NPC 동적 조립 팩토리 구현'
+      'C · C# 문법과 메모리/객체 흐름 이해를 바탕으로 Unity 2D·3D 프로젝트 구현',
+      'Core → View → Rule → Actor 4계층 분리 및 Action·event 기반 UI 경계 차단',
+      'UniTask 비동기 시퀀스로 카메라 연출·입력 잠금 제어, CSV · Addressables 동적 조립'
     ],
-    linkLabel: '약국 프로젝트 아키텍처',
+    linkLabel: '약국 프로젝트 아키텍처 보기',
     route: '/projects/project-01-pharmacy?section=core'
   },
   {
-    id: 'control-flow',
-    title: 'Architecture & Control Flow',
-    badge: 'Async & Flow',
+    id: 'network-server',
+    index: '02',
+    title: '네트워크 프로그래밍 & 서버–클라 연동',
+    badge: '서버 S+ · TCP',
+    summary: '클라이언트가 서버와 어떻게 통신하고 데이터를 신뢰해야 하는지 이해하기 위해, 서버·프로토콜·DB 연동까지 직접 구축했습니다.',
     bullets: [
-      '핵심 → 화면 → 규칙 → 액터 4계층 의존성 분리',
-      'UniTask 비동기 시퀀스와 입력 잠금 타이밍 제어',
-      'Action · event 경계 분리를 통한 UI 결합도 최소화'
+      '서버 프로그래밍 S+ 성취 · C# .NET TCP 서버와 16B 길이 프리픽스 패킷 프레이밍 구현',
+      'AI 도구를 활용해 서버 · 공용 프로토콜(DTO) · Unity 클라이언트를 일관된 규약으로 제작',
+      'Supabase(데이터 원본) → 서버(원본 기반 캐시 데이터 생성 및 무결성 검사) → 실제 클라이언트 연결 검증'
     ],
-    linkLabel: '카메라 입력 버그 해결 기록',
-    route: '/projects/project-01-pharmacy?section=troubleshooting'
-  },
-  {
-    id: 'network',
-    title: 'Network & Multiplayer',
-    badge: 'Server-Auth',
-    bullets: [
-      'Unity 클라이언트와 C# .NET TCP 서버 프로세스 분리',
-      '길이 프리픽스 기반 패킷 프레이밍 및 직렬화 규약',
-      '서버 권위 로비 · 경매 · 턴 상태 동기화 판정'
-    ],
-    linkLabel: '캡스톤 네트워크 설계',
+    linkLabel: '캡스톤 TCP · 서버 구조 보기',
     route: '/projects/project-04-capstone?section=core'
   },
   {
     id: 'data-sqld',
-    title: 'Data Logging & SQLD',
-    badge: 'Telemetry',
+    index: '03',
+    title: 'SQLD & 데이터 엔지니어링 기초',
+    badge: 'SQLD · Comento',
+    summary: '게임 클라이언트도 결국 데이터를 다루는 영역이기에, SQLD 자격과 데이터 엔지니어링 실무 과제로 데이터 정합성 감각을 다졌습니다.',
     bullets: [
-      '4계층 플레이 로그 스키마 설계 및 GamePlayLogger 활용',
-      'CSV · Excel 기반 전투력·클리어 타임 비교 분석',
-      'SQLD 자격 취득(2024.12) 및 MySQL 인덱스 튜닝 실습'
+      'SQLD(한국데이터산업진흥원) 자격 취득 및 Comento 데이터 엔지니어링 직무부트캠프 수료',
+      'MySQL DDL/DML, ERD 설계, 보안 계정 분리 및 실행 계획(cost) 인덱스 성능 개선 실습 완수',
+      '4계층 플레이 로그 스키마 설계 및 실측 데이터 검증(메이플 키우기 · TOP50 분석 등)'
     ],
-    linkLabel: '메이플 키우기 분석 기록',
+    linkLabel: '데이터 분석·로깅 기록 보기',
     route: '/projects/sub-07-maple?section=core'
+  },
+  {
+    id: 'ai-productivity',
+    index: '04',
+    title: 'AI 활용 개발 및 문제 해결',
+    badge: 'AI Workflow',
+    summary: 'AI를 단순 코드 자동완성이 아니라 설계 검증·프로토콜 구축·반복 파이프라인 자동화의 실전 파트너로 활용합니다.',
+    bullets: [
+      'AI와 협업해 서버–프로토콜–클라이언트 인터페이스 및 패킷 분할·병합 테스트 케이스 구축',
+      'Supabase 원본 데이터 캐싱·무결성 검증 로직 및 로그 분석 스크립트 제작 속도 향상',
+      'GameAify AI 기술상 수상(누리살이) · AI 출력물을 그대로 쓰지 않고 직접 검증·리팩토링'
+    ],
+    linkLabel: '누리살이 AI 기술상 프로젝트',
+    route: '/projects/project-02-nuri'
   }
 ];
 

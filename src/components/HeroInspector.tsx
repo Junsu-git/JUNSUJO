@@ -30,16 +30,16 @@ const INSPECTOR_TABS: InspectorTab[] = [
   },
   {
     id: 'network',
-    code: '02 · .NET TCP',
-    label: '멀티플레이 서버',
-    filePath: 'RootMarket.Server/PacketFramer.cs',
+    code: '02 · SERVER · TCP',
+    label: '네트워크 · 캐시 연동',
+    filePath: 'RootMarket.Server/CacheIntegritySync.cs',
     specs: [
-      { key: 'PROCESS SPLIT', value: 'Unity Client ↔ .NET Server' },
-      { key: 'PROTOCOL', value: '길이 프리픽스 패킷 프레이밍' },
-      { key: 'AUTHORITY', value: '서버 권위 로비·경매 판정' },
-      { key: 'RECOGNITION', value: '캡스톤 디자인 우수작품 선정' }
+      { key: 'DATA SOURCE', value: 'Supabase 원본 → 서버 캐시 생성' },
+      { key: 'INTEGRITY', value: '원본–캐시 무결성 검증 · 16B TCP' },
+      { key: 'AUTHORITY', value: 'AI 협업 프로토콜·서버–클라 연동' },
+      { key: 'GRADE · AWARD', value: '서버 S+ · 캡스톤 우수작품 선정' }
     ],
-    tags: ['C#', '.NET TCP', 'Server Auth', 'Packet'],
+    tags: ['C#', '.NET TCP', 'Supabase', 'Server S+'],
     route: '/projects/project-04-capstone',
     linkText: '캡스톤 상세 보기'
   },
@@ -146,22 +146,21 @@ export function HeroInspector() {
               </text>
             </svg>
           ) : current.id === 'network' ? (
-            <svg viewBox="0 0 440 120" role="img" aria-label="Unity 클라이언트와 .NET TCP 서버 패킷 흐름">
-              <rect x="10" y="20" width="122" height="52" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" />
-              <text x="71" y="42" textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--text-primary)">Unity Client</text>
-              <text x="71" y="58" textAnchor="middle" fontSize="9.5" fill="var(--text-secondary)">Input · Render</text>
-              <path d="M138 38h52m-7-5 7 5-7 5" fill="none" stroke="var(--accent-primary)" strokeWidth="1.8" strokeLinecap="round" />
-              <path d="M190 56h-52m7-5-7 5 7 5" fill="none" stroke="var(--accent-emerald)" strokeWidth="1.8" strokeLinecap="round" />
-              <rect x="196" y="20" width="94" height="52" rx="8" fill="var(--accent-primary-soft)" stroke="var(--accent-primary)" />
-              <text x="243" y="42" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--accent-primary)">TCP Framing</text>
-              <text x="243" y="58" textAnchor="middle" fontSize="9.5" fill="var(--text-secondary)">[Len][Header][Body]</text>
-              <path d="M294 46h22" stroke="var(--border-strong)" strokeWidth="1.8" />
-              <rect x="320" y="20" width="110" height="52" rx="8" fill="var(--accent-emerald-soft)" stroke="var(--accent-emerald)" />
-              <text x="375" y="42" textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--accent-emerald)">.NET Server</text>
-              <text x="375" y="58" textAnchor="middle" fontSize="9.5" fill="var(--text-secondary)">Lobby · Auction</text>
-              <rect x="10" y="84" width="420" height="26" rx="6" fill="var(--bg-surface)" stroke="var(--border-hairline)" />
-              <text x="220" y="101" textAnchor="middle" fontSize="10.5" fontWeight="600" fill="var(--text-secondary)">
-                단일 스레드 방 상태 판정 · 연결 유실·중복 입찰 서버 차단
+            <svg viewBox="0 0 440 120" role="img" aria-label="Supabase 원본 데이터, 서버 캐시·무결성 검사, Unity 클라이언트 연결 흐름">
+              <rect x="8" y="18" width="114" height="52" rx="8" fill="var(--accent-amber-soft)" stroke="var(--accent-amber)" />
+              <text x="65" y="40" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--accent-amber)">Supabase</text>
+              <text x="65" y="56" textAnchor="middle" fontSize="9.5" fill="var(--text-secondary)">데이터 원본</text>
+              <path d="M126 44h20m-6-5 6 5-6 5" fill="none" stroke="var(--border-strong)" strokeWidth="1.8" strokeLinecap="round" />
+              <rect x="150" y="18" width="136" height="52" rx="8" fill="var(--accent-primary-soft)" stroke="var(--accent-primary)" />
+              <text x="218" y="40" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--accent-primary)">C# TCP Server</text>
+              <text x="218" y="56" textAnchor="middle" fontSize="9.5" fill="var(--text-secondary)">캐시 생성 · 무결성 검사</text>
+              <path d="M290 44h20m-6-5 6 5-6 5" fill="none" stroke="var(--accent-emerald)" strokeWidth="1.8" strokeLinecap="round" />
+              <rect x="314" y="18" width="118" height="52" rx="8" fill="var(--accent-emerald-soft)" stroke="var(--accent-emerald)" />
+              <text x="373" y="40" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--accent-emerald)">Unity Client</text>
+              <text x="373" y="56" textAnchor="middle" fontSize="9.5" fill="var(--text-secondary)">16B TCP 패킷 수신</text>
+              <rect x="8" y="82" width="424" height="28" rx="6" fill="var(--bg-surface)" stroke="var(--border-hairline)" />
+              <text x="220" y="100" textAnchor="middle" fontSize="10.5" fontWeight="600" fill="var(--text-secondary)">
+                원본 DB → 서버 캐싱·무결성 검증 → 클라이언트 동기화 (서버 S+)
               </text>
             </svg>
           ) : (
