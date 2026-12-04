@@ -245,7 +245,12 @@ export default function SystemBlueprint() {
             ))}
           </div>
 
-          <div className="blueprint-contract" role="status" aria-live="polite">
+          <div
+            key={`${current.id}-${activeNode.id}`}
+            className="blueprint-contract stage-swap"
+            role="status"
+            aria-live="polite"
+          >
             <span className="blueprint-contract-label" translate="no">
               SELECTED NODE · {activeNode.label.toUpperCase()}
             </span>

@@ -1,5 +1,6 @@
-import { startTransition, useEffect, useState } from 'react';
+import { type CSSProperties, startTransition, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import ChapterRail from '../components/ChapterRail';
 import { SearchIcon } from '../components/Icons';
 import ProjectCarouselCard from '../components/ProjectCarouselCard';
 import SystemBlueprint from '../components/SystemBlueprint';
@@ -13,8 +14,18 @@ import {
   HERO_PILLARS_PREVIEW,
   type DirectoryItem
 } from '../data/portfolioData';
+import { type ChapterDef, useChapterSnap } from '../hooks/useChapterSnap';
 
 type DirectoryFilter = 'all' | DirectoryItem['category'];
+
+const HOME_CHAPTERS: readonly ChapterDef[] = [
+  { id: 'hero', num: '01', label: 'INTRO' },
+  { id: 'skills', num: '02', label: 'SKILLS' },
+  { id: 'architecture', num: '03', label: 'BLUEPRINT' },
+  { id: 'featured-projects', num: '04', label: 'BUILDS' },
+  { id: 'directory', num: '05', label: 'ARCHIVE' },
+  { id: 'credentials', num: '06', label: 'PROFILE' }
+];
 
 const DIRECTORY_FILTERS: { id: DirectoryFilter; label: string }[] = [
   { id: 'all', label: '전체 (11)' },
@@ -83,12 +94,21 @@ const HERO_STAGE_ITEMS: HeroStageItem[] = [
   }
 ];
 
+function delayStyle(ms: number): CSSProperties {
+  return { '--ch-delay': `${ms}ms` } as CSSProperties;
+}
+
+const WAVE_DELAYS = [0, 75, 135, 185, 225, 255];
+
 export default function HomePage() {
   const [searchParams] = useSearchParams();
   const [heroStageIdx, setHeroStageIdx] = useState(0);
   const [dirFilter, setDirFilter] = useState<DirectoryFilter>('all');
   const [searchInput, setSearchInput] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
+
+  const { activeIndex, enteredIds, scrollProgress, scrollToChapter } =
+    useChapterSnap(HOME_CHAPTERS);
 
   const activeHeroStage = HERO_STAGE_ITEMS[heroStageIdx] ?? HERO_STAGE_ITEMS[0];
 
@@ -99,19 +119,14 @@ export default function HomePage() {
   useEffect(() => {
     const section = searchParams.get('section');
     if (!section) return;
-    const el = document.getElementById(section);
-    if (el) {
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    const chapterIdx = HOME_CHAPTERS.findIndex((c) => c.id === section);
+    if (chapterIdx >= 0) {
+      scrollToChapter(chapterIdx);
+    } else {
+      const el = document.getElementById(section);
+      el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-  }, [searchParams]);
-
-  const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-  };
+  }, [searchParams, scrollToChapter]);
 
   const normalizedQuery = searchQuery.trim().toLocaleLowerCase('ko');
   const filteredDirectory = DIRECTORY_ITEMS.filter((item) => {
@@ -123,12 +138,24 @@ export default function HomePage() {
 
   return (
     <>
-      {/* HERO: MODERN WEB GAME CLIENT STUDIO STAGE */}
-      <section className="hero-band" aria-labelledby="hero-heading">
+      <ChapterRail
+        chapters={HOME_CHAPTERS}
+        activeIndex={activeIndex}
+        scrollProgress={scrollProgress}
+        onSelect={scrollToChapter}
+      />
+
+      {/* CH 01 · HERO STAGE */}
+      <section
+        id="hero"
+        className="hero-band chapter-slide"
+        data-entered="true"
+        aria-labelledby="hero-heading"
+      >
         <div className="hero-stage-shell">
           <div className="hero-stage-grid">
             <div className="hero-copy-col">
-              <div className="hero-status-pill">
+              <div className="hero-status-pill hero-choreo" style={delayStyle(0)}>
                 <span className="status-dot" aria-hidden="true" />
                 <span>
                   게임 클라이언트 개발자 지망 · 유한대 3학년 평점{' '}
@@ -136,7 +163,7 @@ export default function HomePage() {
                 </span>
               </div>
 
-              <h1 id="hero-heading" className="hero-headline">
+              <h1 id="hero-heading" className="hero-headline hero-choreo" style={delayStyle(70)}>
                 구조로 완성하는
                 <br />
                 게임 클라이언트 개발자,
@@ -144,25 +171,25 @@ export default function HomePage() {
                 조준수입니다.
               </h1>
 
-              <p className="hero-subcopy">
+              <p className="hero-subcopy hero-choreo" style={delayStyle(130)}>
                 <span translate="no">C · C# · Unity</span>를 기반으로 게임 클라이언트 구조를 직접
                 설계·구현하며, <span translate="no">Supabase → .NET TCP 서버 캐시·무결성 → 클라이언트</span>{' '}
                 네트워크 연동, <span translate="no">SQLD</span> 데이터 역량, AI 실전 협업까지
                 하나의 파이프라인으로 연결합니다.
               </p>
 
-              <div className="hero-cta-row">
+              <div className="hero-cta-row hero-choreo" style={delayStyle(180)}>
                 <button
                   type="button"
                   className="btn-primary"
-                  onClick={() => scrollToSection('featured-projects')}
+                  onClick={() => scrollToChapter(3)}
                 >
                   대표 프로젝트 4종
                 </button>
                 <button
                   type="button"
                   className="btn-secondary"
-                  onClick={() => scrollToSection('architecture')}
+                  onClick={() => scrollToChapter(2)}
                 >
                   아키텍처 블루프린트
                 </button>
@@ -172,22 +199,36 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="hero-showcase-frame hud-frame" aria-label="대표 빌드 프리뷰 스테이지">
+            <div
+              className="hero-showcase-frame hud-frame hero-choreo"
+              style={delayStyle(120)}
+              aria-label="대표 빌드 프리뷰 스테이지"
+            >
               <div className="hero-stage-bar">
                 <span translate="no">{activeHeroStage.code}</span>
                 <span className="chip chip-amber">{activeHeroStage.badge}</span>
               </div>
 
-              <Link to={activeHeroStage.route} className="hero-stage-viewport" style={{ display: 'block' }}>
+              <Link
+                key={activeHeroStage.id}
+                to={activeHeroStage.route}
+                className="hero-stage-viewport stage-swap"
+                style={{ display: 'block' }}
+              >
                 <img src={activeHeroStage.image} alt={activeHeroStage.alt} />
               </Link>
 
-              <div className="hero-stage-caption">
+              <div key={`${activeHeroStage.id}-cap`} className="hero-stage-caption stage-swap">
                 <div className="hero-stage-meta">
                   <h2 className="hero-stage-title">{activeHeroStage.title}</h2>
                   <Link
                     to={activeHeroStage.route}
-                    style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--accent-primary)', whiteSpace: 'nowrap' }}
+                    style={{
+                      fontSize: '0.82rem',
+                      fontWeight: 600,
+                      color: 'var(--accent-primary)',
+                      whiteSpace: 'nowrap'
+                    }}
                   >
                     상세 열기 →
                   </Link>
@@ -212,7 +253,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="hero-spec-bar" aria-label="핵심 역량 요약">
+          <div className="hero-spec-bar hero-choreo" style={delayStyle(230)} aria-label="핵심 역량 요약">
             {HERO_PILLARS_PREVIEW.map((item) => (
               <div key={item.label} className="hero-spec-cell">
                 <span translate="no">{item.label}</span>
@@ -220,283 +261,357 @@ export default function HomePage() {
               </div>
             ))}
           </div>
+
+          <button
+            type="button"
+            className="hero-scroll-cue hero-choreo"
+            style={delayStyle(280)}
+            onClick={() => scrollToChapter(1)}
+            aria-label="02 핵심 역량 섹션으로 스크롤"
+          >
+            <span translate="no">SCROLL · 02 SKILLS</span>
+            <span className="hero-scroll-cue-arrow" aria-hidden="true">
+              ↓
+            </span>
+          </button>
         </div>
       </section>
 
-      {/* SECTION 01: 4 CORE CAPABILITIES BENTO */}
-      <section id="skills" className="section-wrap" aria-labelledby="skills-heading">
-        <div className="section-head">
-          <div>
-            <span className="section-kicker" translate="no">
-              01 · CORE COMPETENCIES
-            </span>
-            <h2 id="skills-heading" className="section-title">
-              게임 클라이언트 현업에 연결되는 4대 실무 역량
-            </h2>
-            <p className="section-desc">
-              단일 화면 구현에 머무르지 않고 계층 분리, TCP 서버·캐시 무결성 연동, SQL 데이터
-              정합성, AI 협업 워크플로우까지 직접 검증했습니다.
-            </p>
+      {/* CH 02 · 4 CORE CAPABILITIES BENTO */}
+      <section
+        id="skills"
+        className="chapter-slide"
+        data-entered={enteredIds.has('skills') ? 'true' : 'false'}
+        aria-labelledby="skills-heading"
+      >
+        <div className="section-wrap">
+          <div className="section-head ch-anim" style={delayStyle(0)}>
+            <div>
+              <span className="section-kicker" translate="no">
+                <span className="ch-line" aria-hidden="true" />
+                02 · CORE COMPETENCIES
+              </span>
+              <h2 id="skills-heading" className="section-title">
+                게임 클라이언트 현업에 연결되는 4대 실무 역량
+              </h2>
+              <p className="section-desc">
+                단일 화면 구현에 머무르지 않고 계층 분리, TCP 서버·캐시 무결성 연동, SQL 데이터
+                정합성, AI 협업 워크플로우까지 직접 검증했습니다.
+              </p>
+            </div>
+            <Link to="/career" className="btn-secondary">
+              직무 활동·증빙 27건 보기
+            </Link>
           </div>
-          <Link to="/career" className="btn-secondary">
-            직무 활동·증빙 27건 보기
-          </Link>
-        </div>
 
-        <div className="bento-grid">
-          {CAPABILITY_PILLARS.map((pillar) => (
-            <article key={pillar.id} className="bento-card bento-span-6">
-              <div>
-                <div className="bento-card-head">
-                  <div>
-                    <span className="chip chip-accent" translate="no" style={{ marginBottom: 10 }}>
-                      {pillar.index} · {pillar.badge}
-                    </span>
-                    <h3>{pillar.title}</h3>
+          <div className="bento-grid">
+            {CAPABILITY_PILLARS.map((pillar, idx) => (
+              <article
+                key={pillar.id}
+                className="bento-card bento-span-6 ch-anim"
+                style={delayStyle(WAVE_DELAYS[Math.min(idx + 1, WAVE_DELAYS.length - 1)])}
+              >
+                <div>
+                  <div className="bento-card-head">
+                    <div>
+                      <span className="chip chip-accent" translate="no" style={{ marginBottom: 10 }}>
+                        {pillar.index} · {pillar.badge}
+                      </span>
+                      <h3>{pillar.title}</h3>
+                    </div>
                   </div>
+                  <p style={{ margin: '10px 0 0', fontSize: '0.92rem', color: 'var(--text-secondary)' }}>
+                    {pillar.summary}
+                  </p>
+                  <ul className="bento-list">
+                    {pillar.bullets.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
                 </div>
-                <p style={{ margin: '10px 0 0', fontSize: '0.92rem', color: 'var(--text-secondary)' }}>
-                  {pillar.summary}
-                </p>
-                <ul className="bento-list">
-                  {pillar.bullets.map((bullet) => (
-                    <li key={bullet}>{bullet}</li>
-                  ))}
-                </ul>
-              </div>
-              <div style={{ paddingTop: 12, borderTop: '1px solid var(--border-hairline)' }}>
-                <Link
-                  to={pillar.route}
-                  style={{ fontSize: '0.86rem', fontWeight: 600, color: 'var(--accent-primary)' }}
-                >
-                  {pillar.linkLabel} →
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <div className="panel-card" style={{ marginTop: 22 }}>
-          <div className="bento-card-head" style={{ marginBottom: 14 }}>
-            <h3 style={{ margin: 0, fontSize: '1.02rem' }}>영역별 실전 적용 비중</h3>
-            <span className="chip" translate="no">
-              CLIENT · SERVER · DATA · TEAM
-            </span>
-          </div>
-          <div className="bar-meter-list">
-            {COMPETENCY_BARS.map((bar) => (
-              <div key={bar.label} className="bar-meter-row">
-                <span className="bar-meter-label">{bar.label}</span>
-                <div className="bar-meter-track" aria-hidden="true">
-                  <div className="bar-meter-fill" style={{ width: `${bar.pct}%` }} />
+                <div style={{ paddingTop: 12, borderTop: '1px solid var(--border-hairline)' }}>
+                  <Link
+                    to={pillar.route}
+                    style={{ fontSize: '0.86rem', fontWeight: 600, color: 'var(--accent-primary)' }}
+                  >
+                    {pillar.linkLabel} →
+                  </Link>
                 </div>
-                <span className="bar-meter-val">{bar.count}</span>
-              </div>
+              </article>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* SECTION 02: INTERACTIVE SYSTEM BLUEPRINT */}
-      <section id="architecture" className="section-wrap section-divider" aria-labelledby="arch-heading">
-        <div className="section-head">
-          <div>
-            <span className="section-kicker" translate="no">
-              02 · SYSTEM BLUEPRINT
-            </span>
-            <h2 id="arch-heading" className="section-title">
-              클라이언트 · TCP 서버 · SQL 로그 인터랙티브 구조도
-            </h2>
-            <p className="section-desc">
-              각 탭과 아키텍처 노드를 선택하면 실제 프로젝트에서 적용한 계층 책임과 프로토콜 규약을
-              확인할 수 있습니다.
-            </p>
+          <div className="panel-card ch-anim" style={{ marginTop: 22, ...delayStyle(240) }}>
+            <div className="bento-card-head" style={{ marginBottom: 14 }}>
+              <h3 style={{ margin: 0, fontSize: '1.02rem' }}>영역별 실전 적용 비중</h3>
+              <span className="chip" translate="no">
+                CLIENT · SERVER · DATA · TEAM
+              </span>
+            </div>
+            <div className="bar-meter-list">
+              {COMPETENCY_BARS.map((bar, idx) => (
+                <div key={bar.label} className="bar-meter-row">
+                  <span className="bar-meter-label">{bar.label}</span>
+                  <div className="bar-meter-track" aria-hidden="true">
+                    <div
+                      className="bar-meter-fill ch-meter-fill"
+                      style={{ width: `${bar.pct}%`, ...delayStyle(180 + idx * 55) }}
+                    />
+                  </div>
+                  <span className="bar-meter-val">{bar.count}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
-
-        <SystemBlueprint />
       </section>
 
-      {/* SECTION 03: FEATURED PROJECTS 4-UP CAROUSEL SHOWCASE */}
+      {/* CH 03 · INTERACTIVE SYSTEM BLUEPRINT */}
+      <section
+        id="architecture"
+        className="chapter-slide section-divider"
+        data-entered={enteredIds.has('architecture') ? 'true' : 'false'}
+        aria-labelledby="arch-heading"
+      >
+        <div className="section-wrap">
+          <div className="section-head ch-anim" style={delayStyle(0)}>
+            <div>
+              <span className="section-kicker" translate="no">
+                <span className="ch-line" aria-hidden="true" />
+                03 · SYSTEM BLUEPRINT
+              </span>
+              <h2 id="arch-heading" className="section-title">
+                클라이언트 · TCP 서버 · SQL 로그 인터랙티브 구조도
+              </h2>
+              <p className="section-desc">
+                각 탭과 아키텍처 노드를 선택하면 실제 프로젝트에서 적용한 계층 책임과 프로토콜 규약을
+                확인할 수 있습니다.
+              </p>
+            </div>
+          </div>
+
+          <div className="ch-anim" style={delayStyle(100)}>
+            <SystemBlueprint />
+          </div>
+        </div>
+      </section>
+
+      {/* CH 04 · FEATURED PROJECTS 4-UP SHOWCASE */}
       <section
         id="featured-projects"
-        className="section-wrap section-divider"
+        className="chapter-slide section-divider"
+        data-entered={enteredIds.has('featured-projects') ? 'true' : 'false'}
         aria-labelledby="featured-heading"
       >
-        <div className="section-head">
-          <div>
-            <span className="section-kicker" translate="no">
-              03 · FEATURED BUILDS
-            </span>
-            <h2 id="featured-heading" className="section-title">
-              대표 프로젝트 4선
-            </h2>
-            <p className="section-desc">
-              클라이언트 4계층 아키텍처, AI 기술상 수상작, 실물 플레이테스트 전략 보드게임,
-              멀티플레이 TCP 캡스톤까지 완주한 핵심 결과물입니다.
-            </p>
+        <div className="section-wrap">
+          <div className="section-head ch-anim" style={delayStyle(0)}>
+            <div>
+              <span className="section-kicker" translate="no">
+                <span className="ch-line" aria-hidden="true" />
+                04 · FEATURED BUILDS
+              </span>
+              <h2 id="featured-heading" className="section-title">
+                대표 프로젝트 4선
+              </h2>
+              <p className="section-desc">
+                클라이언트 4계층 아키텍처, AI 기술상 수상작, 실물 플레이테스트 전략 보드게임,
+                멀티플레이 TCP 캡스톤까지 완주한 핵심 결과물입니다.
+              </p>
+            </div>
+            <Link to="/game-experience" className="btn-secondary">
+              게임 플레이 이력 39종
+            </Link>
           </div>
-          <Link to="/game-experience" className="btn-secondary">
-            게임 플레이 이력 39종
-          </Link>
-        </div>
 
-        <div className="featured-projects-grid">
-          {FEATURED_PROJECTS.map((project) => (
-            <ProjectCarouselCard key={project.id} project={project} />
-          ))}
-        </div>
-      </section>
-
-      {/* SECTION 04: FULL DIRECTORY & COURSEWORK ARCHIVE */}
-      <section id="directory" className="section-wrap section-divider" aria-labelledby="dir-heading">
-        <div className="section-head">
-          <div>
-            <span className="section-kicker" translate="no">
-              04 · COMPLETE ARCHIVE
-            </span>
-            <h2 id="dir-heading" className="section-title">
-              전체 프로젝트 · 데이터 분석 · 수업 과제 11종
-            </h2>
-          </div>
-          <span className="chip tabular" role="status" aria-live="polite">
-            {filteredDirectory.length}개 항목 표시 중
-          </span>
-        </div>
-
-        <div className="filter-toolbar">
-          <div className="pill-group" role="group" aria-label="아카이브 카테고리 필터">
-            {DIRECTORY_FILTERS.map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                className="filter-pill"
-                aria-pressed={dirFilter === tab.id}
-                onClick={() => setDirFilter(tab.id)}
+          <div className="featured-projects-grid">
+            {FEATURED_PROJECTS.map((project, idx) => (
+              <div
+                key={project.id}
+                className="ch-anim"
+                style={delayStyle(WAVE_DELAYS[Math.min(idx + 1, WAVE_DELAYS.length - 1)])}
               >
-                {tab.label}
-              </button>
+                <ProjectCarouselCard project={project} />
+              </div>
             ))}
           </div>
-
-          <label className="search-field">
-            <SearchIcon size={16} />
-            <input
-              type="search"
-              value={searchInput}
-              onChange={(e) => {
-                const next = e.target.value;
-                setSearchInput(next);
-                startTransition(() => setSearchQuery(next));
-              }}
-              placeholder="프로젝트명, 기술 스택 검색…"
-              aria-label="프로젝트 검색"
-            />
-          </label>
         </div>
-
-        {filteredDirectory.length > 0 ? (
-          <div className="directory-grid">
-            {filteredDirectory.map((item) => (
-              <Link key={item.id} to={item.route} className="directory-card">
-                {item.image ? (
-                  <div className="directory-card-thumb">
-                    <img src={item.image.src} alt={item.image.alt} loading="lazy" />
-                  </div>
-                ) : null}
-                <div className="directory-card-meta">
-                  <span translate="no">{item.index}</span>
-                  <span className="chip">{item.categoryLabel}</span>
-                </div>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                  {item.tags.map((tag) => (
-                    <span key={tag} className="chip">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <div className="directory-card-foot">
-                  <span style={{ color: 'var(--text-muted)', fontWeight: 500 }}>{item.kicker}</span>
-                  <span>열기 →</span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        ) : (
-          <div className="panel-card" style={{ textAlign: 'center', padding: 40 }}>
-            <p style={{ margin: '0 0 12px' }}>검색 조건과 일치하는 프로젝트가 없습니다.</p>
-            <button
-              type="button"
-              className="btn-secondary"
-              onClick={() => {
-                setDirFilter('all');
-                setSearchInput('');
-                setSearchQuery('');
-              }}
-            >
-              전체 아카이브 보기
-            </button>
-          </div>
-        )}
       </section>
 
-      {/* SECTION 05: EDUCATION & ACHIEVEMENTS */}
-      <section id="credentials" className="section-wrap section-divider" aria-labelledby="cred-heading">
-        <div className="section-head">
-          <div>
-            <span className="section-kicker" translate="no">
-              05 · EDUCATION &amp; CREDENTIALS
+      {/* CH 05 · FULL DIRECTORY & COURSEWORK ARCHIVE */}
+      <section
+        id="directory"
+        className="chapter-slide section-divider"
+        data-entered={enteredIds.has('directory') ? 'true' : 'false'}
+        aria-labelledby="dir-heading"
+      >
+        <div className="section-wrap">
+          <div className="section-head ch-anim" style={delayStyle(0)}>
+            <div>
+              <span className="section-kicker" translate="no">
+                <span className="ch-line" aria-hidden="true" />
+                05 · COMPLETE ARCHIVE
+              </span>
+              <h2 id="dir-heading" className="section-title">
+                전체 프로젝트 · 데이터 분석 · 수업 과제 11종
+              </h2>
+            </div>
+            <span className="chip tabular" role="status" aria-live="polite">
+              {filteredDirectory.length}개 항목 표시 중
             </span>
-            <h2 id="cred-heading" className="section-title">
-              학력, 자격 및 주요 수상 이력
-            </h2>
           </div>
-        </div>
 
-        <div className="credentials-grid">
-          <div className="panel-card">
-            <h3 className="panel-card-title">학력 및 병역 타임라인</h3>
-            <ul className="timeline-list">
-              {EDUCATION_TIMELINE.map((edu) => (
-                <li key={edu.title} className="timeline-item">
-                  <div className="timeline-head">
-                    <strong>{edu.title}</strong>
-                    <span className="chip">{edu.badge}</span>
+          <div className="filter-toolbar ch-anim" style={delayStyle(80)}>
+            <div className="pill-group" role="group" aria-label="아카이브 카테고리 필터">
+              {DIRECTORY_FILTERS.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  className="filter-pill"
+                  aria-pressed={dirFilter === tab.id}
+                  onClick={() => setDirFilter(tab.id)}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+
+            <label className="search-field">
+              <SearchIcon size={16} />
+              <input
+                type="search"
+                value={searchInput}
+                onChange={(e) => {
+                  const next = e.target.value;
+                  setSearchInput(next);
+                  startTransition(() => setSearchQuery(next));
+                }}
+                placeholder="프로젝트명, 기술 스택 검색…"
+                aria-label="프로젝트 검색"
+              />
+            </label>
+          </div>
+
+          {filteredDirectory.length > 0 ? (
+            <div className="directory-grid">
+              {filteredDirectory.map((item, idx) => (
+                <Link
+                  key={item.id}
+                  to={item.route}
+                  className="directory-card ch-anim"
+                  style={delayStyle(WAVE_DELAYS[Math.min(idx, 5)])}
+                >
+                  {item.image ? (
+                    <div className="directory-card-thumb">
+                      <img src={item.image.src} alt={item.image.alt} loading="lazy" />
+                    </div>
+                  ) : null}
+                  <div className="directory-card-meta">
+                    <span translate="no">{item.index}</span>
+                    <span className="chip">{item.categoryLabel}</span>
                   </div>
-                  <span className="mono" style={{ fontSize: '0.78rem', color: 'var(--accent-primary)' }}>
-                    {edu.period}
-                  </span>
-                  <p>
-                    {edu.subtitle} · {edu.note}
-                  </p>
-                </li>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                    {item.tags.map((tag) => (
+                      <span key={tag} className="chip">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="directory-card-foot">
+                    <span style={{ color: 'var(--text-muted)', fontWeight: 500 }}>
+                      {item.kicker}
+                    </span>
+                    <span>열기 →</span>
+                  </div>
+                </Link>
               ))}
-            </ul>
+            </div>
+          ) : (
+            <div className="panel-card" style={{ textAlign: 'center', padding: 40 }}>
+              <p style={{ margin: '0 0 12px' }}>검색 조건과 일치하는 프로젝트가 없습니다.</p>
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={() => {
+                  setDirFilter('all');
+                  setSearchInput('');
+                  setSearchQuery('');
+                }}
+              >
+                전체 아카이브 보기
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* CH 06 · EDUCATION & ACHIEVEMENTS */}
+      <section
+        id="credentials"
+        className="chapter-slide section-divider"
+        data-entered={enteredIds.has('credentials') ? 'true' : 'false'}
+        aria-labelledby="cred-heading"
+      >
+        <div className="section-wrap">
+          <div className="section-head ch-anim" style={delayStyle(0)}>
+            <div>
+              <span className="section-kicker" translate="no">
+                <span className="ch-line" aria-hidden="true" />
+                06 · EDUCATION &amp; CREDENTIALS
+              </span>
+              <h2 id="cred-heading" className="section-title">
+                학력, 자격 및 주요 수상 이력
+              </h2>
+            </div>
           </div>
 
-          <div className="panel-card">
-            <h3 className="panel-card-title">자격 · 수상 · 직무 이수 (8건)</h3>
-            <ul className="achievement-list">
-              {ACHIEVEMENTS.map((ach) => (
-                <li key={ach.text} className="achievement-row">
-                  <span className="chip chip-accent" style={{ justifyContent: 'center' }}>
-                    {ach.kind}
-                  </span>
-                  {'route' in ach && ach.route ? (
-                    <Link
-                      to={ach.route}
-                      style={{ color: 'var(--text-primary)', fontWeight: 600 }}
+          <div className="credentials-grid">
+            <div className="panel-card ch-anim" style={delayStyle(80)}>
+              <h3 className="panel-card-title">학력 및 병역 타임라인</h3>
+              <ul className="timeline-list">
+                {EDUCATION_TIMELINE.map((edu) => (
+                  <li key={edu.title} className="timeline-item">
+                    <div className="timeline-head">
+                      <strong>{edu.title}</strong>
+                      <span className="chip">{edu.badge}</span>
+                    </div>
+                    <span
+                      className="mono"
+                      style={{ fontSize: '0.78rem', color: 'var(--accent-primary)' }}
                     >
-                      {ach.text} →
-                    </Link>
-                  ) : (
-                    <span>{ach.text}</span>
-                  )}
-                </li>
-              ))}
-            </ul>
+                      {edu.period}
+                    </span>
+                    <p>
+                      {edu.subtitle} · {edu.note}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="panel-card ch-anim" style={delayStyle(150)}>
+              <h3 className="panel-card-title">자격 · 수상 · 직무 이수 (8건)</h3>
+              <ul className="achievement-list">
+                {ACHIEVEMENTS.map((ach) => (
+                  <li key={ach.text} className="achievement-row">
+                    <span className="chip chip-accent" style={{ justifyContent: 'center' }}>
+                      {ach.kind}
+                    </span>
+                    {'route' in ach && ach.route ? (
+                      <Link
+                        to={ach.route}
+                        style={{ color: 'var(--text-primary)', fontWeight: 600 }}
+                      >
+                        {ach.text} →
+                      </Link>
+                    ) : (
+                      <span>{ach.text}</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>
