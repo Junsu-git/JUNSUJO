@@ -28,10 +28,10 @@
   function renderKPIs() {
     const summary=archive.summarize();
     const items=[
-      {label:'일정 기록',value:summary.events,unit:'건',icon:'calendar',caption:'예정 1건 · 접속 1건 포함'},
+      {label:'일정 기록',value:summary.events,unit:'건',icon:'calendar',caption:'활동 기록 25 · 접속 1'},
       {label:'활동 묶음',value:summary.groups,unit:'개',icon:'layers',caption:'프로그램·프로젝트 기준'},
       {label:'수상 기록',value:summary.awards,unit:'건',icon:'award',caption:'모의 입사 경진대회 장려상',className:'award-kpi'},
-      {label:'업무 진행',value:summary.assignments,unit:'건',icon:'briefcase',caption:'코멘토 1·2차 업무'}
+      {label:'업무 진행',value:summary.assignments,unit:'건',icon:'briefcase',caption:'코멘토 1~4차 과제'}
     ];
     $('#career-kpis').innerHTML=items.map(item=>`<article class="career-kpi ${item.className || ''}"><div class="kpi-top"><span>${item.label}</span>${icon(item.icon)}</div><strong class="kpi-value">${String(item.value).padStart(2,'0')}<small>${item.unit}</small></strong><p>${item.caption}</p></article>`).join('');
   }
