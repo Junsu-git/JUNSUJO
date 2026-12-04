@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>최후의 전사 | 조준수 포트폴리오</title><meta name="description" content="4단 피라미드 보드의 고저차와 동시 행동 규칙을 설계하고 플레이테스트로 다듬은 4인 보드게임입니다."><script src="../assets/js/theme-init.js"></script><link rel="stylesheet" href="../assets/css/portfolio-system.css"><link rel="stylesheet" href="../assets/css/project-detail.css"></head><body><a class="skip-link" href="#main-content">본문 바로가기</a><header class="mobile-header"><a class="back-link-btn" href="../index.html#projects">← 프로젝트 목록</a><span class="header-caption">JUNSU JO / PORTFOLIO</span></header><div class="detail-layout-container"><aside class="toc-rail-container" aria-label="페이지 목차"><div class="toc-rail-title">ON THIS PAGE</div><nav class="toc-track-line" aria-label="상세 목차"><a class="toc-item-link" href="#overview">1. 프로젝트 쇼케이스</a><a class="toc-item-link" href="#core">2. 내가 만든 핵심</a><a class="toc-item-link" href="#troubleshooting">3. 문제 해결 이야기</a><a class="toc-item-link" href="#result">4. 결과물 &amp; 회고</a></nav></aside><main class="detail-main-content" id="main-content"><div class="detail-page-heading"><span class="eyebrow">PROJECT 03 · BOARD GAME</span><h1>최후의 전사</h1><p class="detail-sub-title">4층 피라미드 보드판 위에서 마지막 1명이 남을 때까지 싸우는 4인 전략 보드게임입니다.</p></div>
+<html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>최후의 전사 | 조준수 포트폴리오</title><meta name="description" content="4단 피라미드 보드의 고저차와 동시 행동 규칙을 설계하고 플레이테스트로 다듬은 4인 보드게임입니다."><script src="../assets/js/theme-init.js"></script><link rel="stylesheet" href="../assets/css/portfolio-system.css"><link rel="stylesheet" href="../assets/css/project-detail.css"></head><body><a class="skip-link" href="#main-content">본문 바로가기</a><header class="mobile-header"><a class="back-link-btn" href="../index.html#projects">← 프로젝트 목록</a><span class="header-caption">JUNSU JO / PORTFOLIO</span></header><div class="detail-layout-container"><aside class="toc-rail-container" aria-label="페이지 목차"><div class="toc-rail-title">ON THIS PAGE</div><nav class="toc-track-line" aria-label="상세 목차"><a class="toc-item-link" href="#overview">1. 프로젝트 쇼케이스</a><a class="toc-item-link" href="#core">2. 기획 의도와 재미 포인트</a><a class="toc-item-link" href="#troubleshooting">3. 플레이테스트와 문제 해결</a><a class="toc-item-link" href="#deliverables">4. 결과물</a><a class="toc-item-link" href="#retrospective">5. 회고</a></nav></aside><main class="detail-main-content" id="main-content"><div class="detail-page-heading"><span class="eyebrow">PROJECT 03 · BOARD GAME</span><h1>최후의 전사</h1><p class="detail-sub-title">4층 피라미드 보드판 위에서 마지막 1명이 남을 때까지 싸우는 4인 전략 보드게임입니다.</p></div>
 
 
 <section class="steam-showcase-card" id="overview" aria-label="프로젝트 쇼케이스 및 프로필">
@@ -33,57 +33,71 @@
 </section>
 
 <section class="detail-section-card editorial-body" id="core">
-  <div class="detail-section-header"><h2>내가 만든 핵심 규칙</h2><span class="detail-section-badge">02 · CORE DESIGN</span></div>
+  <div class="detail-section-header"><h2>기획 의도와 재미 포인트</h2><span class="detail-section-badge">02 · CORE DESIGN</span></div>
+  <p><strong>게임 진행 한눈에 보기</strong>: 1층 모서리에서 시작해 <strong>3턴 분량의 카드를 비공개로 세팅</strong>한 뒤 동시에 공개하며 싸우고, 4층 꼭대기 황금 카드를 차지해 <strong>최후의 1인</strong>이 되면 승리합니다. <em>(세세한 카드 효과와 절차는 아래 룰북 PDF에 정리되어 있습니다.)</em></p>
   <div class="easy-box-grid">
     <div class="easy-box">
-      <span class="easy-box-title">1) 4층 피라미드 보드판과 높이 규칙</span>
-      <p>1층(7×7)부터 4층 꼭대기(1×1)까지 올라가는 입체 판입니다. 높은 곳으로 올라갈 때는 한 차례에 <strong>이동 카드를 2번</strong> 써야 하고, 아래에서 위를 때릴 때는 공격 거리가 절반(2칸→1칸)으로 줄어듭니다.</p>
+      <span class="easy-box-title">1) 4층 피라미드 고저차 → 중앙 교전 유도</span>
+      <p>아래에서 위를 때리면 사거리가 절반(2칸→1칸)으로 줄고, 올라가려면 이동 카드 2장을 써야 합니다. 높은 곳일수록 유리하게 설계해 플레이어들이 자연스럽게 중앙으로 모이며 싸우도록 유도했습니다.</p>
     </div>
     <div class="easy-box">
-      <span class="easy-box-title">2) 눈치 싸움: 3턴 동시 공개</span>
-      <p>한 라운드마다 기본 이동 2장 + 새로 뽑은 3장으로 총 5장을 듭니다. 3턴 동안 쓸 카드와 방향 토큰을 미리 뒤집어 둔 뒤, 동시에 한 장씩 공개하며 움직이고 싸웁니다.</p>
+      <span class="easy-box-title">2) 3턴 동시 공개 → 지루함 제거 &amp; 심리전</span>
+      <p>남의 턴을 가만히 기다리는 지루함을 없애기 위해, 3턴 동안 쓸 카드와 방향 토큰을 미리 뒤집어 두고 동시에 공개합니다. 상대가 어디로 피할지 읽는 눈치 싸움이 핵심 재미입니다.</p>
     </div>
     <div class="easy-box">
-      <span class="easy-box-title">3) 꼭대기 보상 &amp; 2킬 보너스</span>
-      <p>4층 꼭대기에 도착하면 강력한 <strong>황금 카드</strong>를 얻고 아래층으로 내려갑니다. 숨어만 있지 않도록 적을 2명 쓰러뜨려도 체력 회복이나 황금 카드를 바로 줍니다.</p>
+      <span class="easy-box-title">3) 정상 하강 &amp; 2킬 보너스 → 역전 기회</span>
+      <p>4층 꼭대기에서 황금 카드를 얻으면 아래층으로 내려가도록 해 1등 굳히기를 막았습니다. 또 적을 2명 쓰러뜨리면 체력 회복이나 황금 카드를 즉시 주어 숨어만 있지 않게 했습니다.</p>
     </div>
     <div class="easy-box">
-      <span class="easy-box-title">4) 6가지 색깔 공격 범위표 &amp; 4가지 직업</span>
-      <p>처음 하는 사람도 헷갈리지 않게 카드 칸을 6가지 색으로 통일했습니다. 검객·검투사·궁수·야만전사(각 4장씩)와 황금 카드 14장, 일반 카드 112장으로 총 142장을 만들었습니다.</p>
+      <span class="easy-box-title">4) 6색 범위 격자 &amp; 4대 클래스 → 직관적 판정</span>
+      <p>처음 하는 사람도 긴 설명을 읽지 않고 1초 만에 공격 범위를 알 수 있게 카드 칸을 6가지 색으로 통일했습니다. 검객·검투사·궁수·야만전사(고유 토큰)로 각기 다른 전투 스타일을 만듭니다.</p>
     </div>
   </div>
 </section>
 
 <section class="detail-section-card editorial-body" id="troubleshooting">
-  <div class="detail-section-header"><h2>문제 해결 이야기</h2><span class="detail-section-badge">03 · TROUBLESHOOTING</span></div>
+  <div class="detail-section-header"><h2>플레이테스트와 문제 해결</h2><span class="detail-section-badge">03 · TROUBLESHOOTING</span></div>
   <div class="easy-box-grid">
     <div class="easy-box">
-      <span class="easy-box-title">사례 1. 카드 범위 계산이 어렵고 게임이 멈추던 문제</span>
+      <span class="easy-box-title">사례 1. 공격 범위 계산 피로와 사다리 고착화</span>
       <ul>
-        <li><strong>무슨 문제?</strong> 1차 테스트에서 공격 범위를 글로 읽고 계산하느라 게임이 너무 느려졌고, 사다리 칸을 막으면 아무도 못 올라갔습니다.</li>
-        <li><strong>어떻게 고쳤나?</strong> 카드를 <strong>6가지 색깔 칸</strong>으로 바꿔 한눈에 보이게 만들었고, 사다리 대신 <strong>이동 카드 2장</strong>을 쓰면 어디서든 올라갈 수 있게 고쳤습니다.</li>
-        <li><strong>결과</strong> 설명 시간이 크게 줄고, 공격과 이동이 활발해졌습니다.</li>
+        <li><strong>무슨 문제?</strong> 1차 Figma 테스트에서 공격 범위를 글로 읽고 계산하느라 흐름이 끊겼고, 정해진 사다리 칸으로만 올라가게 했더니 길목을 막아 게임이 멈췄습니다.</li>
+        <li><strong>어떻게 고쳤나?</strong> <strong>6색 범위 격자</strong>로 한눈에 보이게 바꾸고, 사다리 대신 <strong>한 페이즈 내 이동 카드 2장</strong>을 쓰면 어느 방향에서든 올라갈 수 있게 고쳤습니다.</li>
       </ul>
     </div>
     <div class="easy-box">
-      <span class="easy-box-title">사례 2. 직업 스킬이 안 나오고 3D 프린터가 늦어지던 문제</span>
+      <span class="easy-box-title">사례 2. 직업 스킬이 안 잡히고 3D 프린팅이 밀리던 문제</span>
       <ul>
-        <li><strong>무슨 문제?</strong> 기본 카드가 덱에 너무 많아 직업 스킬이 손에 안 잡혔고, 시연 날짜에 맞춰 3D 프린팅 말이 안 나올 위험이 있었습니다.</li>
-        <li><strong>어떻게 고쳤나?</strong> <strong>기본 이동 2장은 손에 고정</strong>하고 덱에서 3장만 뽑게 바꿨습니다. 말은 종이로 <strong>임시 카드홀더</strong>를 먼저 만들어 테스트를 무사히 마친 뒤 최종 3D 출력을 붙였습니다.</li>
+        <li><strong>무슨 문제?</strong> 기본 카드가 덱에 너무 많아 직업 스킬이 손에 잘 안 들어왔고, 시연 날짜에 맞춰 3D 프린팅 기물이 안 나올 위험이 있었습니다.</li>
+        <li><strong>어떻게 고쳤나?</strong> <strong>기본 이동 2장은 손에 고정</strong>하고 덱에서 3장만 뽑게 개편했습니다. 기물은 종이로 <strong>임시 카드홀더</strong>를 먼저 만들어 테스트를 마친 뒤 최종 3D 출력을 결합했습니다.</li>
       </ul>
     </div>
   </div>
 </section>
 
-<section class="detail-section-card editorial-body" id="result">
-  <div class="detail-section-header"><h2>결과물 링크 &amp; 회고</h2><span class="detail-section-badge">04 · RESULT &amp; TAKEAWAY</span></div>
+<section class="detail-section-card editorial-body" id="deliverables">
+  <div class="detail-section-header"><h2>결과물</h2><span class="detail-section-badge">04 · DELIVERABLES</span></div>
   <ul>
-    <li><strong>Google Drive 전체 자료 폴더</strong>: <a href="https://drive.google.com/drive/folders/1W3gCVJMAAcFXXPmWWhREGKB_PU-YJWGN?usp=drive_link" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li>
-    <li><strong>Figma 디지털 프로토타입 보드</strong>: <a href="https://www.figma.com/design/8CI9f9a8aW8PeohPDVeCgs/G1_BoardGame-Prototyping?node-id=0-1&t=g4LMfk7SkQxNIq4Q-1" target="_blank" rel="noopener noreferrer">Figma 원본 보기</a></li>
-    <li><strong>Figma 공식 룰북</strong>: <a href="https://www.figma.com/design/LNVrx4033vCf62FyP52WTT/G1_BoardGame-RuleBook?node-id=0-1&t=S0mgSU4QQ2hkH1aT-1" target="_blank" rel="noopener noreferrer">Figma 원본 보기</a></li>
-    <li><strong>Figma 카드·토큰 디자인</strong>: <a href="https://www.figma.com/design/LguMDPTgfkIAJgHoQCQW7i/BoardGame-LabelDesign?node-id=40-2&t=qkkvISCEphGWIvdu-1" target="_blank" rel="noopener noreferrer">Figma 원본 보기</a></li>
+    <li><strong>실물 보드게임 풀 세트</strong>: 7×7×4 4단계 3D 피라미드 보드판, 카드 총 142매(직업 16 · 황금 14 · 일반 112), 전용 토큰·3D 프린팅 기물 (약 3만 원 예산 내 완성)</li>
+    <li><strong>공식 룰북 PDF (<code>1조_룰북.pdf</code>)</strong>: <a href="https://drive.google.com/file/d/1LfvZm020wj5FKS_m0Az87gxgWfIqfzLl/view?usp=drive_link" target="_blank" rel="noopener noreferrer">룰북 보기 ↗</a></li>
+    <li><strong>원페이저 요약본 PDF (<code>1조_원페이저.pdf</code>)</strong>: <a href="https://drive.google.com/file/d/1iXbpy8JSG__b7mQOCNnFsGAqSYqhjiva/view?usp=drive_link" target="_blank" rel="noopener noreferrer">원페이저 보기 ↗</a></li>
+    <li><strong>Google Drive 전체 자료 폴더</strong>: <a href="https://drive.google.com/drive/folders/1W3gCVJMAAcFXXPmWWhREGKB_PU-YJWGN?usp=drive_link" target="_blank" rel="noopener noreferrer">원본 폴더 보기 ↗</a></li>
+    <li><strong>Figma 작업물</strong>: <a href="https://www.figma.com/design/8CI9f9a8aW8PeohPDVeCgs/G1_BoardGame-Prototyping?node-id=0-1&t=g4LMfk7SkQxNIq4Q-1" target="_blank" rel="noopener noreferrer">디지털 프로토타입 보드</a> · <a href="https://www.figma.com/design/LNVrx4033vCf62FyP52WTT/G1_BoardGame-RuleBook?node-id=0-1&t=S0mgSU4QQ2hkH1aT-1" target="_blank" rel="noopener noreferrer">룰북 디자인</a> · <a href="https://www.figma.com/design/LguMDPTgfkIAJgHoQCQW7i/BoardGame-LabelDesign?node-id=40-2&t=qkkvISCEphGWIvdu-1" target="_blank" rel="noopener noreferrer">카드·토큰 라벨</a></li>
   </ul>
-  <p><strong>남긴 점</strong>: 머릿속으로 재밌을 것 같은 규칙도 직접 굴려보면 막히는 곳이 꼭 나온다는 걸 배웠습니다. 실물을 만들기 전에 Figma로 5번 테스트하며 고친 덕분에, 이후 게임 개발에서도 기준 수치를 먼저 정하고 테스트하는 습관이 생겼습니다.</p>
+</section>
+
+<section class="detail-section-card editorial-body" id="retrospective">
+  <div class="detail-section-header"><h2>회고</h2><span class="detail-section-badge">05 · RETROSPECTIVE</span></div>
+  <div class="easy-box-grid">
+    <div class="easy-box">
+      <span class="easy-box-title">잘된 점 · 배운 점</span>
+      <p>실물 보드판을 자르기 전에 Figma로 디지털 프로토타입을 먼저 만들어 5번 테스트한 덕분에, 문서로만 볼 때는 안 보이던 규칙의 빈틈과 밸런스 문제를 일찍 찾아 고칠 수 있었습니다. 기획자가 의도한 재미와 플레이어가 현장에서 느끼는 재미 사이의 간격을 줄이는 법을 체득했습니다.</p>
+    </div>
+    <div class="easy-box">
+      <span class="easy-box-title">아쉬운 점 · 다음 프로젝트에 반영한 것</span>
+      <p>초기 기획 단계에서 수치 밸런싱의 기준점(Baseline)을 먼저 세우지 않아 중반부에 직업 간 격차를 잡는 데 시간이 오래 걸렸습니다. 이 경험 덕분에 이후 게임 개발 프로젝트에서는 초기 데이터 테이블과 기준 수치를 먼저 설계하는 습관이 생겼습니다.</p>
+    </div>
+  </div>
 </section><footer class="detail-footer-nav"><a class="detail-nav-btn" href="../index.html#projects">프로젝트 목록</a></footer></main></div><div class="floating-theme-fab" id="floatingThemeFab" aria-label="테마 설정">
     <div class="theme-fab-spheres" aria-hidden="true" id="theme-options" inert="">
       <button class="theme-fab-sphere" data-theme-set="light" title="라이트 모드" aria-label="라이트 모드" type="button" tabindex="-1">
