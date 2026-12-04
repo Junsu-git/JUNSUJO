@@ -261,7 +261,7 @@
   .home-page .background-event:hover .background-event-dot {box-shadow:0 0 0 4px var(--home-blue-soft)}
   .home-page .background-achievement-list li:hover {background:var(--home-blue-soft)}
   .home-page .play-history-table tbody tr:hover>* {background:var(--home-blue-soft)}
-  .home-page :is(.project-card-link,.sub-card-btn,.contact-card):active {transform:translateY(0) scale(.99)}
+  .home-page :is(.project-card-link,.sub-card-btn,.contact-card):active {transform:scale(.97)}
 }
 @media(prefers-reduced-motion:reduce) {
   .home-page :is(.featured-project-card,.sub-project-card,.contact-card,.home-nav-link,.project-card-link,.sub-card-btn):hover,

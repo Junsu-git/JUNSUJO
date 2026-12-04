@@ -336,6 +336,34 @@ summary {cursor:pointer;font-weight:600}
 }
 .copy-toast.is-visible {opacity:1;transform:translate(-50%,0)}
 @media(max-width:600px) {.copy-toast {bottom:calc(max(20px,env(safe-area-inset-bottom)) + 140px)}}
+
+/* Quantitative visual system & Emil Kowalski micro-interactions */
+:root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
+.tnum { font-variant-numeric: tabular-nums; }
+.quant-kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 24px 0 0; }
+.quant-kpi-card { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; background: var(--panel); transition: border-color .18s var(--ease-out), transform .18s var(--ease-out); }
+.quant-kpi-card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+.quant-kpi-value { display: block; font: 750 1.45rem/1.2 var(--font-sans); letter-spacing: -.03em; color: var(--blue-text); font-variant-numeric: tabular-nums; }
+.quant-kpi-label { display: block; font-size: .74rem; color: var(--muted); margin-top: 6px; font-weight: 500; }
+.quant-visual-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+.quant-chart-card { border: 1px solid var(--line); border-radius: 12px; padding: 20px; background: var(--panel); min-width: 0; }
+.quant-chart-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.quant-chart-head h3, .quant-chart-head h4 { font-size: .92rem; font-weight: 700; margin: 0; color: var(--text); }
+.quant-chart-meta { font: 500 .72rem/1.4 var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.quant-svg-wrap { width: 100%; overflow: hidden; border-radius: 8px; background: var(--panel-soft); border: 1px solid var(--line); padding: 12px; }
+.quant-svg-wrap svg { display: block; width: 100%; height: auto; }
+.quant-outline-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.quant-outline-list li { position: relative; padding-left: 16px; font-size: .84rem; line-height: 1.55; color: var(--text-sub); margin: 0; }
+.quant-outline-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 2px; background: var(--blue-text); opacity: .75; }
+.quant-bar-list { display: grid; gap: 10px; }
+.quant-bar-row { display: grid; grid-template-columns: 112px minmax(0, 1fr) 44px; align-items: center; gap: 10px; font-size: .78rem; }
+.quant-bar-label { color: var(--text-sub); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.quant-bar-track { height: 8px; border-radius: 999px; background: var(--panel-strong); overflow: hidden; border: 1px solid var(--line); }
+.quant-bar-fill { height: 100%; border-radius: 999px; background: var(--blue-text); transition: width .45s var(--ease-out); }
+.quant-bar-val { text-align: right; font: 600 .74rem/1 var(--font-mono); color: var(--blue-text); font-variant-numeric: tabular-nums; }
+:is(.btn-md,.detail-nav-btn,.theme-fab-trigger,.theme-fab-sphere):active { transform: scale(0.97); }
+@media(max-width:900px) { .quant-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .quant-visual-grid { grid-template-columns: minmax(0, 1fr); } }
+@media(max-width:520px) { .quant-bar-row { grid-template-columns: 92px minmax(0, 1fr) 38px; gap: 8px; } }
 @media(prefers-reduced-motion:reduce) {
   html {scroll-behavior:auto}
   *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}

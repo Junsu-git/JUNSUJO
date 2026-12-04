@@ -20,32 +20,48 @@
       </div>
       <div class="steam-caption-bar"><span class="steam-caption-text">이미지 및 영상 추가 예정</span><span class="steam-counter">0 / 0</span></div></div>
     <div class="steam-meta-panel">
-      <div class="steam-meta-block"><span class="steam-meta-label">프로젝트 목표</span><p class="steam-meta-text">서버·종족·직업 변인을 통제한 상태에서 레벨업 시간과 이동 거리를 측정해 가장 빠른 레벨링 루트를 찾는 것이 목표였습니다.</p></div>
-      <div class="steam-meta-block"><span class="steam-meta-label">기간</span><p class="steam-meta-text">2024년 2학기 (1학년 2학기 · 내부전쟁 기준)</p></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">프로젝트 목표</span><p class="steam-meta-text">변인 통제 기반 최단 레벨링 검증</p></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">기간</span><p class="steam-meta-text">2024년 2학기 (내부전쟁 기준)</p></div>
       <div class="steam-meta-block"><span class="steam-meta-label">장르</span><div class="steam-genre-chips"><span class="steam-genre-chip">#MMORPG 분석</span><span class="steam-genre-chip">#레벨링 루트</span></div></div>
-      <div class="steam-meta-block"><span class="steam-meta-label">역할</span><p class="steam-meta-text">팀 프로젝트 · 팀장 / 실험 조건 설계 / 데이터 분석</p></div>
-          <div class="steam-meta-block"><span class="steam-meta-label">핵심 결론</span><p class="steam-meta-text">4단계 가설 검증을 통해 고보상 단일 퀘스트보다 동선이 짧은 묶음 퀘스트가 시간당 경험치가 높음을 입증했습니다.</p></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">역할</span><p class="steam-meta-text">팀장 · 실험 조건 설계 · 분석</p></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">핵심 결론</span><p class="steam-meta-text">단거리 묶음 퀘스트 시간당 XP 우위 입증</p></div>
     </div>
   </div>
 </section>
 
 <section class="detail-section-card editorial-body" id="core">
   <div class="detail-section-header"><h2>분석 방법과 데이터</h2><span class="detail-section-badge">02 · DATA &amp; METHOD</span></div>
-  <div class="easy-box-grid">
-    <div class="easy-box"><span class="easy-box-title">1) 공정한 비교를 위한 조건 맞추기(변인 통제)</span><p>서버 혼잡도, 종족 특성, 직업 차이 때문에 결과가 흔들리지 않도록 실험 조건을 엄격히 통제해 측정했습니다.</p></div>
-    <div class="easy-box"><span class="easy-box-title">2) 시간 + 이동 거리 함께 측정</span><p>단순히 걸린 시간만 보지 않고 동선(이동 거리)까지 기록해 왜 이 루트가 빠른지 이유를 찾았습니다.</p></div>
+  <div class="quant-diagram-grid">
+    <article class="quant-diagram-card">
+      <h3>변인 통제 · 시간당 경험치 비교</h3>
+      <svg viewBox="0 0 360 120" role="img" aria-label="변인 통제 및 단거리 묶음 퀘스트 효율 우위">
+        <rect x="12" y="16" width="150" height="44" rx="6" fill="var(--panel-strong)" stroke="var(--line-strong)"/>
+        <text x="87" y="36" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">변인 통제 조건</text>
+        <text x="87" y="50" text-anchor="middle" font-size="9" fill="var(--muted)">서버·종족·직업 고정</text>
+        <rect x="174" y="16" width="174" height="44" rx="6" fill="var(--blue-subtle)" stroke="var(--blue-text)"/>
+        <text x="261" y="36" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--blue-text)">4단계 가설 검증</text>
+        <text x="261" y="50" text-anchor="middle" font-size="9" fill="var(--text-sub)">소요 시간 + 이동 거리 기록</text>
+        <text x="180" y="88" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--green-text)">결론: 원거리 고보상 &lt; 단거리 묶음 퀘스트 시간당 XP 우위</text>
+      </svg>
+      <ul class="quant-outline-list">
+        <li>서버·종족·직업 변인 통제 조건 설계</li>
+        <li>소요 시간과 이동 거리 동시 측정</li>
+      </ul>
+    </article>
   </div>
 </section>
 <section class="detail-section-card editorial-body" id="troubleshooting">
   <div class="detail-section-header"><h2>핵심 발견 및 제안</h2><span class="detail-section-badge">03 · INSIGHT</span></div>
   <div class="easy-box-grid">
-    <div class="easy-box"><span class="easy-box-title">경험치 많이 주는 퀘스트보다 '동선이 짧은 묶음'이 빨랐다</span><ul><li><strong>발견한 점</strong> 멀리 떨어진 고보상 퀘스트를 가는 것보다, 한 지역에서 여러 퀘스트를 묶어 깨는 쪽이 시간당 경험치가 높았습니다.</li><li><strong>결과</strong> 4단계 가설 검증을 거쳐 가장 효율적인 최종 레벨링 루트를 정리했습니다.</li></ul></div>
+    <div class="easy-box"><span class="easy-box-title">동선 압축의 시간당 경험치 우위</span><ul class="quant-outline-list"><li><strong>발견</strong>: 단일 고보상보다 한 구역 묶음 처리가 빠름</li><li><strong>결과</strong>: 4단계 검증 거쳐 최적 레벨링 루트 도출</li></ul></div>
   </div>
 </section>
 <section class="detail-section-card editorial-body" id="result">
   <div class="detail-section-header"><h2>결과물 링크 &amp; 회고</h2><span class="detail-section-badge">04 · RESULT &amp; TAKEAWAY</span></div>
-  <ul><li><strong>Google Drive 원본 폴더</strong>: <a href="https://drive.google.com/drive/folders/1IJwcUCyz_8-Hya6bY32y1Wbfsd8-8sE3?usp=drive_link" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li></ul>
-  <p><strong>남긴 점</strong>: 실험을 할 때는 비교 조건(변수)을 먼저 똑같이 맞춰야 믿을 수 있는 결론이 나온다는 기본 원칙을 배웠습니다.</p>
+  <ul class="quant-outline-list">
+    <li><strong>원본 폴더</strong>: <a href="https://drive.google.com/drive/folders/1IJwcUCyz_8-Hya6bY32y1Wbfsd8-8sE3?usp=drive_link" target="_blank" rel="noopener noreferrer">Google Drive 보기</a></li>
+    <li><strong>회고</strong>: 통제 변인 일치 시 신뢰할 결론 도출</li>
+  </ul>
 </section><footer class="detail-footer-nav"><a class="detail-nav-btn" href="../index.html#projects">프로젝트 목록</a></footer></main></div><div class="floating-theme-fab" id="floatingThemeFab" aria-label="테마 설정">
     <div class="theme-fab-spheres" aria-hidden="true" id="theme-options" inert="">
       <button class="theme-fab-sphere" data-theme-set="light" title="라이트 모드" aria-label="라이트 모드" type="button" tabindex="-1">

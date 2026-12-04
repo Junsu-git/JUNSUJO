@@ -112,4 +112,13 @@
 .detail-main-content tbody tr:hover,
 .detail-main-content tbody tr:nth-child(even):hover{background:var(--blue-subtle)}
 .detail-page-heading h1{word-break:keep-all}
+.quant-diagram-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.quant-diagram-card{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--panel-soft);min-width:0;transition:border-color .18s cubic-bezier(.23,1,.32,1),transform .18s cubic-bezier(.23,1,.32,1)}
+.quant-diagram-card:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+.quant-diagram-card h3,.quant-diagram-card h4{margin:0 0 10px;font-size:.86rem;font-weight:700;color:var(--blue-text)}
+.quant-diagram-card svg{display:block;width:100%;height:auto;border-radius:8px;background:var(--panel);border:1px solid var(--line);padding:8px}
+.quant-diagram-card .quant-outline-list{margin-top:10px}
+.detail-nav-btn{transition:background-color .18s cubic-bezier(.23,1,.32,1),border-color .18s cubic-bezier(.23,1,.32,1),transform .15s cubic-bezier(.23,1,.32,1)}
+.detail-nav-btn:active,.steam-thumb:active,.steam-arrow:active{transform:scale(.97)}
+@media(max-width:780px){.quant-diagram-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.coursework-grid{grid-template-columns:minmax(0,1fr)}.game-experience-link{margin:12px 0}.editorial-body{font-size:.86rem}}

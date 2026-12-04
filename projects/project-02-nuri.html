@@ -20,53 +20,85 @@
       </div>
       <div class="steam-caption-bar"><span class="steam-caption-text">이미지 및 영상 추가 예정</span><span class="steam-counter">0 / 0</span></div></div>
     <div class="steam-meta-panel">
-      <div class="steam-meta-block"><span class="steam-meta-label">프로젝트 목표</span><p class="steam-meta-text">황폐해진 땅에서 청벼를 수확해 7단계 건물로 가공하고 도감을 모으는 2D 방치형 게임을 2인 팀으로 끝까지 완성하는 것이 목표였습니다.</p></div>
-      <div class="steam-meta-block"><span class="steam-meta-label">기간</span><p class="steam-meta-text">2025.06 ~ 2025.08 (집중 개발 07.15 ~ 08.31 · 수상 09.15)</p></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">프로젝트 목표</span><p class="steam-meta-text">7단계 곡물 가공·도감 2D 방치형 완성</p></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">기간</span><p class="steam-meta-text">2025.06 ~ 2025.08 (수상 09.15)</p></div>
       <div class="steam-meta-block"><span class="steam-meta-label">장르</span><div class="steam-genre-chips"><span class="steam-genre-chip">#2D 방치형</span><span class="steam-genre-chip">#경영 시뮬레이션</span><span class="steam-genre-chip">#수집형</span></div></div>
-      <div class="steam-meta-block"><span class="steam-meta-label">역할</span><p class="steam-meta-text">2인 팀 (현명한 청년들) · PM / 메인 C# 프로그래머 (전체 루프 기획, 대기열·세이브·강화소·미션 구현)</p></div>
-          <div class="steam-meta-block"><span class="steam-meta-label">핵심 결론</span><p class="steam-meta-text">PC 실행 빌드를 완성하고, AI 에셋 한계를 후가공 파이프라인으로 극복해 GameAIfy AI 기술상을 수상했습니다.</p></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">역할</span><p class="steam-meta-text">2인 팀 PM · 메인 C# 프로그래머</p></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">핵심 결론</span><p class="steam-meta-text">PC 빌드 완성 · GameAIfy AI 기술상 수상</p></div>
     </div>
   </div>
 </section>
 
 <section class="detail-section-card editorial-body" id="core">
   <div class="detail-section-header"><h2>내가 만든 핵심 기능</h2><span class="detail-section-badge">02 · ARCHITECTURE &amp; C#</span></div>
-  <div class="easy-box-grid">
-    <div class="easy-box">
-      <span class="easy-box-title">1) 7단계 곡물 가공 &amp; 대기열(BuildingQueue)</span>
-      <p>수확 → 건조 → 탈곡 → 왕겨 제거 → 미강 제거 → 세척·살균 → 마법 부여로 이어집니다. 이전 건물에서 나온 곡물을 운반 알바가 주워 다음 건물 줄(<code>BuildingQueue</code>)에 넣어줍니다.</p>
-    </div>
-    <div class="easy-box">
-      <span class="easy-box-title">2) 기본 정보와 저장 데이터 분리</span>
-      <p>건물과 알바의 기본 능력치는 변하지 않는 틀(<code>ScriptableObject</code>)에 두고, 플레이하면서 바뀌는 레벨·돈·해금 기록만 따로 저장해 밸런스 수정이 편하게 만들었습니다.</p>
-    </div>
-    <div class="easy-box">
-      <span class="easy-box-title">3) 강화소(Forge UI) · 도감 · 미션 체인</span>
-      <p>건물을 누르면 열리는 강화소에서 클리커·건물·알바를 한꺼번에 업그레이드합니다. 미션을 깨면 NPC 대화가 이어지고, 끈 시간만큼 오프라인 보상도 계산해 줍니다.</p>
-    </div>
-    <div class="easy-box">
-      <span class="easy-box-title">4) 2인 팀을 위한 AI 에셋 제작 파이프라인</span>
-      <p>그림은 <code>GameAIfy</code> + 클립 스튜디오로, 배경음과 효과음은 <code>Udio AI</code>로 만들어 2명만으로도 모든 화면과 소리를 채웠습니다.</p>
-    </div>
+  <div class="quant-diagram-grid">
+    <article class="quant-diagram-card">
+      <h3>1) 7단계 가공 · BuildingQueue 파이프라인</h3>
+      <svg viewBox="0 0 360 150" role="img" aria-label="7단계 곡물 가공 파이프라인">
+        <rect x="10" y="16" width="44" height="36" rx="5" fill="var(--blue-subtle)" stroke="var(--blue-text)"/>
+        <text x="32" y="38" text-anchor="middle" font-size="9" font-weight="700" fill="var(--blue-text)">1.수확</text>
+        <rect x="59" y="16" width="44" height="36" rx="5" fill="var(--panel-strong)" stroke="var(--line-strong)"/>
+        <text x="81" y="38" text-anchor="middle" font-size="9" font-weight="700" fill="var(--text)">2.건조</text>
+        <rect x="108" y="16" width="44" height="36" rx="5" fill="var(--panel-strong)" stroke="var(--line-strong)"/>
+        <text x="130" y="38" text-anchor="middle" font-size="9" font-weight="700" fill="var(--text)">3.탈곡</text>
+        <rect x="157" y="16" width="44" height="36" rx="5" fill="var(--panel-strong)" stroke="var(--line-strong)"/>
+        <text x="179" y="38" text-anchor="middle" font-size="9" font-weight="700" fill="var(--text)">4.왕겨</text>
+        <rect x="206" y="16" width="44" height="36" rx="5" fill="var(--panel-strong)" stroke="var(--line-strong)"/>
+        <text x="228" y="38" text-anchor="middle" font-size="9" font-weight="700" fill="var(--text)">5.미강</text>
+        <rect x="255" y="16" width="44" height="36" rx="5" fill="var(--panel-strong)" stroke="var(--line-strong)"/>
+        <text x="277" y="38" text-anchor="middle" font-size="9" font-weight="700" fill="var(--text)">6.세척</text>
+        <rect x="304" y="16" width="46" height="36" rx="5" fill="var(--gold-subtle)" stroke="var(--gold-text)"/>
+        <text x="327" y="38" text-anchor="middle" font-size="9" font-weight="700" fill="var(--gold-text)">7.마법</text>
+        <rect x="10" y="72" width="340" height="62" rx="8" fill="var(--panel-soft)" stroke="var(--line)"/>
+        <text x="24" y="96" font-size="10" font-weight="700" fill="var(--blue-text)">운반 알바 → BuildingQueue 적재 → 포화 시 즉시 골드 환산</text>
+        <text x="24" y="116" font-size="9.5" fill="var(--muted)">정적 스탯(ScriptableObject) · 런타임 세이브 분리 설계</text>
+      </svg>
+      <ul class="quant-outline-list">
+        <li>7단계 가공·운반 대기열(BuildingQueue) 연결</li>
+        <li>SO 기본 스탯과 런타임 저장 데이터 분리</li>
+      </ul>
+    </article>
+    <article class="quant-diagram-card">
+      <h3>2) 강화소 · AI 에셋 후가공 파이프라인</h3>
+      <svg viewBox="0 0 360 150" role="img" aria-label="강화소 및 AI 에셋 후가공 흐름">
+        <rect x="12" y="16" width="102" height="52" rx="8" fill="var(--panel-strong)" stroke="var(--line-strong)"/>
+        <text x="63" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">GameAIfy 생성</text>
+        <text x="63" y="54" text-anchor="middle" font-size="9" fill="var(--muted)">굵은 선 시트 출력</text>
+        <path d="M118 42h12" stroke="var(--blue-text)" stroke-width="1.8"/>
+        <rect x="134" y="16" width="102" height="52" rx="8" fill="var(--blue-subtle)" stroke="var(--blue-text)"/>
+        <text x="185" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="var(--blue-text)">클립 스튜디오</text>
+        <text x="185" y="54" text-anchor="middle" font-size="9" fill="var(--text-sub)">테두리 분리·조립</text>
+        <path d="M240 42h12" stroke="var(--blue-text)" stroke-width="1.8"/>
+        <rect x="256" y="16" width="92" height="52" rx="8" fill="var(--green-subtle)" stroke="var(--green-text)"/>
+        <text x="302" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="var(--green-text)">Udio + Unity</text>
+        <text x="302" y="54" text-anchor="middle" font-size="9" fill="var(--text-sub)">BGM·프레임 애니</text>
+        <rect x="12" y="84" width="336" height="50" rx="8" fill="var(--panel-soft)" stroke="var(--line)"/>
+        <text x="24" y="106" font-size="10" font-weight="700" fill="var(--text)">강화소(Forge UI) · 미션 체인 · 오프라인 보상 계산</text>
+        <text x="24" y="123" font-size="9.5" fill="var(--muted)">2인 팀으로 그래픽·사운드·시스템 전 영역 완주</text>
+      </svg>
+      <ul class="quant-outline-list">
+        <li>Forge UI 통합 강화·미션·오프라인 보상</li>
+        <li>AI 생성 + 클립 스튜디오 조립형 UI 구축</li>
+      </ul>
+    </article>
   </div>
-  <p><em>※ 향후 이 섹션에서 <code>BuildingQueue</code>, 데이터 저장, 미션 체인 C# 코드 리뷰 페이지로 바로 연결할 예정입니다.</em></p>
 </section>
 
 <section class="detail-section-card editorial-body" id="troubleshooting">
   <div class="detail-section-header"><h2>문제 해결 이야기</h2><span class="detail-section-badge">03 · TROUBLESHOOTING</span></div>
   <div class="easy-box-grid">
     <div class="easy-box">
-      <span class="easy-box-title">사례 1. AI가 통짜 그림으로만 UI와 캐릭터를 주던 문제</span>
-      <ul>
-        <li><strong>무슨 문제?</strong> AI가 버튼과 글자를 한 장의 그림으로 묶어 버려서 Unity에서 버튼 크기를 늘릴 수 없었고, 캐릭터 움직임도 만들기 어려웠습니다.</li>
-        <li><strong>어떻게 고쳤나?</strong> '굵은 선' 조건으로 뽑은 뒤 클립 스튜디오에서 테두리별로 잘라 조립형 UI로 바꿨고, 같은 캐릭터를 참고시켜 눈 감은 모습·일하는 모습 프레임을 뽑아 애니메이션으로 만들었습니다.</li>
+      <span class="easy-box-title">사례 1. AI 통짜 이미지 UI·애니 제약</span>
+      <ul class="quant-outline-list">
+        <li><strong>원인</strong>: 버튼·글자 일체형 이미지로 크기 조절 불가</li>
+        <li><strong>해결</strong>: 굵은 선 분리·시트 추출로 조립형 UI화</li>
       </ul>
     </div>
     <div class="easy-box">
-      <span class="easy-box-title">사례 2. 대기열이 꽉 차거나 저장 데이터가 꼬이던 문제</span>
-      <ul>
-        <li><strong>무슨 문제?</strong> 다음 건물의 대기열이 꽉 차면 곡물이 사라지거나 멈추는 위험이 있었고, 게임 초기화 시 예전 저장 기록이 남아 미션이 꼬였습니다.</li>
-        <li><strong>어떻게 고쳤나?</strong> 대기열이 꽉 차면 바로 돈으로 바꿔주도록 막았고, 초기화 시 잔존 데이터를 지우고 보상 중복 수령 방지 장치를 넣었습니다.</li>
+      <span class="easy-box-title">사례 2. 대기열 포화 · 세이브 잔존 꼬임</span>
+      <ul class="quant-outline-list">
+        <li><strong>원인</strong>: 대기열 가득 참 및 초기화 시 데이터 잔존</li>
+        <li><strong>해결</strong>: 포화 시 즉시 골드 전환·초기화 클린업 적용</li>
       </ul>
     </div>
   </div>
@@ -74,14 +106,14 @@
 
 <section class="detail-section-card editorial-body" id="result">
   <div class="detail-section-header"><h2>결과물 링크 &amp; 회고</h2><span class="detail-section-badge">04 · RESULT &amp; TAKEAWAY</span></div>
-  <ul>
+  <ul class="quant-outline-list">
     <li><strong>공모전 전체 폴더</strong>: <a href="https://drive.google.com/drive/folders/1rjeZ_7pTQD0LA6gi8YFiXn-aO8zhfR0r?usp=drive_link" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li>
     <li><strong>기획서 PDF</strong>: <a href="https://drive.google.com/file/d/1HTh0tr88M5W5NuMBjVj4bVfie03aJ72s/view?usp=drive_link" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li>
-    <li><strong>개발 일지 &amp; AI 증빙자료</strong>: <a href="https://drive.google.com/file/d/1teIQwFexBMw1RThzQ0LEyH3dkeSaUohz/view?usp=drive_link" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li>
-    <li><strong>인게임 플레이 영상 (.mp4)</strong>: <a href="https://drive.google.com/file/d/1d7AEnCYodCg1QVBBF5FjoElMdFnXo1Tx/view?usp=drive_link" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li>
-    <li><strong>게임 실행 빌드 (.zip)</strong>: <a href="https://drive.google.com/file/d/1i7GT-XDToGwggMsS2VX0tp0ZpJReJHr-/view?usp=drive_link" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li>
+    <li><strong>개발 일지 · AI 증빙</strong>: <a href="https://drive.google.com/file/d/1teIQwFexBMw1RThzQ0LEyH3dkeSaUohz/view?usp=drive_link" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li>
+    <li><strong>플레이 영상 (.mp4)</strong>: <a href="https://drive.google.com/file/d/1d7AEnCYodCg1QVBBF5FjoElMdFnXo1Tx/view?usp=drive_link" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li>
+    <li><strong>실행 빌드 (.zip)</strong>: <a href="https://drive.google.com/file/d/1i7GT-XDToGwggMsS2VX0tp0ZpJReJHr-/view?usp=drive_link" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li>
+    <li><strong>회고</strong>: 수동 UI 갱신 한계 → 이벤트 기반 구조 학습</li>
   </ul>
-  <p><strong>남긴 점</strong>: 이때는 숫자가 바뀔 때마다 화면(UI)을 일일이 수동으로 새로고침해야 해서 번거로웠습니다. 이 불편함 덕분에 다음 프로젝트부터는 값이 바뀌면 화면이 알아서 바뀌는 이벤트 구조를 쓰게 되었습니다.</p>
 </section><footer class="detail-footer-nav"><a class="detail-nav-btn" href="../index.html#projects">프로젝트 목록</a></footer></main></div><div class="floating-theme-fab" id="floatingThemeFab" aria-label="테마 설정">
     <div class="theme-fab-spheres" aria-hidden="true" id="theme-options" inert="">
       <button class="theme-fab-sphere" data-theme-set="light" title="라이트 모드" aria-label="라이트 모드" type="button" tabindex="-1">

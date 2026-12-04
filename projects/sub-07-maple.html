@@ -20,36 +20,53 @@
       </div>
       <div class="steam-caption-bar"><span class="steam-caption-text">이미지 및 영상 추가 예정</span><span class="steam-counter">0 / 0</span></div></div>
     <div class="steam-meta-panel">
-      <div class="steam-meta-block"><span class="steam-meta-label">프로젝트 목표</span><p class="steam-meta-text">게임 화면에 표시되는 전투력 숫자와 실제 사냥 데미지 효율이 얼마나 일치하는지 14일간의 기록으로 검증하는 것이 목표였습니다.</p></div>
-      <div class="steam-meta-block"><span class="steam-meta-label">기간</span><p class="steam-meta-text">2026.03 ~ 2026.06 (3학년 1학기 · 14일 실측)</p></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">프로젝트 목표</span><p class="steam-meta-text">14일 로그로 표시 전투력·실데미지 검증</p></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">기간</span><p class="steam-meta-text">2026.03 ~ 2026.06 (14일 실측)</p></div>
       <div class="steam-meta-block"><span class="steam-meta-label">장르</span><div class="steam-genre-chips"><span class="steam-genre-chip">#방치형 RPG 분석</span><span class="steam-genre-chip">#QA 데이터</span></div></div>
-      <div class="steam-meta-block"><span class="steam-meta-label">역할</span><p class="steam-meta-text">팀 프로젝트 (토끼와거북이) · 팀장 / 로깅 기준 설계 / 분석</p></div>
-          <div class="steam-meta-block"><span class="steam-meta-label">핵심 결론</span><p class="steam-meta-text">전투력 수치 왜곡 구간을 데이터로 찾아내 개선안을 제안하고 SWTestQA 발표자료로 정리했습니다.</p></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">역할</span><p class="steam-meta-text">팀장 · 로깅 기준 설계 · 분석</p></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">핵심 결론</span><p class="steam-meta-text">전투력 왜곡 구간 도출 · SWTestQA 정리</p></div>
     </div>
   </div>
 </section>
 
 <section class="detail-section-card editorial-body" id="core">
   <div class="detail-section-header"><h2>분석 방법과 데이터</h2><span class="detail-section-badge">02 · DATA &amp; METHOD</span></div>
-  <div class="easy-box-grid">
-    <div class="easy-box"><span class="easy-box-title">1) 14일간 4가지 층위로 나누어 기록</span><p>감으로 판단하지 않고 스펙, 표시 전투력, 실제 데미지, 사냥 효율 4가지 항목의 행·열 기준을 정해 매일 같은 조건으로 적었습니다.</p></div>
-    <div class="easy-box"><span class="easy-box-title">2) 표시 숫자와 실제 체감 비교</span><p>전투력이 올랐을 때 실제로 몬스터가 더 빨리 잡히는지 교차 비교해 숫자 왜곡 구간을 찾았습니다.</p></div>
+  <div class="quant-diagram-grid">
+    <article class="quant-diagram-card">
+      <h3>14일 4계층 로깅 · 괴리 검증</h3>
+      <svg viewBox="0 0 360 120" role="img" aria-label="14일 4계층 로깅 및 표시 전투력 대 실제 데미지 비교">
+        <rect x="12" y="16" width="76" height="40" rx="6" fill="var(--panel-strong)" stroke="var(--line-strong)"/>
+        <text x="50" y="40" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">1. 스펙</text>
+        <rect x="96" y="16" width="84" height="40" rx="6" fill="var(--blue-subtle)" stroke="var(--blue-text)"/>
+        <text x="138" y="40" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--blue-text)">2. 표시 전투력</text>
+        <rect x="188" y="16" width="80" height="40" rx="6" fill="var(--gold-subtle)" stroke="var(--gold-text)"/>
+        <text x="228" y="40" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--gold-text)">3. 실데미지</text>
+        <rect x="276" y="16" width="72" height="40" rx="6" fill="var(--green-subtle)" stroke="var(--green-text)"/>
+        <text x="312" y="40" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--green-text)">4. 효율</text>
+        <rect x="12" y="70" width="336" height="36" rx="6" fill="var(--panel-soft)" stroke="var(--line)"/>
+        <text x="180" y="92" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text-sub)">표시 전투력 ↑ 대비 실데미지 ↑ 미미 구간 포착 (표본 14일)</text>
+      </svg>
+      <ul class="quant-outline-list">
+        <li>14일간 4개 계층 동일 조건 매일 기록</li>
+        <li>표시 전투력 상승 대비 실효율 교차 검증</li>
+      </ul>
+    </article>
   </div>
 </section>
 <section class="detail-section-card editorial-body" id="troubleshooting">
   <div class="detail-section-header"><h2>핵심 발견 및 제안</h2><span class="detail-section-badge">03 · INSIGHT</span></div>
   <div class="easy-box-grid">
-    <div class="easy-box"><span class="easy-box-title">표시 전투력이 높아도 실제 효율이 안 오르는 구간 발견</span><ul><li><strong>발견한 문제</strong> 특정 스탯은 전투력 숫자를 크게 올려주지만, 실제 사냥 데미지 증가에는 거의 영향을 주지 않았습니다.</li><li><strong>개선 제안 &amp; 한계</strong> 유저가 헷갈리지 않게 전투력 계산 가중치를 실제 데미지 기준으로 맞추는 안을 제안했고, 표본 기간(14일)의 한계도 함께 명시했습니다.</li></ul></div>
+    <div class="easy-box"><span class="easy-box-title">전투력 수치 왜곡 구간 발견</span><ul class="quant-outline-list"><li><strong>발견</strong>: 특정 스탯이 전투력만 높이고 딜 기여 미미</li><li><strong>제안</strong>: 실데미지 기준 가중치 재조정·14일 한계 명시</li></ul></div>
   </div>
 </section>
 <section class="detail-section-card editorial-body" id="result">
   <div class="detail-section-header"><h2>결과물 링크 &amp; 회고</h2><span class="detail-section-badge">04 · RESULT &amp; TAKEAWAY</span></div>
-  <ul>
-    <li><strong>플레이 데이터 로깅 시트 (Google Sheets)</strong>: <a href="https://docs.google.com/spreadsheets/d/1Ff3WeqO2ruBr5m-20nEQ-6WLrYr2VgDAm8SkoXOMH-E/edit" target="_blank" rel="noopener noreferrer">시트 보기</a></li>
-    <li><strong>SWTestQA 발표자료</strong>: <a href="https://docs.google.com/presentation/d/1HgGxMqtK_nP_zwotYE7bWtz7X9pnk63e/edit" target="_blank" rel="noopener noreferrer">발표자료 보기</a></li>
-    <li><strong>결과물 폴더</strong>: <a href="https://drive.google.com/drive/folders/1Zyuzo-aWOlQqfuJ3kCeqBy9_SynKVcbM" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li>
+  <ul class="quant-outline-list">
+    <li><strong>로깅 시트</strong>: <a href="https://docs.google.com/spreadsheets/d/1Ff3WeqO2ruBr5m-20nEQ-6WLrYr2VgDAm8SkoXOMH-E/edit" target="_blank" rel="noopener noreferrer">Google Sheets 보기</a></li>
+    <li><strong>발표자료</strong>: <a href="https://docs.google.com/presentation/d/1HgGxMqtK_nP_zwotYE7bWtz7X9pnk63e/edit" target="_blank" rel="noopener noreferrer">SWTestQA 보기</a></li>
+    <li><strong>결과물 폴더</strong>: <a href="https://drive.google.com/drive/folders/1Zyuzo-aWOlQqfuJ3kCeqBy9_SynKVcbM" target="_blank" rel="noopener noreferrer">Google Drive 보기</a></li>
+    <li><strong>회고</strong>: UI 표시 수치와 실연산 불일치 시 신뢰 저하</li>
   </ul>
-  <p><strong>남긴 점</strong>: 유저가 화면에서 보는 숫자와 실제 게임 안에서 돌아가는 계산이 다르면 신뢰가 떨어진다는 걸 데이터로 확인했습니다.</p>
 </section><footer class="detail-footer-nav"><a class="detail-nav-btn" href="../index.html#projects">프로젝트 목록</a></footer></main></div><div class="floating-theme-fab" id="floatingThemeFab" aria-label="테마 설정">
     <div class="theme-fab-spheres" aria-hidden="true" id="theme-options" inert="">
       <button class="theme-fab-sphere" data-theme-set="light" title="라이트 모드" aria-label="라이트 모드" type="button" tabindex="-1">

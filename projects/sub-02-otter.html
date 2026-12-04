@@ -20,33 +20,49 @@
       </div>
       <div class="steam-caption-bar"><span class="steam-caption-text">이미지 및 영상 추가 예정</span><span class="steam-counter">0 / 0</span></div></div>
     <div class="steam-meta-panel">
-      <div class="steam-meta-block"><span class="steam-meta-label">프로젝트 목표</span><p class="steam-meta-text">물속 저항을 받는 부드러운 헤엄 움직임과 확률표 기반 물고기 스폰 규칙을 JavaScript로 구현하는 것이 목표였습니다.</p></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">프로젝트 목표</span><p class="steam-meta-text">JS 수중 관성 이동·확률 스폰 구현</p></div>
       <div class="steam-meta-block"><span class="steam-meta-label">기간</span><p class="steam-meta-text">2025.05 ~ 2025.07 (2학년 1학기)</p></div>
       <div class="steam-meta-block"><span class="steam-meta-label">장르</span><div class="steam-genre-chips"><span class="steam-genre-chip">#2D 생존</span><span class="steam-genre-chip">#아케이드</span><span class="steam-genre-chip">#수중 물리</span></div></div>
-      <div class="steam-meta-block"><span class="steam-meta-label">역할</span><p class="steam-meta-text">1인 개발 (기획 · JavaScript 프로그래밍 전담)</p></div>
-          <div class="steam-meta-block"><span class="steam-meta-label">핵심 결론</span><p class="steam-meta-text">대각선 이동 속도 정규화와 복제 객체 정리 로직을 적용해 Redbrick 웹에 실행 가능한 게임을 배포했습니다.</p></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">역할</span><p class="steam-meta-text">1인 개발 (기획 · JS 프로그래밍)</p></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">핵심 결론</span><p class="steam-meta-text">대각선 정규화·객체 정리로 Redbrick 배포</p></div>
     </div>
   </div>
 </section>
 
 <section class="detail-section-card editorial-body" id="core">
   <div class="detail-section-header"><h2>내가 만든 핵심 기능</h2><span class="detail-section-badge">02 · CORE IMPLEMENTATION</span></div>
-  <div class="easy-box-grid">
-    <div class="easy-box"><span class="easy-box-title">1) 물속에서 미끄러지는 부드러운 이동</span><p><code>smoothstep</code> 곡선을 써서 키를 떼면 바로 멈추지 않고 물속처럼 서서히 속도가 줄어들게 만들었습니다.</p></div>
-    <div class="easy-box"><span class="easy-box-title">2) 확률표(spawnTable)로 물고기 등장시키기</span><p>스테이지마다 어떤 물고기가 몇 % 확률로 나올지 표로 정리해, 팩토리 함수가 자동으로 물고기를 만들어냅니다.</p></div>
+  <div class="quant-diagram-grid">
+    <article class="quant-diagram-card">
+      <h3>smoothstep 관성 · spawnTable 확률</h3>
+      <svg viewBox="0 0 360 120" role="img" aria-label="smoothstep 관성 곡선 및 스폰 테이블">
+        <rect x="14" y="16" width="154" height="84" rx="8" fill="var(--panel-soft)" stroke="var(--line)"/>
+        <path d="M28 84 C 62 84, 86 30, 152 30" fill="none" stroke="var(--blue-text)" stroke-width="2.4"/>
+        <text x="91" y="96" text-anchor="middle" font-size="9" fill="var(--muted)">smoothstep 감속 커브</text>
+        <rect x="184" y="16" width="162" height="84" rx="8" fill="var(--panel-soft)" stroke="var(--line)"/>
+        <text x="265" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="var(--blue-text)">spawnTable 팩토리</text>
+        <text x="265" y="56" text-anchor="middle" font-size="9" fill="var(--text-sub)">스테이지별 확률 가중치</text>
+        <text x="265" y="74" text-anchor="middle" font-size="9" fill="var(--muted)">화면 이탈 clone 자동 회수</text>
+      </svg>
+      <ul class="quant-outline-list">
+        <li>smoothstep 곡선 기반 수중 감속 이동</li>
+        <li>확률표(spawnTable) 기반 물고기 자동 생성</li>
+      </ul>
+    </article>
   </div>
 </section>
 <section class="detail-section-card editorial-body" id="troubleshooting">
   <div class="detail-section-header"><h2>문제 해결 이야기</h2><span class="detail-section-badge">03 · TROUBLESHOOTING</span></div>
   <div class="easy-box-grid">
-    <div class="easy-box"><span class="easy-box-title">사례 1. 대각선으로 이동할 때 너무 빨라지던 버그</span><ul><li><strong>무슨 문제?</strong> 위+오른쪽 키를 같이 누르면 가로·세로 속도가 합쳐져 대각선으로만 1.4배 빨라졌습니다.</li><li><strong>어떻게 고쳤나?</strong> 대각선 방향 길이를 1로 맞추는 계산(정규화)을 넣어 어느 방향으로 가든 속도가 똑같게 고쳤습니다.</li></ul></div>
-    <div class="easy-box"><span class="easy-box-title">사례 2. 물고기 복제본이 너무 많아져 느려지던 문제</span><ul><li><strong>무슨 문제?</strong> 화면에 물고기를 계속 복제(<code>clone</code>)해서 띄우다 보니 게임이 버벅거렸습니다.</li><li><strong>어떻게 고쳤나?</strong> 화면 밖으로 나간 물고기를 정리하고 최대 개수를 제한해 속도를 지켰습니다.</li></ul></div>
+    <div class="easy-box"><span class="easy-box-title">사례 1. 대각선 이동 1.4배 가속 버그</span><ul class="quant-outline-list"><li><strong>원인</strong>: 상하+좌우 동시 입력 시 속도 합산</li><li><strong>해결</strong>: 방향 벡터 길이 1 정규화 적용</li></ul></div>
+    <div class="easy-box"><span class="easy-box-title">사례 2. clone 객체 과다 누적 프레임 저하</span><ul class="quant-outline-list"><li><strong>원인</strong>: 물고기 복제본 미정리로 메모리 증가</li><li><strong>해결</strong>: 화면 이탈 객체 정리·최대 개수 제한</li></ul></div>
   </div>
 </section>
 <section class="detail-section-card editorial-body" id="result">
   <div class="detail-section-header"><h2>결과물 링크 &amp; 회고</h2><span class="detail-section-badge">04 · RESULT &amp; TAKEAWAY</span></div>
-  <ul><li><strong>Redbrick 게임 바로 해보기</strong>: <a href="https://redbrick.space/game?pId=3f0e03b3-0d60-5675-b33b-c0f2d59586ab&search=%EB%80%A8%EC%95%84" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li></ul>
-  <p><strong>남긴 점</strong>: 대각선 이동 정규화나 객체 정리처럼, 게임 개발에서 꼭 챙겨야 하는 기본 수학·최적화 감각을 1인 개발로 익혔습니다.</p>
+  <ul class="quant-outline-list">
+    <li><strong>웹 플레이</strong>: <a href="https://redbrick.space/game?pId=3f0e03b3-0d60-5675-b33b-c0f2d59586ab&search=%EB%80%A8%EC%95%84" target="_blank" rel="noopener noreferrer">Redbrick 실행하기</a></li>
+    <li><strong>회고</strong>: 벡터 정규화·객체 관리 기본기 체득</li>
+  </ul>
 </section><footer class="detail-footer-nav"><a class="detail-nav-btn" href="../index.html#projects">프로젝트 목록</a></footer></main></div><div class="floating-theme-fab" id="floatingThemeFab" aria-label="테마 설정">
     <div class="theme-fab-spheres" aria-hidden="true" id="theme-options" inert="">
       <button class="theme-fab-sphere" data-theme-set="light" title="라이트 모드" aria-label="라이트 모드" type="button" tabindex="-1">

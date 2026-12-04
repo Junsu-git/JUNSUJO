@@ -20,32 +20,52 @@
       </div>
       <div class="steam-caption-bar"><span class="steam-caption-text">이미지 및 영상 추가 예정</span><span class="steam-counter">0 / 0</span></div></div>
     <div class="steam-meta-panel">
-      <div class="steam-meta-block"><span class="steam-meta-label">프로젝트 목표</span><p class="steam-meta-text">네트워크·로컬·1:1 연결 3가지 모드와 스마트폰 PIP(작은 창) 송출 흐름을 17개 화면 스토리보드로 설계하는 것이 목표였습니다.</p></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">프로젝트 목표</span><p class="steam-meta-text">3종 연결 모드·17개 PIP 화면 기획</p></div>
       <div class="steam-meta-block"><span class="steam-meta-label">기간</span><p class="steam-meta-text">2025.03 ~ 2025.06 (2학년 1학기)</p></div>
       <div class="steam-meta-block"><span class="steam-meta-label">장르</span><div class="steam-genre-chips"><span class="steam-genre-chip">#모바일 앱 기획</span><span class="steam-genre-chip">#유틸리티 UX</span></div></div>
-      <div class="steam-meta-block"><span class="steam-meta-label">역할</span><p class="steam-meta-text">1인 기획 (화면 설계 · 스토리보드 · 비즈니스 전략)</p></div>
-          <div class="steam-meta-block"><span class="steam-meta-label">핵심 결론</span><p class="steam-meta-text">17개 화면 스토리보드와 함께 OS 권한·배터리 같은 기술 구현 한계까지 검토한 기획서를 완성했습니다.</p></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">역할</span><p class="steam-meta-text">1인 기획 (화면 · 스토리보드 · 전략)</p></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">핵심 결론</span><p class="steam-meta-text">17장 스토리보드 · OS 권한 제약 검토</p></div>
     </div>
   </div>
 </section>
 
 <section class="detail-section-card editorial-body" id="core">
   <div class="detail-section-header"><h2>내가 만든 핵심 설계</h2><span class="detail-section-badge">02 · CORE DESIGN</span></div>
-  <div class="easy-box-grid">
-    <div class="easy-box"><span class="easy-box-title">1) 상황별 3가지 연결 모드</span><p>인터넷이 될 때(네트워크), 근처 기기끼리(로컬), 둘만 연결할 때(1:1) 3가지 연결 방식을 나누어 상황에 맞게 쓰도록 설계했습니다.</p></div>
-    <div class="easy-box"><span class="easy-box-title">2) 17개 화면 스토리보드 &amp; PIP 송출 UX</span><p>다른 앱을 쓰면서도 작은 창(PIP)으로 화면을 계속 볼 수 있게 버튼 위치와 화면 이동 순서를 17장으로 정리했습니다.</p></div>
+  <div class="quant-diagram-grid">
+    <article class="quant-diagram-card">
+      <h3>3가지 연결 모드 → 17화면 PIP 송출</h3>
+      <svg viewBox="0 0 360 120" role="img" aria-label="3가지 연결 모드 및 17개 화면 PIP 흐름">
+        <rect x="12" y="14" width="96" height="24" rx="4" fill="var(--blue-subtle)" stroke="var(--blue-text)"/>
+        <text x="60" y="30" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--blue-text)">네트워크 연결</text>
+        <rect x="12" y="44" width="96" height="24" rx="4" fill="var(--panel-strong)" stroke="var(--line-strong)"/>
+        <text x="60" y="60" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">로컬 연결</text>
+        <rect x="12" y="74" width="96" height="24" rx="4" fill="var(--panel-strong)" stroke="var(--line-strong)"/>
+        <text x="60" y="90" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">1:1 직접 연결</text>
+        <path d="M114 56h28" stroke="var(--blue-text)" stroke-width="1.8"/>
+        <rect x="148" y="18" width="200" height="76" rx="8" fill="var(--panel-soft)" stroke="var(--line)"/>
+        <text x="248" y="44" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--blue-text)">17개 와이어프레임 · PIP 송출</text>
+        <text x="248" y="64" text-anchor="middle" font-size="9.5" fill="var(--text-sub)">타 앱 사용 중 소형 창 유지</text>
+        <text x="248" y="80" text-anchor="middle" font-size="9" fill="var(--muted)">OS 권한·발열·배터리 제약 병행 검토</text>
+      </svg>
+      <ul class="quant-outline-list">
+        <li>네트워크·로컬·1:1 3종 연결 모드 분리</li>
+        <li>17개 화면 스토리보드·PIP 이동 동선 설계</li>
+      </ul>
+    </article>
   </div>
 </section>
 <section class="detail-section-card editorial-body" id="troubleshooting">
   <div class="detail-section-header"><h2>개선 및 고민 사례</h2><span class="detail-section-badge">03 · REVIEW</span></div>
   <div class="easy-box-grid">
-    <div class="easy-box"><span class="easy-box-title">기획은 됐지만 기술적으로 가능할까? 직접 점검</span><ul><li><strong>고민한 점</strong> 백그라운드에서 스마트폰 화면을 계속 송출하는 기능이 OS(안드로이드/iOS) 제한에 걸리지 않을지 검토했습니다.</li><li><strong>배운 결론</strong> 기획 단계에서부터 OS 권한과 배터리·발열 한계를 먼저 따져봐야 실제 개발이 막히지 않는다는 점을 정리했습니다.</li></ul></div>
+    <div class="easy-box"><span class="easy-box-title">백그라운드 송출 기술 실현성 점검</span><ul class="quant-outline-list"><li><strong>검토</strong>: Android·iOS 백그라운드 송출 제한 확인</li><li><strong>결론</strong>: OS 권한·발열·배터리 한계 선제 반영</li></ul></div>
   </div>
 </section>
 <section class="detail-section-card editorial-body" id="result">
   <div class="detail-section-header"><h2>결과물 링크 &amp; 회고</h2><span class="detail-section-badge">04 · RESULT &amp; TAKEAWAY</span></div>
-  <ul><li><strong>Google Drive 원본 폴더</strong>: <a href="https://drive.google.com/drive/folders/1Uul86MplhfvhWhfUq053vXwSmoJLgAEi?usp=drive_link" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li></ul>
-  <p><strong>남긴 점</strong>: 보기 좋은 화면만 그리는 게 아니라, 실제로 폰에서 구현 가능한 기술인지 함께 따져보는 습관을 길렀습니다.</p>
+  <ul class="quant-outline-list">
+    <li><strong>원본 폴더</strong>: <a href="https://drive.google.com/drive/folders/1Uul86MplhfvhWhfUq053vXwSmoJLgAEi?usp=drive_link" target="_blank" rel="noopener noreferrer">Google Drive 보기</a></li>
+    <li><strong>회고</strong>: 화면 설계 시 OS 구현 가능성 동시 검증</li>
+  </ul>
 </section><footer class="detail-footer-nav"><a class="detail-nav-btn" href="../index.html#projects">프로젝트 목록</a></footer></main></div><div class="floating-theme-fab" id="floatingThemeFab" aria-label="테마 설정">
     <div class="theme-fab-spheres" aria-hidden="true" id="theme-options" inert="">
       <button class="theme-fab-sphere" data-theme-set="light" title="라이트 모드" aria-label="라이트 모드" type="button" tabindex="-1">
