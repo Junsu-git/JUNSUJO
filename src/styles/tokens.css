@@ -1,0 +1,133 @@
+/* ============================================================================
+   THREE-LAYER DUAL-THEME DESIGN TOKENS (LIGHT STUDIO / DARK ENGINE VIEWPORT)
+   Primitive -> Semantic -> Component / Legacy Aliases
+   ============================================================================ */
+
+:root {
+  /* Surface Hierarchy (Light Mode — Studio Daylight) */
+  --bg-canvas: #f5f7f6;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eaf0ee;
+  --bg-elevated: #ffffff;
+  --bg-nav: rgba(245, 247, 246, 0.88);
+  --bg-stage-dark: #10181a;
+
+  /* Ink Hierarchy (WCAG AA/AAA) */
+  --text-primary: #0f1715;
+  --text-secondary: #34443f;
+  --text-muted: #52645f;
+
+  /* Hairlines & Structural Framing */
+  --border-hairline: #d8e1de;
+  --border-strong: #b4c3be;
+  --grid-line: rgba(15, 23, 21, 0.042);
+
+  /* Brand & Semantic Accents (Modern Game-HUD Teal + Artifact Gold) */
+  --accent-primary: #0f766e;
+  --accent-primary-hover: #0b5d57;
+  --accent-primary-soft: rgba(15, 118, 110, 0.09);
+  --accent-primary-border: rgba(15, 118, 110, 0.28);
+  --on-accent: #ffffff;
+
+  --accent-emerald: #047857;
+  --accent-emerald-soft: rgba(4, 120, 87, 0.1);
+  --accent-emerald-border: rgba(4, 120, 87, 0.28);
+
+  --accent-amber: #b45309;
+  --accent-amber-soft: rgba(180, 83, 9, 0.1);
+  --accent-amber-border: rgba(180, 83, 9, 0.28);
+
+  --accent-rose: #be123c;
+  --accent-rose-soft: rgba(190, 18, 60, 0.1);
+
+  /* Typography */
+  --font-display: 'Space Grotesk', 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Elevation & Specular Depth */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 21, 0.04);
+  --shadow-sm: 0 4px 12px -4px rgba(15, 23, 21, 0.07), 0 1px 2px rgba(15, 23, 21, 0.04);
+  --shadow-md: 0 14px 32px -12px rgba(15, 23, 21, 0.11), 0 2px 6px rgba(15, 23, 21, 0.04);
+  --shadow-lg: 0 28px 60px -16px rgba(15, 23, 21, 0.18);
+
+  /* Motion (Emil Kowalski / Animate Skill) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Layout & Spacing Scale */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --nav-height: 66px;
+  --container-max: 1220px;
+
+  /* Aliases for Project / Assignment Detail & Embedded HTML Diagrams */
+  --bg: var(--bg-canvas);
+  --bg-page: var(--bg-canvas);
+  --panel: var(--bg-surface);
+  --panel-strong: var(--bg-subtle);
+  --line: var(--border-hairline);
+  --line-strong: var(--border-strong);
+  --text: var(--text-primary);
+  --text-sub: var(--text-secondary);
+  --muted: var(--text-muted);
+  --blue-text: var(--accent-primary);
+  --blue-bright: var(--accent-primary);
+  --blue-subtle: var(--accent-primary-soft);
+  --blue-soft: var(--accent-primary-soft);
+  --green-text: var(--accent-emerald);
+  --green-subtle: var(--accent-emerald-soft);
+  --green-soft: var(--accent-emerald-soft);
+  --gold-text: var(--accent-amber);
+  --gold-subtle: var(--accent-amber-soft);
+  --gold-soft: var(--accent-amber-soft);
+  --gold: var(--accent-amber);
+  --accent: var(--accent-primary);
+  --radius: var(--radius-md);
+}
+
+html[data-theme='dark'] {
+  /* Surface Hierarchy (Dark Mode — Game Engine Viewport) */
+  --bg-canvas: #0a0e10;
+  --bg-surface: #11181b;
+  --bg-subtle: #182226;
+  --bg-elevated: #151f23;
+  --bg-nav: rgba(10, 14, 16, 0.86);
+  --bg-stage-dark: #070b0c;
+
+  /* Ink Hierarchy */
+  --text-primary: #edf3f1;
+  --text-secondary: #c1d0cb;
+  --text-muted: #8a9e98;
+
+  /* Hairlines */
+  --border-hairline: #213034;
+  --border-strong: #33494f;
+  --grid-line: rgba(237, 243, 241, 0.04);
+
+  /* Brand & Semantic Accents (Phosphor Teal + Loot Gold) */
+  --accent-primary: #2dd4bf;
+  --accent-primary-hover: #5eead4;
+  --accent-primary-soft: rgba(45, 212, 191, 0.12);
+  --accent-primary-border: rgba(45, 212, 191, 0.32);
+  --on-accent: #061b18;
+
+  --accent-emerald: #34d399;
+  --accent-emerald-soft: rgba(52, 211, 153, 0.13);
+  --accent-emerald-border: rgba(52, 211, 153, 0.3);
+
+  --accent-amber: #f5b749;
+  --accent-amber-soft: rgba(245, 183, 73, 0.13);
+  --accent-amber-border: rgba(245, 183, 73, 0.32);
+
+  --accent-rose: #fb7185;
+  --accent-rose-soft: rgba(251, 113, 133, 0.13);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 6px 16px -4px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 16px 36px -10px rgba(0, 0, 0, 0.58);
+  --shadow-lg: 0 28px 64px -14px rgba(0, 0, 0, 0.72);
+}
