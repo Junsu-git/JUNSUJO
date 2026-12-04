@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>조준수 | 게임 클라이언트 개발자 포트폴리오</title>
+    <meta
+      name="description"
+      content="C · C# · Unity 클라이언트 구현부터 .NET TCP 프로토콜과 Supabase 캐시 파이프라인, SQLD 데이터 분석까지 연결하는 게임 클라이언트 개발자 조준수의 포트폴리오."
+    />
+    <meta name="theme-color" content="#f5f7f6" />
+    <meta property="og:title" content="조준수 | 게임 클라이언트 개발자 포트폴리오" />
+    <meta
+      property="og:description"
+      content="C · C# · Unity 클라이언트 아키텍처, .NET TCP 멀티플레이 서버, SQLD 데이터 파이프라인과 27건의 취업 활동 아카이브."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    />
+    <script>
+      (function () {
+        var key = 'junsu_portfolio_theme';
+        var valid = function (v) {
+          return v === 'light' || v === 'dark' || v === 'system';
+        };
+        var pref = 'system';
+        try {
+          var saved = localStorage.getItem(key);
+          if (valid(saved)) pref = saved;
+        } catch (e) {}
+        var dark = false;
+        try {
+          dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        } catch (e) {}
+        var resolved = pref === 'system' ? (dark ? 'dark' : 'light') : pref;
+        var root = document.documentElement;
+        root.dataset.theme = resolved;
+        root.dataset.themePreference = pref;
+        root.style.colorScheme = resolved;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', resolved === 'dark' ? '#0a0e10' : '#f5f7f6');
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-Cmt8-24t.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/react-vendor-MxXr1HBE.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-CCdlcTsh.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
