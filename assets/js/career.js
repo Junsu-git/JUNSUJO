@@ -28,7 +28,7 @@
   function renderKPIs() {
     const summary=archive.summarize();
     const items=[
-      {label:'일정 기록',value:summary.events,unit:'건',icon:'calendar',caption:'활동 기록 25 · 접속 1'},
+      {label:'일정 기록',value:summary.events,unit:'건',icon:'calendar',caption:'활동 기록 26 · 접속 1'},
       {label:'활동 묶음',value:summary.groups,unit:'개',icon:'layers',caption:'프로그램·프로젝트 기준'},
       {label:'수상 기록',value:summary.awards,unit:'건',icon:'award',caption:'모의 입사 경진대회 장려상',className:'award-kpi'},
       {label:'업무 진행',value:summary.assignments,unit:'건',icon:'briefcase',caption:'코멘토 1~4차 과제'}
