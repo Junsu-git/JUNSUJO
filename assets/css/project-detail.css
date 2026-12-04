@@ -42,18 +42,21 @@
 .rule-icon-content{min-width:0}
 .rule-icon-content .easy-box-title{margin-bottom:5px}
 .rule-icon-content p{margin:0;font-size:.86rem;line-height:1.65;color:var(--text-sub);word-break:keep-all}
-.mechanic-visual-card{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:14px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);transition:border-color .18s cubic-bezier(.23,1,.32,1),transform .18s cubic-bezier(.23,1,.32,1)}
+.mechanic-visual-card{display:flex;flex-direction:column;gap:12px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);transition:border-color .18s cubic-bezier(.23,1,.32,1),transform .18s cubic-bezier(.23,1,.32,1)}
 .mechanic-visual-card:hover{border-color:var(--line-strong);transform:translateY(-2px)}
-.mechanic-diagram{width:100%;min-height:112px;background:radial-gradient(var(--line) 1px,transparent 1px) 0 0/12px 12px,var(--panel-soft);border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;padding:8px}
-.mechanic-diagram svg{width:100%;height:auto;display:block}
-.mechanic-card-body{padding:2px 0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.mechanic-card-header{display:flex;flex-direction:column;gap:5px}
 .mechanic-card-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
 .mechanic-card-idx{font:700 .68rem/1 var(--font-mono);color:var(--muted);font-variant-numeric:tabular-nums}
 .mechanic-stat-pill{font:700 .68rem/1 var(--font-mono);padding:4px 8px;border-radius:999px;background:var(--blue-subtle);color:var(--blue-text);font-variant-numeric:tabular-nums}
 .mechanic-stat-pill.is-gold{background:var(--gold-subtle);color:var(--gold-text)}
 .mechanic-stat-pill.is-red{background:#e5534b1f;color:#e5534b}
-.mechanic-card-body .easy-box-title{margin:0;font-size:.92rem}
-.mechanic-card-body p{margin:0;font-size:.84rem;line-height:1.62;color:var(--text-sub);word-break:keep-all}
+.mechanic-card-header .easy-box-title{margin:0;font-size:.94rem}
+.mechanic-card-split{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;gap:14px}
+.mechanic-diagram{width:100%;min-height:106px;background:radial-gradient(var(--line) 1px,transparent 1px) 0 0/12px 12px,var(--panel-soft);border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;padding:8px}
+.mechanic-diagram svg{width:100%;height:auto;display:block}
+.mechanic-card-body{padding:0;min-width:0}
+.mechanic-clean-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.mechanic-clean-list li{font-size:.82rem;line-height:1.45;color:var(--text-sub);margin:0;padding:0;word-break:keep-all}
 .steam-showcase-card{border:1px solid var(--line-strong);border-top:3px solid var(--blue);border-radius:var(--radius-md);background:var(--panel);padding:22px;margin:0 0 26px;scroll-margin-top:90px}
 .steam-header-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-bottom:16px;margin-bottom:18px;border-bottom:1px solid var(--line)}
 .steam-title-group{display:flex;align-items:center;gap:14px;min-width:0}
@@ -126,5 +129,5 @@
 .quant-diagram-card .quant-outline-list{margin-top:10px}
 .detail-nav-btn{transition:background-color .18s cubic-bezier(.23,1,.32,1),border-color .18s cubic-bezier(.23,1,.32,1),transform .15s cubic-bezier(.23,1,.32,1)}
 .detail-nav-btn:active,.steam-thumb:active,.steam-arrow:active{transform:scale(.97)}
-@media(max-width:780px){.quant-diagram-grid,.mechanic-visual-card{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:780px){.quant-diagram-grid,.mechanic-card-split{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.coursework-grid{grid-template-columns:minmax(0,1fr)}.game-experience-link{margin:12px 0}.editorial-body{font-size:.86rem}}
