@@ -151,10 +151,12 @@ export default function HomePage() {
             onClick={() => scrollToSection('skills')}
             aria-label="아래로 스크롤하여 핵심 역량과 프로젝트 보기"
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="m6 9 6 6 6-6" />
+            <svg width="24" height="40" viewBox="0 0 26 44" fill="none" aria-hidden="true">
+              <rect x="3" y="2" width="20" height="30" rx="10" stroke="currentColor" strokeWidth="2" />
+              <rect className="hero-scroll-wheel" x="11.75" y="7" width="2.5" height="5.5" rx="1.25" fill="currentColor" />
+              <path d="M8.5 36.5L13 41L17.5 36.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            <span>아래로 내려 핵심 역량과 구현 기록 확인</span>
+            <span translate="no">Scroll</span>
           </button>
         </div>
       </section>
