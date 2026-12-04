@@ -14,7 +14,7 @@
     {id:'life',label:'생활 역량',icon:'wheel'}
   ];
   const groups = [
-    {id:'capstone',name:'Bid & Defence',category:'project',note:'팀장 · 클라이언트·서버 개발',context:'3월 구상 → 8월 개발 착수',link:'projects/project-04-capstone.html',linkLabel:'프로젝트 보기',image:'assets/career/capstone-prototype.png',imageAlt:'Bid & Defence 웹 프로토타입 화면',imageCaption:'웹 프로토타입과 기획 문서를 통해 팀원을 모집하고 개발에 착수한 증빙 화면'},
+    {id:'capstone',name:'Bid & Defence',category:'project',note:'팀장 · 클라이언트·서버 개발',context:'6월 구상 → 8월 팀 선정·개발 착수 → 10월 우수작품 선정 → 12월 완성',link:'projects/project-04-capstone.html',linkLabel:'프로젝트 보기',image:'assets/career/capstone-prototype.png',imageAlt:'Bid & Defence 웹 프로토타입 화면',imageCaption:'웹 프로토타입과 기획 문서를 통해 팀원을 모집하고 개발에 착수한 증빙 화면'},
     {id:'nexon',name:'넥토리얼 전형',category:'career',note:'지원서 제출 · AI 면접 · 전형 종료(불합격)',images:[
       {src:'assets/career/nexon-apply.png',alt:'넥토리얼 게임 프로그래머 지원 관리 화면',caption:'1. 마이페이지 지원 내역 (2026.09.04 작성)'},
       {src:'assets/career/nexon-ai-interview.jpg',alt:'넥토리얼 AI 면접 응시 안내 메일',caption:'2. AI 면접 응시 안내 (2026.09.12)'},
