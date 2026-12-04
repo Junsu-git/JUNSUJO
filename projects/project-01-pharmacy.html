@@ -20,11 +20,11 @@
       </div>
       <div class="steam-caption-bar"><span class="steam-caption-text">이미지 및 영상 추가 예정</span><span class="steam-counter">0 / 0</span></div></div>
     <div class="steam-meta-panel">
-      <div class="steam-meta-block"><span class="steam-meta-label">프로젝트 목표</span><p class="steam-meta-text">증상별 약 처방·1인칭 3D 약국 운영</p></div>
-      <div class="steam-meta-block"><span class="steam-meta-label">기간</span><p class="steam-meta-text">2026.03 ~ 2026.06 (3학년 1학기)</p></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">프로젝트 목표</span><p class="steam-meta-text">증상별 약 처방·1인칭 약국 운영 씬 끊김 없는 완성</p></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">기간</span><p class="steam-meta-text">2026.03 ~ 2026.06 (포트폴리오 정리 03 ~ 07)</p></div>
       <div class="steam-meta-block"><span class="steam-meta-label">장르</span><div class="steam-genre-chips"><span class="steam-genre-chip">#1인칭 3D</span><span class="steam-genre-chip">#약국 경영</span><span class="steam-genre-chip">#시뮬레이션</span></div></div>
-      <div class="steam-meta-block"><span class="steam-meta-label">역할</span><p class="steam-meta-text">4인 팀장 · 리드 (매니저·CSV·조작)</p></div>
-      <div class="steam-meta-block"><span class="steam-meta-label">핵심 결론</span><p class="steam-meta-text">4계층 분리 · 89.4MB 빌드 · NUnit 검증</p></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">역할</span><p class="steam-meta-text">4인 팀장 · 리드 (4계층 매니저·비동기·CSV·조작)</p></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">핵심 결론</span><p class="steam-meta-text">4계층 분리 · 89.4MB 빌드 · NUnit 테스트 완주</p></div>
     </div>
   </div>
 </section>
@@ -33,36 +33,37 @@
   <div class="detail-section-header"><h2>내가 만든 핵심 기능</h2><span class="detail-section-badge">02 · ARCHITECTURE &amp; C#</span></div>
   <div class="quant-diagram-grid">
     <article class="quant-diagram-card">
-      <h3>1) 4계층 매니저 · 데이터 분리</h3>
+      <div class="easy-box-head"><h3>1) 4계층 매니저 · CSV/Addressables</h3><span class="mechanic-stat-pill">4 LAYER · CSV 18명</span></div>
       <svg viewBox="0 0 360 150" role="img" aria-label="4계층 매니저 구조">
         <rect x="12" y="14" width="76" height="52" rx="8" fill="var(--blue-subtle)" stroke="var(--blue-text)"/>
         <text x="50" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="var(--blue-text)">Core</text>
-        <text x="50" y="52" text-anchor="middle" font-size="9" fill="var(--text-sub)">Init·CSV</text>
+        <text x="50" y="52" text-anchor="middle" font-size="9" fill="var(--text-sub)">Init·Game·CSV</text>
         <path d="M92 40h12" stroke="var(--line-strong)" stroke-width="1.8"/>
-        <rect x="108" y="14" width="76" height="52" rx="8" fill="var(--panel-strong)" stroke="var(--line-strong)"/>
+        <rect x="108" y="14" width="76" height="52" rx="8" fill="var(--panel)" stroke="var(--line-strong)"/>
         <text x="146" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">View</text>
         <text x="146" y="52" text-anchor="middle" font-size="9" fill="var(--text-sub)">Time·Cam·UI</text>
         <path d="M188 40h12" stroke="var(--line-strong)" stroke-width="1.8"/>
-        <rect x="204" y="14" width="70" height="52" rx="8" fill="var(--panel-strong)" stroke="var(--line-strong)"/>
+        <rect x="204" y="14" width="70" height="52" rx="8" fill="var(--panel)" stroke="var(--line-strong)"/>
         <text x="239" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">Rule</text>
         <text x="239" y="52" text-anchor="middle" font-size="9" fill="var(--text-sub)">Stage·Queue</text>
         <path d="M278 40h10" stroke="var(--line-strong)" stroke-width="1.8"/>
         <rect x="292" y="14" width="56" height="52" rx="8" fill="var(--green-subtle)" stroke="var(--green-text)"/>
         <text x="320" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="var(--green-text)">Actor</text>
         <text x="320" y="52" text-anchor="middle" font-size="9" fill="var(--text-sub)">NPC·Player</text>
-        <rect x="12" y="84" width="336" height="50" rx="8" fill="var(--panel-soft)" stroke="var(--line)"/>
-        <text x="26" y="106" font-size="10" font-weight="700" fill="var(--blue-text)">CSV 18명 외모·대사·약 → NPCFactory + Addressables 자동 조립</text>
-        <text x="26" y="123" font-size="9.5" fill="var(--muted)">코드 수정 없이 표 편집만으로 신규 손님·대사 확장</text>
+        <rect x="12" y="84" width="336" height="50" rx="8" fill="var(--panel)" stroke="var(--line)"/>
+        <text x="26" y="106" font-size="10" font-weight="700" fill="var(--blue-text)">CSV 18명 외모·대사·약 → NPCFactory + Addressables 조립</text>
+        <text x="26" y="123" font-size="9.5" fill="var(--muted)">GameManager · CSVDataManager · UI 경계 event 분리</text>
       </svg>
-      <ul class="quant-outline-list">
-        <li>4계층 매니저 분리로 협업 충돌 방지</li>
-        <li>CSV 18명 데이터 기반 NPCFactory 자동 조립</li>
+      <ul class="mechanic-clean-list">
+        <li>핵심→화면→규칙→캐릭터 4계층 의존성 분리</li>
+        <li>손님 18명 외모·대사·약 데이터 CSV 외부화</li>
+        <li>실행 시 NPCFactory가 Addressables로 자동 조립</li>
       </ul>
     </article>
     <article class="quant-diagram-card">
-      <h3>2) 24h 영업 루프 · 3종 조작</h3>
+      <div class="easy-box-head"><h3>2) 24h 영업 루프 · 3종 원형 메뉴</h3><span class="mechanic-stat-pill is-gold">08:00~22:00</span></div>
       <svg viewBox="0 0 360 150" role="img" aria-label="24시간 루프 및 3종 원형 메뉴">
-        <rect x="12" y="16" width="76" height="44" rx="6" fill="var(--panel-strong)" stroke="var(--line-strong)"/>
+        <rect x="12" y="16" width="76" height="44" rx="6" fill="var(--panel)" stroke="var(--line-strong)"/>
         <text x="50" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">08:00 준비</text>
         <text x="50" y="50" text-anchor="middle" font-size="9" fill="var(--muted)">UniTask 대기</text>
         <path d="M90 38h10" stroke="var(--blue-text)" stroke-width="1.6"/>
@@ -74,22 +75,23 @@
         <text x="230" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="var(--gold-text)">19:00 마감</text>
         <text x="230" y="50" text-anchor="middle" font-size="9" fill="var(--text-sub)">초과근무 벌금</text>
         <path d="M270 38h10" stroke="var(--blue-text)" stroke-width="1.6"/>
-        <rect x="282" y="16" width="66" height="44" rx="6" fill="var(--panel-strong)" stroke="var(--line-strong)"/>
+        <rect x="282" y="16" width="66" height="44" rx="6" fill="var(--panel)" stroke="var(--line-strong)"/>
         <text x="315" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">22:00 취침</text>
-        <text x="315" y="50" text-anchor="middle" font-size="9" fill="var(--muted)">일일 정산</text>
-        <rect x="12" y="80" width="104" height="52" rx="8" fill="var(--panel-soft)" stroke="var(--line)"/>
+        <text x="315" y="50" text-anchor="middle" font-size="9" fill="var(--muted)">강제 정산</text>
+        <rect x="12" y="80" width="104" height="52" rx="8" fill="var(--panel)" stroke="var(--line)"/>
         <text x="64" y="103" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">모드 1 · 처방</text>
         <text x="64" y="120" text-anchor="middle" font-size="9" fill="var(--muted)">약 집기·전달</text>
-        <rect x="128" y="80" width="104" height="52" rx="8" fill="var(--panel-soft)" stroke="var(--line)"/>
+        <rect x="128" y="80" width="104" height="52" rx="8" fill="var(--panel)" stroke="var(--line)"/>
         <text x="180" y="103" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">모드 2 · 끌기</text>
         <text x="180" y="120" text-anchor="middle" font-size="9" fill="var(--muted)">래그돌 드래그</text>
-        <rect x="244" y="80" width="104" height="52" rx="8" fill="var(--panel-soft)" stroke="var(--line)"/>
+        <rect x="244" y="80" width="104" height="52" rx="8" fill="var(--panel)" stroke="var(--line)"/>
         <text x="296" y="103" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">모드 3 · 배치</text>
-        <text x="296" y="120" text-anchor="middle" font-size="9" fill="var(--muted)">가구·물건 설치</text>
+        <text x="296" y="120" text-anchor="middle" font-size="9" fill="var(--muted)">PC 구매물 설치</text>
       </svg>
-      <ul class="quant-outline-list">
-        <li>08~22시 영업 루프·오약 시 쓰러짐 판정</li>
-        <li>원형 메뉴로 처방·래그돌·배치 모드 전환</li>
+      <ul class="mechanic-clean-list">
+        <li>08시 준비→19시 마감→22시 강제 취침 시간 루프</li>
+        <li>마감 이후 초과근무 벌금 · 오약 처방 시 쓰러짐</li>
+        <li>원형 메뉴로 처방·래그돌 끌기·배치 모드 전환</li>
       </ul>
     </article>
   </div>
@@ -99,17 +101,20 @@
   <div class="detail-section-header"><h2>문제 해결 이야기</h2><span class="detail-section-badge">03 · TROUBLESHOOTING</span></div>
   <div class="easy-box-grid">
     <div class="easy-box">
-      <span class="easy-box-title">사례 1. 카메라 연출 중 조작 선행 버그</span>
-      <ul class="quant-outline-list">
-        <li><strong>원인</strong>: 카메라 하강 중 입력이 먼저 활성화</li>
-        <li><strong>해결</strong>: <code>UniTask</code>로 <code>IsBlending == false</code> 확인 후 잠금 해제</li>
+      <div class="easy-box-head"><span class="easy-box-title">사례 1. 카메라 연출 중 조작 선행 버그</span><span class="mechanic-stat-pill">UniTask</span></div>
+      <ul class="mechanic-clean-list">
+        <li><strong>원인</strong>: 하늘 하강 연출 완료 전 입력 선활성화</li>
+        <li><strong>증상</strong>: 새 게임 직후 시점·이동 방향 틀어짐</li>
+        <li><strong>해결</strong>: <code>UniTask</code>로 카메라→시간→블렌딩 완료 대기</li>
+        <li><strong>결과</strong>: <code>IsBlending == false</code> 확인 후 조작 해제</li>
       </ul>
     </div>
     <div class="easy-box">
-      <span class="easy-box-title">사례 2. ScriptableObject 과다 관리 문제</span>
-      <ul class="quant-outline-list">
-        <li><strong>원인</strong>: 손님별 개별 에셋 증가로 수정 지연</li>
-        <li><strong>해결</strong>: 외모·대사·약 데이터를 CSV 표로 분리</li>
+      <div class="easy-box-head"><span class="easy-box-title">사례 2. ScriptableObject 과다 관리 문제</span><span class="mechanic-stat-pill">CSV 분리</span></div>
+      <ul class="mechanic-clean-list">
+        <li><strong>원인</strong>: 손님별 개별 SO 에셋 증가로 수정 지연</li>
+        <li><strong>해결</strong>: 외모 목록과 대사·약 데이터를 CSV로 분리</li>
+        <li><strong>효과</strong>: 코드 수정 없이 표 편집만으로 손님 추가</li>
       </ul>
     </div>
   </div>
@@ -117,11 +122,11 @@
 
 <section class="detail-section-card editorial-body" id="result">
   <div class="detail-section-header"><h2>결과물 링크 &amp; 회고</h2><span class="detail-section-badge">04 · RESULT &amp; TAKEAWAY</span></div>
-  <ul class="quant-outline-list">
-    <li><strong>GitHub</strong>: <a href="https://github.com/Junsu-git/Project-Pharmacy" target="_blank" rel="noopener noreferrer">GitHub 소스 보기</a></li>
+  <ul class="mechanic-clean-list">
+    <li><strong>GitHub 소스 코드</strong>: <a href="https://github.com/Junsu-git/Project-Pharmacy" target="_blank" rel="noopener noreferrer">GitHub 소스 보기</a></li>
     <li><strong>실행 빌드 (89.4MB)</strong>: <a href="https://drive.google.com/file/d/1kuDcDduEBa85IN3cG91Uc1QHemjBYJhd/view?usp=drive_link" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li>
-    <li><strong>빌드 폴더</strong>: <a href="https://drive.google.com/drive/folders/1wyxmydYnx2T59TREeqxVTZcFlzfxh760?usp=drive_link" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li>
-    <li><strong>회고</strong>: 초기 영역 분리와 데이터 테이블화가 협업 효율 결정</li>
+    <li><strong>Google Drive 빌드 폴더</strong>: <a href="https://drive.google.com/drive/folders/1wyxmydYnx2T59TREeqxVTZcFlzfxh760?usp=drive_link" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li>
+    <li><strong>회고</strong>: 초기 영역 분리와 데이터 표 분리가 협업 성패 결정</li>
   </ul>
 </section><footer class="detail-footer-nav"><a class="detail-nav-btn" href="../index.html#projects">프로젝트 목록</a></footer></main></div><div class="floating-theme-fab" id="floatingThemeFab" aria-label="테마 설정">
     <div class="theme-fab-spheres" aria-hidden="true" id="theme-options" inert="">

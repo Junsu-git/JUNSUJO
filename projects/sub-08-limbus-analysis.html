@@ -33,17 +33,34 @@
   <div class="detail-section-header"><h2>분석 방법과 데이터</h2><span class="detail-section-badge">02 · DATA &amp; METHOD</span></div>
   <div class="quant-diagram-grid">
     <article class="quant-diagram-card">
-      <h3>전체 시간 = 순수 전투 + 비전투 구간</h3>
+      <div class="easy-box-head"><h3>1) 순수 전투 vs 비전투 시간 분리</h3><span class="mechanic-stat-pill">TIME SPLIT</span></div>
       <svg viewBox="0 0 360 120" role="img" aria-label="순수 전투 시간과 이동 로딩 비전투 시간 분리">
-        <rect x="14" y="24" width="190" height="32" rx="6" fill="var(--blue-subtle)" stroke="var(--blue-text)"/>
-        <text x="109" y="44" text-anchor="middle" font-size="10" font-weight="700" fill="var(--blue-text)">순수 전투 시간</text>
-        <rect x="208" y="24" width="138" height="32" rx="6" fill="var(--gold-subtle)" stroke="var(--gold-text)"/>
-        <text x="277" y="44" text-anchor="middle" font-size="10" font-weight="700" fill="var(--gold-text)">이동·선택지·연출</text>
-        <text x="180" y="84" text-anchor="middle" font-size="9.5" fill="var(--text-sub)">8종 키워드 덱 가설 vs 실측 시간 나란히 대조</text>
+        <rect x="14" y="24" width="190" height="44" rx="6" fill="var(--blue-subtle)" stroke="var(--blue-text)"/>
+        <text x="109" y="50" text-anchor="middle" font-size="10" font-weight="700" fill="var(--blue-text)">순수 전투 시간</text>
+        <rect x="208" y="24" width="138" height="44" rx="6" fill="var(--gold-subtle)" stroke="var(--gold-text)"/>
+        <text x="277" y="50" text-anchor="middle" font-size="10" font-weight="700" fill="var(--gold-text)">이동·선택지·연출</text>
+        <text x="180" y="96" text-anchor="middle" font-size="9.5" fill="var(--muted)">선택지·로딩 편차 제거를 위해 스톱워치 분리 측정</text>
       </svg>
-      <ul class="quant-outline-list">
-        <li>순수 전투와 이동·로딩 시간 분리 측정</li>
-        <li>8종 키워드 덱 사전 가설과 실측 대조</li>
+      <ul class="mechanic-clean-list">
+        <li>총 클리어 시간에서 순수 전투·비전투 구간 분리</li>
+        <li>이동·선택지·로딩 변수를 떼어낸 순수 덱 속도 측정</li>
+      </ul>
+    </article>
+    <article class="quant-diagram-card">
+      <div class="easy-box-head"><h3>2) 8종 키워드 덱 가설 vs 실측 대조</h3><span class="mechanic-stat-pill is-gold">8 DECKS</span></div>
+      <svg viewBox="0 0 360 120" role="img" aria-label="8종 키워드 덱 사전 가설과 실측 결과 비교">
+        <rect x="14" y="22" width="144" height="52" rx="8" fill="var(--panel)" stroke="var(--line-strong)"/>
+        <text x="86" y="44" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">사전 가설 (예상)</text>
+        <text x="86" y="60" text-anchor="middle" font-size="9" fill="var(--muted)">최속 덱 순위 예측</text>
+        <path d="M164 48h28" stroke="var(--blue-text)" stroke-width="1.8"/>
+        <rect x="196" y="22" width="150" height="52" rx="8" fill="var(--blue-subtle)" stroke="var(--blue-text)"/>
+        <text x="271" y="44" text-anchor="middle" font-size="10" font-weight="700" fill="var(--blue-text)">8종 덱 실측 기록</text>
+        <text x="271" y="60" text-anchor="middle" font-size="9" fill="var(--text-sub)">전체 vs 전투 나란히 비교</text>
+        <text x="180" y="96" text-anchor="middle" font-size="9.5" fill="var(--muted)">사전 예측과 실측 데이터 편차 원인 분석</text>
+      </svg>
+      <ul class="mechanic-clean-list">
+        <li>사전 수립 가설과 8종 키워드 덱 실측 나란히 대조</li>
+        <li>전투·비전투 비율 차이에 따른 체감 왜곡 규명</li>
       </ul>
     </article>
   </div>
@@ -51,15 +68,16 @@
 <section class="detail-section-card editorial-body" id="troubleshooting">
   <div class="detail-section-header"><h2>핵심 발견 및 제안</h2><span class="detail-section-badge">03 · INSIGHT</span></div>
   <div class="easy-box-grid">
-    <div class="easy-box"><span class="easy-box-title">전투 속도 ≠ 전체 클리어 속도</span><ul class="quant-outline-list"><li><strong>발견</strong>: 긴 연출·선택지 변수가 전체 시간 좌우</li><li><strong>교훈</strong>: 전투 외 비전투 구간 병목 동시 분석</li></ul></div>
+    <div class="easy-box"><div class="easy-box-head"><span class="easy-box-title">전투 속도 ≠ 전체 클리어 속도</span><span class="mechanic-stat-pill">핵심 발견</span></div><ul class="mechanic-clean-list"><li><strong>발견</strong>: 연출 길이·선택지·운 변수가 전체 시간 좌우</li><li><strong>원인</strong>: 전투 외 구간의 누적 지연 비중이 큼</li></ul></div>
+    <div class="easy-box"><div class="easy-box-head"><span class="easy-box-title">측정 시야 확장</span><span class="mechanic-stat-pill">분석 교훈</span></div><ul class="mechanic-clean-list"><li><strong>교훈</strong>: 던전 효율 개선은 비전투 구간 동시 최적화 필요</li><li><strong>습관</strong>: 1학년 때부터 스톱워치 분해 측정 루틴 확립</li></ul></div>
   </div>
 </section>
 <section class="detail-section-card editorial-body" id="result">
   <div class="detail-section-header"><h2>결과물 링크 &amp; 회고</h2><span class="detail-section-badge">04 · RESULT &amp; TAKEAWAY</span></div>
-  <ul class="quant-outline-list">
-    <li><strong>전체 폴더</strong>: <a href="https://drive.google.com/drive/folders/1fJn1VjWk1H7s7iqmohmELIGY9iguxvQB?usp=drive_link" target="_blank" rel="noopener noreferrer">Google Drive 보기</a></li>
-    <li><strong>보고서 1·2·3</strong>: <a href="https://drive.google.com/file/d/1z8oY_9BaSenRNOSZL7IsM8ag__Qrry44/view?usp=drive_link" target="_blank" rel="noopener noreferrer">파일 1</a> · <a href="https://drive.google.com/file/d/16buezz_NSJ-Xd4ahOqlMzXbtRiLtznzy/view?usp=drive_link" target="_blank" rel="noopener noreferrer">파일 2</a> · <a href="https://drive.google.com/file/d/1mlPQ3nrXhCTa4ukE5LSuT2OzS0m8yMiZ/view?usp=drive_link" target="_blank" rel="noopener noreferrer">파일 3</a></li>
-    <li><strong>회고</strong>: 체감 대신 스톱워치 분해 측정 습관화</li>
+  <ul class="mechanic-clean-list">
+    <li><strong>Google Drive 전체 폴더</strong>: <a href="https://drive.google.com/drive/folders/1fJn1VjWk1H7s7iqmohmELIGY9iguxvQB?usp=drive_link" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li>
+    <li><strong>보고서 1·2·3</strong>: <a href="https://drive.google.com/file/d/1z8oY_9BaSenRNOSZL7IsM8ag__Qrry44/view?usp=drive_link" target="_blank" rel="noopener noreferrer">파일1</a>·<a href="https://drive.google.com/file/d/16buezz_NSJ-Xd4ahOqlMzXbtRiLtznzy/view?usp=drive_link" target="_blank" rel="noopener noreferrer">파일2</a>·<a href="https://drive.google.com/file/d/1mlPQ3nrXhCTa4ukE5LSuT2OzS0m8yMiZ/view?usp=drive_link" target="_blank" rel="noopener noreferrer">파일3</a></li>
+    <li><strong>회고</strong>: 체감 대신 스톱워치 분해 측정으로 근거 제시</li>
   </ul>
 </section><footer class="detail-footer-nav"><a class="detail-nav-btn" href="../index.html#projects">프로젝트 목록</a></footer></main></div><div class="floating-theme-fab" id="floatingThemeFab" aria-label="테마 설정">
     <div class="theme-fab-spheres" aria-hidden="true" id="theme-options" inert="">

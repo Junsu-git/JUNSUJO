@@ -107,7 +107,7 @@
 .sub-card-index {font:700 .7rem/1 var(--font-mono);color:var(--home-blue);background:var(--panel);border:1px solid var(--home-blue-border);border-radius:4px;padding:2px 6px;flex-shrink:0}
 .sub-card-media {position:relative;width:100%;height:136px;background:var(--bg-deep);display:grid;place-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
 .sub-card-media img {width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
-.sub-card-stage {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;width:100%;height:100%;background:linear-gradient(135deg,var(--panel-strong) 0%,var(--panel) 100%)}
+.sub-card-stage {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;width:100%;height:100%;background:radial-gradient(var(--line) 1px,transparent 1px) 0 0/12px 12px,var(--panel-soft)}
 .sub-card-stage-icon {display:grid;place-items:center;width:38px;height:38px;border-radius:8px;background:var(--home-blue-soft);color:var(--home-blue);border:1px solid var(--home-blue-border)}
 .sub-card-stage-icon svg {width:20px;height:20px}
 .sub-card-stage-label {font:500 .68rem/1.3 var(--font-mono);color:var(--text-sub);letter-spacing:.01em}
@@ -140,7 +140,7 @@
 .gallery-slide:not([hidden]) img {animation:gallerySlideIn .24s cubic-bezier(.22,1,.36,1)}
 .gallery-slide img {width:100%;height:100%;object-fit:contain}
 .gallery-slide figcaption {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.gallery-empty {position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);padding:36px 10px 16px;text-align:center}
+.gallery-empty {position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);padding:36px 10px 16px;text-align:center;background:radial-gradient(var(--line) 1px,transparent 1px) 0 0/12px 12px,var(--panel-soft)}
 .gallery-empty svg {width:26px;height:26px;color:var(--text-sub)}
 .gallery-empty p {font-size:.7rem;line-height:1.6}
 .gallery-project-index {position:absolute;top:8px;left:8px;padding:2px 6px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--home-blue);font:500 .6rem/1.6 var(--font-mono)}
