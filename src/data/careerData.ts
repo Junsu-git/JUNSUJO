@@ -44,12 +44,12 @@ export interface CareerEvent {
 }
 
 export const CAREER_CATEGORIES: { id: CareerCategoryId; label: string; color: string }[] = [
-  { id: 'project', label: '프로젝트', color: '#1d4ed8' },
-  { id: 'competition', label: '경진·수상', color: '#b45309' },
-  { id: 'education', label: '진로·교육', color: '#047857' },
-  { id: 'career', label: '지원·박람회', color: '#4338ca' },
-  { id: 'exploration', label: '직무 탐색', color: '#0f766e' },
-  { id: 'life', label: '생활 역량', color: '#64748b' }
+  { id: 'project', label: '프로젝트', color: '#9fc7b8' },
+  { id: 'competition', label: '경진·수상', color: '#d8a556' },
+  { id: 'education', label: '진로·교육', color: '#79b897' },
+  { id: 'career', label: '지원·박람회', color: '#6ba8c9' },
+  { id: 'exploration', label: '직무 탐색', color: '#58b3a6' },
+  { id: 'life', label: '생활 역량', color: '#9ca39b' }
 ];
 
 function normalizePath(src: string): string {
