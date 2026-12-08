@@ -1,0 +1,740 @@
+{
+  "date": "2026-12-09",
+  "pageChecks": 120,
+  "viewports": [
+    1440,
+    768,
+    390,
+    320
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "checks": [
+    {
+      "file": "index.html",
+      "width": 1440,
+      "theme": "light",
+      "images": 24
+    },
+    {
+      "file": "projects/project-01-pharmacy.html",
+      "width": 1440,
+      "theme": "light",
+      "images": 0
+    },
+    {
+      "file": "projects/project-02-nuri.html",
+      "width": 1440,
+      "theme": "light",
+      "images": 7
+    },
+    {
+      "file": "projects/project-03-warrior.html",
+      "width": 1440,
+      "theme": "light",
+      "images": 8
+    },
+    {
+      "file": "projects/project-04-capstone.html",
+      "width": 1440,
+      "theme": "light",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-01-pawn.html",
+      "width": 1440,
+      "theme": "light",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-02-otter.html",
+      "width": 1440,
+      "theme": "light",
+      "images": 0
+    },
+    {
+      "file": "projects/sub-03-damda.html",
+      "width": 1440,
+      "theme": "light",
+      "images": 6
+    },
+    {
+      "file": "projects/sub-04-limbus-ui.html",
+      "width": 1440,
+      "theme": "light",
+      "images": 0
+    },
+    {
+      "file": "projects/sub-05-chuseok.html",
+      "width": 1440,
+      "theme": "light",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-06-winter.html",
+      "width": 1440,
+      "theme": "light",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-07-maple.html",
+      "width": 1440,
+      "theme": "light",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-08-limbus-analysis.html",
+      "width": 1440,
+      "theme": "light",
+      "images": 6
+    },
+    {
+      "file": "projects/sub-09-wow.html",
+      "width": 1440,
+      "theme": "light",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-10-emoticons.html",
+      "width": 1440,
+      "theme": "light",
+      "images": 6
+    },
+    {
+      "file": "index.html",
+      "width": 1440,
+      "theme": "dark",
+      "images": 24
+    },
+    {
+      "file": "projects/project-01-pharmacy.html",
+      "width": 1440,
+      "theme": "dark",
+      "images": 0
+    },
+    {
+      "file": "projects/project-02-nuri.html",
+      "width": 1440,
+      "theme": "dark",
+      "images": 7
+    },
+    {
+      "file": "projects/project-03-warrior.html",
+      "width": 1440,
+      "theme": "dark",
+      "images": 8
+    },
+    {
+      "file": "projects/project-04-capstone.html",
+      "width": 1440,
+      "theme": "dark",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-01-pawn.html",
+      "width": 1440,
+      "theme": "dark",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-02-otter.html",
+      "width": 1440,
+      "theme": "dark",
+      "images": 0
+    },
+    {
+      "file": "projects/sub-03-damda.html",
+      "width": 1440,
+      "theme": "dark",
+      "images": 6
+    },
+    {
+      "file": "projects/sub-04-limbus-ui.html",
+      "width": 1440,
+      "theme": "dark",
+      "images": 0
+    },
+    {
+      "file": "projects/sub-05-chuseok.html",
+      "width": 1440,
+      "theme": "dark",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-06-winter.html",
+      "width": 1440,
+      "theme": "dark",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-07-maple.html",
+      "width": 1440,
+      "theme": "dark",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-08-limbus-analysis.html",
+      "width": 1440,
+      "theme": "dark",
+      "images": 6
+    },
+    {
+      "file": "projects/sub-09-wow.html",
+      "width": 1440,
+      "theme": "dark",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-10-emoticons.html",
+      "width": 1440,
+      "theme": "dark",
+      "images": 6
+    },
+    {
+      "file": "index.html",
+      "width": 768,
+      "theme": "light",
+      "images": 24
+    },
+    {
+      "file": "projects/project-01-pharmacy.html",
+      "width": 768,
+      "theme": "light",
+      "images": 0
+    },
+    {
+      "file": "projects/project-02-nuri.html",
+      "width": 768,
+      "theme": "light",
+      "images": 7
+    },
+    {
+      "file": "projects/project-03-warrior.html",
+      "width": 768,
+      "theme": "light",
+      "images": 8
+    },
+    {
+      "file": "projects/project-04-capstone.html",
+      "width": 768,
+      "theme": "light",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-01-pawn.html",
+      "width": 768,
+      "theme": "light",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-02-otter.html",
+      "width": 768,
+      "theme": "light",
+      "images": 0
+    },
+    {
+      "file": "projects/sub-03-damda.html",
+      "width": 768,
+      "theme": "light",
+      "images": 6
+    },
+    {
+      "file": "projects/sub-04-limbus-ui.html",
+      "width": 768,
+      "theme": "light",
+      "images": 0
+    },
+    {
+      "file": "projects/sub-05-chuseok.html",
+      "width": 768,
+      "theme": "light",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-06-winter.html",
+      "width": 768,
+      "theme": "light",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-07-maple.html",
+      "width": 768,
+      "theme": "light",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-08-limbus-analysis.html",
+      "width": 768,
+      "theme": "light",
+      "images": 6
+    },
+    {
+      "file": "projects/sub-09-wow.html",
+      "width": 768,
+      "theme": "light",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-10-emoticons.html",
+      "width": 768,
+      "theme": "light",
+      "images": 6
+    },
+    {
+      "file": "index.html",
+      "width": 768,
+      "theme": "dark",
+      "images": 24
+    },
+    {
+      "file": "projects/project-01-pharmacy.html",
+      "width": 768,
+      "theme": "dark",
+      "images": 0
+    },
+    {
+      "file": "projects/project-02-nuri.html",
+      "width": 768,
+      "theme": "dark",
+      "images": 7
+    },
+    {
+      "file": "projects/project-03-warrior.html",
+      "width": 768,
+      "theme": "dark",
+      "images": 8
+    },
+    {
+      "file": "projects/project-04-capstone.html",
+      "width": 768,
+      "theme": "dark",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-01-pawn.html",
+      "width": 768,
+      "theme": "dark",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-02-otter.html",
+      "width": 768,
+      "theme": "dark",
+      "images": 0
+    },
+    {
+      "file": "projects/sub-03-damda.html",
+      "width": 768,
+      "theme": "dark",
+      "images": 6
+    },
+    {
+      "file": "projects/sub-04-limbus-ui.html",
+      "width": 768,
+      "theme": "dark",
+      "images": 0
+    },
+    {
+      "file": "projects/sub-05-chuseok.html",
+      "width": 768,
+      "theme": "dark",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-06-winter.html",
+      "width": 768,
+      "theme": "dark",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-07-maple.html",
+      "width": 768,
+      "theme": "dark",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-08-limbus-analysis.html",
+      "width": 768,
+      "theme": "dark",
+      "images": 6
+    },
+    {
+      "file": "projects/sub-09-wow.html",
+      "width": 768,
+      "theme": "dark",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-10-emoticons.html",
+      "width": 768,
+      "theme": "dark",
+      "images": 6
+    },
+    {
+      "file": "index.html",
+      "width": 390,
+      "theme": "light",
+      "images": 24
+    },
+    {
+      "file": "projects/project-01-pharmacy.html",
+      "width": 390,
+      "theme": "light",
+      "images": 0
+    },
+    {
+      "file": "projects/project-02-nuri.html",
+      "width": 390,
+      "theme": "light",
+      "images": 7
+    },
+    {
+      "file": "projects/project-03-warrior.html",
+      "width": 390,
+      "theme": "light",
+      "images": 8
+    },
+    {
+      "file": "projects/project-04-capstone.html",
+      "width": 390,
+      "theme": "light",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-01-pawn.html",
+      "width": 390,
+      "theme": "light",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-02-otter.html",
+      "width": 390,
+      "theme": "light",
+      "images": 0
+    },
+    {
+      "file": "projects/sub-03-damda.html",
+      "width": 390,
+      "theme": "light",
+      "images": 6
+    },
+    {
+      "file": "projects/sub-04-limbus-ui.html",
+      "width": 390,
+      "theme": "light",
+      "images": 0
+    },
+    {
+      "file": "projects/sub-05-chuseok.html",
+      "width": 390,
+      "theme": "light",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-06-winter.html",
+      "width": 390,
+      "theme": "light",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-07-maple.html",
+      "width": 390,
+      "theme": "light",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-08-limbus-analysis.html",
+      "width": 390,
+      "theme": "light",
+      "images": 6
+    },
+    {
+      "file": "projects/sub-09-wow.html",
+      "width": 390,
+      "theme": "light",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-10-emoticons.html",
+      "width": 390,
+      "theme": "light",
+      "images": 6
+    },
+    {
+      "file": "index.html",
+      "width": 390,
+      "theme": "dark",
+      "images": 24
+    },
+    {
+      "file": "projects/project-01-pharmacy.html",
+      "width": 390,
+      "theme": "dark",
+      "images": 0
+    },
+    {
+      "file": "projects/project-02-nuri.html",
+      "width": 390,
+      "theme": "dark",
+      "images": 7
+    },
+    {
+      "file": "projects/project-03-warrior.html",
+      "width": 390,
+      "theme": "dark",
+      "images": 8
+    },
+    {
+      "file": "projects/project-04-capstone.html",
+      "width": 390,
+      "theme": "dark",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-01-pawn.html",
+      "width": 390,
+      "theme": "dark",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-02-otter.html",
+      "width": 390,
+      "theme": "dark",
+      "images": 0
+    },
+    {
+      "file": "projects/sub-03-damda.html",
+      "width": 390,
+      "theme": "dark",
+      "images": 6
+    },
+    {
+      "file": "projects/sub-04-limbus-ui.html",
+      "width": 390,
+      "theme": "dark",
+      "images": 0
+    },
+    {
+      "file": "projects/sub-05-chuseok.html",
+      "width": 390,
+      "theme": "dark",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-06-winter.html",
+      "width": 390,
+      "theme": "dark",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-07-maple.html",
+      "width": 390,
+      "theme": "dark",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-08-limbus-analysis.html",
+      "width": 390,
+      "theme": "dark",
+      "images": 6
+    },
+    {
+      "file": "projects/sub-09-wow.html",
+      "width": 390,
+      "theme": "dark",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-10-emoticons.html",
+      "width": 390,
+      "theme": "dark",
+      "images": 6
+    },
+    {
+      "file": "index.html",
+      "width": 320,
+      "theme": "light",
+      "images": 24
+    },
+    {
+      "file": "projects/project-01-pharmacy.html",
+      "width": 320,
+      "theme": "light",
+      "images": 0
+    },
+    {
+      "file": "projects/project-02-nuri.html",
+      "width": 320,
+      "theme": "light",
+      "images": 7
+    },
+    {
+      "file": "projects/project-03-warrior.html",
+      "width": 320,
+      "theme": "light",
+      "images": 8
+    },
+    {
+      "file": "projects/project-04-capstone.html",
+      "width": 320,
+      "theme": "light",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-01-pawn.html",
+      "width": 320,
+      "theme": "light",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-02-otter.html",
+      "width": 320,
+      "theme": "light",
+      "images": 0
+    },
+    {
+      "file": "projects/sub-03-damda.html",
+      "width": 320,
+      "theme": "light",
+      "images": 6
+    },
+    {
+      "file": "projects/sub-04-limbus-ui.html",
+      "width": 320,
+      "theme": "light",
+      "images": 0
+    },
+    {
+      "file": "projects/sub-05-chuseok.html",
+      "width": 320,
+      "theme": "light",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-06-winter.html",
+      "width": 320,
+      "theme": "light",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-07-maple.html",
+      "width": 320,
+      "theme": "light",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-08-limbus-analysis.html",
+      "width": 320,
+      "theme": "light",
+      "images": 6
+    },
+    {
+      "file": "projects/sub-09-wow.html",
+      "width": 320,
+      "theme": "light",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-10-emoticons.html",
+      "width": 320,
+      "theme": "light",
+      "images": 6
+    },
+    {
+      "file": "index.html",
+      "width": 320,
+      "theme": "dark",
+      "images": 24
+    },
+    {
+      "file": "projects/project-01-pharmacy.html",
+      "width": 320,
+      "theme": "dark",
+      "images": 0
+    },
+    {
+      "file": "projects/project-02-nuri.html",
+      "width": 320,
+      "theme": "dark",
+      "images": 7
+    },
+    {
+      "file": "projects/project-03-warrior.html",
+      "width": 320,
+      "theme": "dark",
+      "images": 8
+    },
+    {
+      "file": "projects/project-04-capstone.html",
+      "width": 320,
+      "theme": "dark",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-01-pawn.html",
+      "width": 320,
+      "theme": "dark",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-02-otter.html",
+      "width": 320,
+      "theme": "dark",
+      "images": 0
+    },
+    {
+      "file": "projects/sub-03-damda.html",
+      "width": 320,
+      "theme": "dark",
+      "images": 6
+    },
+    {
+      "file": "projects/sub-04-limbus-ui.html",
+      "width": 320,
+      "theme": "dark",
+      "images": 0
+    },
+    {
+      "file": "projects/sub-05-chuseok.html",
+      "width": 320,
+      "theme": "dark",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-06-winter.html",
+      "width": 320,
+      "theme": "dark",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-07-maple.html",
+      "width": 320,
+      "theme": "dark",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-08-limbus-analysis.html",
+      "width": 320,
+      "theme": "dark",
+      "images": 6
+    },
+    {
+      "file": "projects/sub-09-wow.html",
+      "width": 320,
+      "theme": "dark",
+      "images": 7
+    },
+    {
+      "file": "projects/sub-10-emoticons.html",
+      "width": 320,
+      "theme": "dark",
+      "images": 6
+    }
+  ],
+  "errors": [],
+  "detailGalleryNavigation": true,
+  "homeGalleryKeyboard": true,
+  "brokenImages": 0
+}

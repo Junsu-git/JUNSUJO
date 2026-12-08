@@ -42,6 +42,8 @@
 .rule-icon-content{min-width:0}
 .rule-icon-content .easy-box-title{margin-bottom:5px}
 .rule-icon-content p{margin:0;font-size:.86rem;line-height:1.65;color:var(--text-sub);word-break:keep-all}
+.code-habit-stack{display:grid;gap:12px;margin:14px 0}
+.rule-icon-num{font:700 .84rem/1 var(--font-mono);color:var(--blue-text)}
 .mechanic-visual-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;background:var(--panel-strong);overflow:hidden}
 .mechanic-diagram{width:100%;aspect-ratio:16/9;background:var(--bg-deep);border-bottom:1px solid var(--line);display:grid;place-items:center;padding:10px}
 .mechanic-diagram svg{width:100%;height:100%;max-height:168px;display:block}

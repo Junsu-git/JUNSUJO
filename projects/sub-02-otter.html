@@ -1,6 +1,5 @@
 <!doctype html>
-<html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>아기 해달 뀨아 | 조준수 포트폴리오</title><meta name="description" content="JavaScript로 수중 관성 이동, 확률형 스폰 테이블과 성장 규칙을 구현한 Redbrick 게임입니다."><script src="../assets/js/theme-init.js"></script><link rel="stylesheet" href="../assets/css/portfolio-system.css"><link rel="stylesheet" href="../assets/css/project-detail.css"></head><body><a class="skip-link" href="#main-content">본문 바로가기</a><header class="mobile-header"><a class="back-link-btn" href="../index.html#projects">← 프로젝트 목록</a><span class="header-caption">JUNSU JO / PORTFOLIO</span></header><div class="detail-layout-container"><aside class="toc-rail-container" aria-label="페이지 목차"><div class="toc-rail-title">ON THIS PAGE</div><nav class="toc-track-line" aria-label="상세 목차"><a class="toc-item-link" href="#overview">1. 프로젝트 쇼케이스</a><a class="toc-item-link" href="#core">2. 내가 만든 핵심</a><a class="toc-item-link" href="#troubleshooting">3. 문제 해결 이야기</a><a class="toc-item-link" href="#result">4. 결과물 &amp; 회고</a></nav></aside><main class="detail-main-content" id="main-content">
-<div class="detail-page-heading"><span class="eyebrow">SUB PROJECT 02 · JAVASCRIPT GAME</span><h1>아기 해달 뀨아</h1><p class="detail-sub-title">물속에서 미끄러지듯 헤엄치며 물고기를 먹고 자라는 2D 웹 게임입니다.</p></div>
+<html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>아기 해달 뀨아 | 조준수 포트폴리오</title><meta name="description" content="물속에서 미끄러지듯 헤엄치는 보간 관성 물리와 레벨별 확률 스폰 테이블을 JavaScript로 직접 구현해 스테이지 1~13을 완성한 2D 수중 생존 웹 게임입니다."><script src="../assets/js/theme-init.js"></script><link rel="stylesheet" href="../assets/css/portfolio-system.css"><link rel="stylesheet" href="../assets/css/project-detail.css"></head><body><a class="skip-link" href="#main-content">본문 바로가기</a><header class="mobile-header"><a class="back-link-btn" href="../index.html#other-projects">← 프로젝트 목록</a><span class="header-caption">JUNSU JO / PORTFOLIO</span></header><div class="detail-layout-container"><aside class="toc-rail-container" aria-label="페이지 목차"><div class="toc-rail-title">ON THIS PAGE</div><nav class="toc-track-line" aria-label="상세 목차"><a class="toc-item-link" href="#overview">1. 프로젝트 쇼케이스</a><a class="toc-item-link" href="#intent">2. 기획 의도</a><a class="toc-item-link" href="#architecture">3. 핵심 메커닉스</a><a class="toc-item-link" href="#code-habits">4. 코드 습관 리뷰</a><a class="toc-item-link" href="#troubleshooting">5. 문제 해결</a><a class="toc-item-link" href="#deliverables">6. 결과물</a><a class="toc-item-link" href="#retrospective">7. 회고</a></nav></aside><main class="detail-main-content" id="main-content"><div class="detail-page-heading"><span class="eyebrow">SUB PROJECT 02 · JAVASCRIPT WEB GAME</span><h1>아기 해달 뀨아</h1><p class="detail-sub-title">물속에서 미끄러지듯 헤엄치는 보간 관성 물리와 레벨별 확률 스폰 테이블을 JavaScript로 직접 구현해 스테이지 1~13을 완성한 2D 수중 생존 게임입니다.</p></div>
 
 <section class="steam-showcase-card" id="overview" aria-label="프로젝트 쇼케이스 및 프로필">
   <div class="steam-header-bar">
@@ -8,7 +7,7 @@
       <div class="steam-app-icon"><span>S02</span></div>
       <div class="steam-title-copy">
         <h2>아기 해달 뀨아</h2>
-        <p>JavaScript · Redbrick 2D 생존 게임</p>
+        <p>JavaScript · Redbrick 2D 수중 관성 물리 생존 아케이드</p>
       </div>
     </div>
     <span class="detail-section-badge">01 · OVERVIEW</span>
@@ -16,38 +15,198 @@
   <div class="steam-showcase-grid">
     <div class="steam-gallery">
       <div class="steam-stage">
-        <div class="steam-stage-empty"><strong>갤러리 · 영상 준비 중</strong>실제 플레이 영상과 핵심 스크린샷을 이곳에 순서대로 채울 예정입니다.</div>
+        <div class="steam-stage-empty"><strong>갤러리 · 영상 준비 중</strong>Redbrick 웹에서 상시 플레이 가능한 빌드이며, 초반 유영·포식자 회피·13레벨 클리어 스크린샷을 이곳에 채울 예정입니다.</div>
       </div>
-      <div class="steam-caption-bar"><span class="steam-caption-text">이미지 및 영상 추가 예정</span><span class="steam-counter">0 / 0</span></div></div>
+      <div class="steam-caption-bar"><span class="steam-caption-text">하단 결과물 섹션에서 웹 빌드를 즉시 플레이할 수 있습니다</span><span class="steam-counter">0 / 0</span></div>
+    </div>
     <div class="steam-meta-panel">
-      <div class="steam-meta-block"><span class="steam-meta-label">프로젝트 목표</span><p class="steam-meta-text">물속 저항을 받는 부드러운 헤엄 움직임과 확률표 기반 물고기 스폰 규칙을 JavaScript로 구현하는 것이 목표였습니다.</p></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">프로젝트 목표</span><p class="steam-meta-text">플래시 게임 '아기고래 쿠아'의 부드러운 수중 조작감과 포식 성장 루프를 재현하되, 교육용 웹 플랫폼의 기본 이동 블록에 의존하지 않고 물리 수식·확률 자료구조·팩토리 패턴을 직접 JavaScript로 설계하는 것이 목표였습니다.</p></div>
       <div class="steam-meta-block"><span class="steam-meta-label">기간</span><p class="steam-meta-text">2025.05 ~ 2025.07 (2학년 1학기)</p></div>
-      <div class="steam-meta-block"><span class="steam-meta-label">장르</span><div class="steam-genre-chips"><span class="steam-genre-chip">#2D 생존</span><span class="steam-genre-chip">#아케이드</span><span class="steam-genre-chip">#수중 물리</span></div></div>
-      <div class="steam-meta-block"><span class="steam-meta-label">역할</span><p class="steam-meta-text">1인 개발 (기획 · JavaScript 프로그래밍 전담)</p></div>
-          <div class="steam-meta-block"><span class="steam-meta-label">핵심 결론</span><p class="steam-meta-text">대각선 이동 속도 정규화와 복제 객체 정리 로직을 적용해 Redbrick 웹에 실행 가능한 게임을 배포했습니다.</p></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">장르</span><div class="steam-genre-chips"><span class="steam-genre-chip">#2D 수중 생존</span><span class="steam-genre-chip">#관성 물리</span><span class="steam-genre-chip">#확률 테이블</span><span class="steam-genre-chip">#1인 개발</span></div></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">역할</span><p class="steam-meta-text">1인 전담 개발 (기획 · smoothstep 보간 물리 · 1~12레벨 확률 스폰 테이블 · 어종별 고유 이동 AI · 디버깅 100%)</p></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">핵심 결론</span><p class="steam-meta-text">600줄 규모의 모듈화된 JavaScript 코드로 6종 어종과 1~13레벨 성장 사이클을 완주해 Redbrick 웹에 상시 플레이 빌드를 배포하고 학기 내 최우수 완성도 평가를 받았습니다.</p></div>
     </div>
   </div>
 </section>
 
-<section class="detail-section-card editorial-body" id="core">
-  <div class="detail-section-header"><h2>내가 만든 핵심 기능</h2><span class="detail-section-badge">02 · CORE IMPLEMENTATION</span></div>
+<section class="detail-section-card editorial-body" id="intent">
+  <div class="detail-section-header"><h2>기획 의도</h2><span class="detail-section-badge">02 · INTENT</span></div>
+  <p>어릴 적 즐겼던 플래시 게임 <strong>'아기고래 쿠아'</strong>를 웹 플랫폼(Redbrick)에서 제 손으로 다시 만들어 보고 싶었습니다. 단순히 좌표를 일정한 값만큼 옮기는 과제 수준에서 멈추지 않고, 수중 조작감과 데이터 구조 두 가지 기술적 도전을 스스로에게 걸었습니다.</p>
   <div class="easy-box-grid">
-    <div class="easy-box"><span class="easy-box-title">1) 물속에서 미끄러지는 부드러운 이동</span><p><code>smoothstep</code> 곡선을 써서 키를 떼면 바로 멈추지 않고 물속처럼 서서히 속도가 줄어들게 만들었습니다.</p></div>
-    <div class="easy-box"><span class="easy-box-title">2) 확률표(spawnTable)로 물고기 등장시키기</span><p>스테이지마다 어떤 물고기가 몇 % 확률로 나올지 표로 정리해, 팩토리 함수가 자동으로 물고기를 만들어냅니다.</p></div>
+    <div class="easy-box"><span class="easy-box-title">물속에서 헤엄치는 손맛을 수식으로 구현</span><p>키를 누르면 서서히 가속하고 키를 떼면 물의 저항을 받으며 미끄러지듯 감속하는 유영 감각을 보간 곡선과 벡터 정규화로 직접 구현했습니다.</p></div>
+    <div class="easy-box"><span class="easy-box-title">테이블 주도 스폰과 팩토리 패턴 적용</span><p>복잡한 조건문 하드코딩 대신 1~12레벨 딕셔너리 확률 테이블(<code>spawnTable</code>)과 시그널 기반 <code>clone()</code> 팩토리 구조로 확장성을 확보했습니다.</p></div>
   </div>
 </section>
+
+<section class="detail-section-card editorial-body" id="architecture">
+  <div class="detail-section-header"><h2>핵심 메커닉스 &amp; 구현</h2><span class="detail-section-badge">03 · CORE MECHANICS</span></div>
+  <div class="easy-box-grid">
+    <article class="mechanic-visual-card">
+      <div class="mechanic-diagram" aria-hidden="true">
+        <svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg">
+          <rect x="16" y="26" width="154" height="128" rx="8" fill="var(--panel)" stroke="var(--line-strong)" stroke-width="1.4"/>
+          <text x="93" y="46" text-anchor="middle" font-size="9.6" font-weight="700" fill="var(--blue-text)">120프레임 S자 보간 가감속</text>
+          <path d="M32 130 C 68 128, 102 64, 152 62" fill="none" stroke="var(--blue-text)" stroke-width="2.4"/>
+          <line x1="32" y1="134" x2="154" y2="134" stroke="var(--line-strong)"/>
+          <line x1="32" y1="54" x2="32" y2="134" stroke="var(--line-strong)"/>
+          <text x="93" y="147" text-anchor="middle" font-size="8.4" fill="var(--muted)">baseBoost 0.05 + smoothstep</text>
+          <rect x="188" y="26" width="156" height="128" rx="8" fill="var(--panel)" stroke="var(--line-strong)" stroke-width="1.4"/>
+          <text x="266" y="46" text-anchor="middle" font-size="9.6" font-weight="700" fill="var(--gold-text)">대각선 1.414배 속도 정규화</text>
+          <circle cx="266" cy="96" r="34" fill="var(--blue-subtle)" stroke="var(--blue-text)" stroke-width="1.5"/>
+          <line x1="266" y1="96" x2="300" y2="62" stroke="var(--gold-text)" stroke-width="1.4" stroke-dasharray="3 2"/>
+          <line x1="266" y1="96" x2="290" y2="72" stroke="var(--blue-text)" stroke-width="2.2"/>
+          <text x="266" y="147" text-anchor="middle" font-size="8.4" fill="var(--muted)">maxSpeed = 500 원형 반경 유지</text>
+        </svg>
+      </div>
+      <div class="mechanic-card-body">
+        <span class="easy-box-title">1) smoothstep 가감속 곡선과 대각선 속도 정규화</span>
+        <p>120프레임 <code>smoothstep</code> 곡선과 초기 반응성(<code>0.05</code>)으로 수중 관성을 구현하고, 양축 동시 입력 시 합성 속도가 약 1.41배로 튀는 문제를 벡터 정규화로 해결했습니다.</p>
+      </div>
+    </article>
+
+    <article class="mechanic-visual-card">
+      <div class="mechanic-diagram" aria-hidden="true">
+        <svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg">
+          <rect x="14" y="34" width="108" height="112" rx="8" fill="var(--panel)" stroke="var(--blue-text)" stroke-width="1.4"/>
+          <text x="68" y="55" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--blue-text)">spawnTable[lv]</text>
+          <text x="68" y="76" text-anchor="middle" font-size="8.6" fill="var(--text)">1Lv: 나비70 / 해마30</text>
+          <text x="68" y="94" text-anchor="middle" font-size="8.6" fill="var(--text-sub)">...</text>
+          <text x="68" y="112" text-anchor="middle" font-size="8.4" fill="var(--text)">12Lv: 새치5 / 가오리35</text>
+          <text x="68" y="128" text-anchor="middle" font-size="8.4" fill="var(--text)">돌고래40 / 상어20</text>
+          <path d="M122 90h20m-5-4 5 4-5 4" fill="none" stroke="var(--blue-text)" stroke-width="1.7"/>
+          <rect x="146" y="52" width="90" height="76" rx="8" fill="var(--panel-strong)" stroke="var(--line-strong)"/>
+          <text x="191" y="78" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">0.3초 누적 추첨</text>
+          <text x="191" y="96" text-anchor="middle" font-size="8.6" fill="var(--text-sub)">rand 1~100</text>
+          <text x="191" y="112" text-anchor="middle" font-size="8.6" fill="var(--muted)">sum += chance</text>
+          <path d="M236 90h20m-5-4 5 4-5 4" fill="none" stroke="var(--blue-text)" stroke-width="1.7"/>
+          <rect x="260" y="44" width="86" height="92" rx="8" fill="var(--green-subtle)" stroke="var(--green-text)" stroke-width="1.4"/>
+          <text x="303" y="70" text-anchor="middle" font-size="9.6" font-weight="700" fill="var(--green-text)">sendSignal</text>
+          <text x="303" y="90" text-anchor="middle" font-size="8.8" fill="var(--text)">어종별 팩토리</text>
+          <text x="303" y="108" text-anchor="middle" font-size="9" font-weight="700" fill="var(--green-text)">clone() 생성</text>
+        </svg>
+      </div>
+      <div class="mechanic-card-body">
+        <span class="easy-box-title">2) 1~12레벨 확률 테이블(spawnTable) &amp; 시그널 팩토리</span>
+        <p>1~12레벨별 6종 어종 등장 확률을 <code>spawnTable</code> 딕셔너리로 분리하고, 0.3초마다 단일 누적합 루프로 어종을 추첨해 시그널 기반 <code>clone()</code> 팩토리로 생성합니다.</p>
+      </div>
+    </article>
+
+    <article class="mechanic-visual-card">
+      <div class="mechanic-diagram" aria-hidden="true">
+        <svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg">
+          <rect x="16" y="24" width="328" height="58" rx="8" fill="var(--panel)" stroke="var(--line-strong)"/>
+          <text x="28" y="44" font-size="9.5" font-weight="700" fill="var(--blue-text)">어종별 고유 유영 물리</text>
+          <text x="28" y="62" font-size="8.8" fill="var(--text-sub)">나비고기: 급가속 대시 ↔ 감속 유영 교차  |  해마(Campus): 중력 400 + 랜덤 점프 포물선</text>
+          <rect x="16" y="96" width="156" height="60" rx="8" fill="var(--green-subtle)" stroke="var(--green-text)" stroke-width="1.4"/>
+          <text x="94" y="118" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--green-text)">내 레벨 &gt;= 먹이 해금 레벨</text>
+          <text x="94" y="136" text-anchor="middle" font-size="8.8" fill="var(--text)">포식 성공 · 점수 획득 + HP 20</text>
+          <rect x="188" y="96" width="156" height="60" rx="8" fill="var(--gold-subtle)" stroke="var(--gold-text)" stroke-width="1.4"/>
+          <text x="266" y="118" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--gold-text)">상위 포식자 충돌 &amp; 초당 -5</text>
+          <text x="266" y="136" text-anchor="middle" font-size="8.8" fill="var(--text)">HP 차감 + 화면 shake() 피드백</text>
+        </svg>
+      </div>
+      <div class="mechanic-card-body">
+        <span class="easy-box-title">3) 어종별 고유 유영 패턴과 시간 압박 포식 루프</span>
+        <p>단조로운 직선 이동 대신 대시·감속 교차(나비고기)와 수중 중력 점프 포물선(해마)을 개별 구현하고, 초당 체력 <code>-5</code> 감소 속에서 먹이를 사냥하고 상위 포식자를 피하는 긴장감을 만들었습니다.</p>
+      </div>
+    </article>
+
+    <article class="mechanic-visual-card">
+      <div class="mechanic-diagram" aria-hidden="true">
+        <svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg">
+          <rect x="14" y="50" width="94" height="80" rx="7" fill="var(--gold-subtle)" stroke="var(--gold-text)" stroke-width="1.4"/>
+          <text x="61" y="74" text-anchor="middle" font-size="9.4" font-weight="700" fill="var(--gold-text)">화면 밖 스폰</text>
+          <text x="61" y="92" text-anchor="middle" font-size="8.5" fill="var(--text)">X = -200 / 1500</text>
+          <text x="61" y="110" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--gold-text)">isKillable = false</text>
+          <path d="M108 90h18m-4-4 4 4-4 4" fill="none" stroke="var(--blue-text)" stroke-width="1.6"/>
+          <rect x="128" y="40" width="104" height="100" rx="8" fill="var(--blue-subtle)" stroke="var(--blue-text)" stroke-width="1.5"/>
+          <text x="180" y="66" text-anchor="middle" font-size="9.6" font-weight="700" fill="var(--blue-text)">스테이지 내부 유영</text>
+          <text x="180" y="86" text-anchor="middle" font-size="8.6" fill="var(--text)">진입 1초 경과 후</text>
+          <text x="180" y="104" text-anchor="middle" font-size="8.8" font-weight="700" fill="var(--green-text)">isKillable = true</text>
+          <path d="M232 90h18m-4-4 4 4-4 4" fill="none" stroke="var(--blue-text)" stroke-width="1.6"/>
+          <rect x="252" y="50" width="94" height="80" rx="7" fill="var(--panel)" stroke="var(--line-strong)" stroke-width="1.4"/>
+          <text x="299" y="74" text-anchor="middle" font-size="9.4" font-weight="700" fill="var(--text)">반대편 이탈</text>
+          <text x="299" y="92" text-anchor="middle" font-size="8.6" fill="var(--text-sub)">onOutStage 발동</text>
+          <text x="299" y="110" text-anchor="middle" font-size="8.8" font-weight="700" fill="var(--blue-text)">kill() 메모리 해제</text>
+        </svg>
+      </div>
+      <div class="mechanic-card-body">
+        <span class="easy-box-title">4) 화면 밖 스폰 보호용 isKillable 수명주기 제어</span>
+        <p>화면 바깥에서 자연스럽게 헤엄쳐 들어오도록 스폰할 때 생성 즉시 화면 이탈 삭제가 발동하지 않도록 <code>isKillable</code> 진입 유예 플래그를 두어 수명주기와 메모리를 관리했습니다.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="detail-section-card editorial-body" id="code-habits">
+  <div class="detail-section-header"><h2>인사팀 · 기술면접관 시선의 코드 습관 리뷰</h2><span class="detail-section-badge">CODE REVIEW · HABITS</span></div>
+  <p>보관된 600줄 JavaScript 전체 원본 코드를 직접 리뷰해 도출한 설계 습관과 이후 3학년 C# 프로젝트로의 성장 연결점입니다.</p>
+  <div class="code-habit-stack">
+    <div class="rule-icon-card">
+      <div class="rule-icon-box"><span class="rule-icon-num">01</span></div>
+      <div class="rule-icon-content">
+        <span class="easy-box-title">프레임 루프(onFrame)에 로직을 쏟아붓지 않고 6단계 단일 책임 함수로 분해하는 습관</span>
+        <p>플레이어 프레임 루프를 <code>handleHp() → handleInput() → updateSpeed() → normalizeDiagonalSpeed() → applyVelocity() → hurtSoundHandle()</code> 호출 파이프라인으로 깔끔하게 추상화하고 최상단 사망 가드 절로 조기 탈출시켜 가독성을 높였습니다.</p>
+      </div>
+    </div>
+    <div class="rule-icon-card">
+      <div class="rule-icon-box"><span class="rule-icon-num">02</span></div>
+      <div class="rule-icon-content">
+        <span class="easy-box-title">수식의 원리를 직접 주석으로 검증하고 0 나눗셈 방어까지 챙기는 수학적 직관</span>
+        <p>대각선 이동 시 루트 2배 빨라지는 원인을 주석으로 직접 유도하며 <code>length &gt; maxSpeed &amp;&amp; length &gt; 0</code> 조건으로 제로 나눗셈 방어까지 함께 챙긴 탄탄한 기본기가 확인됩니다.</p>
+      </div>
+    </div>
+    <div class="rule-icon-card">
+      <div class="rule-icon-box"><span class="rule-icon-num">03</span></div>
+      <div class="rule-icon-content">
+        <span class="easy-box-title">주니어 시절의 동적 타입·상태 혼용 한계를 3학년 C# 강타입·테스트 씬 분리로 교정해 낸 성장성</span>
+        <p>2학년 당시 정적 목표 배열에 런타임 카운터를 함께 담거나 디버그용 치트 키가 본 코드에 남았던 한계를 정확히 자각하고, 이후 3학년 C# 프로젝트에서는 불변 데이터 분리, <code>.asmdef</code> 강타입 컴파일 경계, 격리된 전용 테스트 씬(<code>SoloCombatTestScene</code>)으로 모두 교정했습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="detail-section-card editorial-body" id="troubleshooting">
-  <div class="detail-section-header"><h2>문제 해결 이야기</h2><span class="detail-section-badge">03 · TROUBLESHOOTING</span></div>
+  <div class="detail-section-header"><h2>직면한 문제와 해결책</h2><span class="detail-section-badge">04 · TROUBLESHOOTING</span></div>
   <div class="easy-box-grid">
-    <div class="easy-box"><span class="easy-box-title">사례 1. 대각선으로 이동할 때 너무 빨라지던 버그</span><ul><li><strong>무슨 문제?</strong> 위+오른쪽 키를 같이 누르면 가로·세로 속도가 합쳐져 대각선으로만 1.4배 빨라졌습니다.</li><li><strong>어떻게 고쳤나?</strong> 대각선 방향 길이를 1로 맞추는 계산(정규화)을 넣어 어느 방향으로 가든 속도가 똑같게 고쳤습니다.</li></ul></div>
-    <div class="easy-box"><span class="easy-box-title">사례 2. 물고기 복제본이 너무 많아져 느려지던 문제</span><ul><li><strong>무슨 문제?</strong> 화면에 물고기를 계속 복제(<code>clone</code>)해서 띄우다 보니 게임이 버벅거렸습니다.</li><li><strong>어떻게 고쳤나?</strong> 화면 밖으로 나간 물고기를 정리하고 최대 개수를 제한해 속도를 지켰습니다.</li></ul></div>
+    <div class="easy-box">
+      <span class="easy-box-title">사례 1. 대각선 유영 시 최고 속도가 약 1.41배로 폭증하던 물리 버그</span>
+      <ul>
+        <li><strong>무슨 문제?</strong> 가로·세로 가속도를 독립 보간했더니 대각선 입력 시 두 축 속도가 합쳐져 최대 속도(<code>500</code>)를 초과해 튀어 나갔습니다.</li>
+        <li><strong>어떻게 고쳤나?</strong> 합성 벡터 크기를 계산해 <code>maxSpeed</code> 초과 시 양축 속도를 비율대로 정규화함으로써 360도 모든 방향에서 동일한 최고 속도를 보장했습니다.</li>
+      </ul>
+    </div>
+    <div class="easy-box">
+      <span class="easy-box-title">사례 2. 화면 바깥 스폰과 화면 이탈 삭제(onOutStage)의 즉시 충돌</span>
+      <ul>
+        <li><strong>무슨 문제?</strong> 메모리 누수를 막으려 화면 이탈 시 <code>kill()</code>을 걸었더니, 자연스러운 진입을 위해 화면 바깥(<code>X = -200 / 1500</code>)에서 생성한 물고기가 태어나자마자 삭제되었습니다.</li>
+        <li><strong>어떻게 고쳤나?</strong> 복제 객체마다 <code>isKillable</code> 진입 유예 플래그를 두어 첫 진입이 끝나거나 생존 1초가 지난 뒤에만 이탈 삭제가 작동하도록 수명주기를 정교화했습니다.</li>
+      </ul>
+    </div>
   </div>
 </section>
-<section class="detail-section-card editorial-body" id="result">
-  <div class="detail-section-header"><h2>결과물 링크 &amp; 회고</h2><span class="detail-section-badge">04 · RESULT &amp; TAKEAWAY</span></div>
-  <ul><li><strong>Redbrick 게임 바로 해보기</strong>: <a href="https://redbrick.space/game?pId=3f0e03b3-0d60-5675-b33b-c0f2d59586ab&search=%EB%80%A8%EC%95%84" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li></ul>
-  <p><strong>남긴 점</strong>: 대각선 이동 정규화나 객체 정리처럼, 게임 개발에서 꼭 챙겨야 하는 기본 수학·최적화 감각을 1인 개발로 익혔습니다.</p>
-</section><footer class="detail-footer-nav"><a class="detail-nav-btn" href="../index.html#projects">프로젝트 목록</a></footer></main></div><div class="floating-theme-fab" id="floatingThemeFab" aria-label="테마 설정">
+
+<section class="detail-section-card editorial-body" id="deliverables">
+  <div class="detail-section-header"><h2>결과물</h2><span class="detail-section-badge">05 · DELIVERABLES</span></div>
+  <ul>
+    <li><strong>Redbrick 웹 브라우저 상시 플레이 빌드 (1~13레벨 완결)</strong>: <a href="https://redbrick.space/game?pId=3f0e03b3-0d60-5675-b33b-c0f2d59586ab&amp;search=%EB%80%A8%EC%95%84" target="_blank" rel="noopener noreferrer">아기 해달 뀨아 바로 플레이하기 ↗</a></li>
+    <li><strong>전체 600줄 JavaScript 구현 코드 아카이브</strong>: 플레이어 보간 물리, 1~12레벨 <code>spawnTable</code>, 6종 어종 클론 팩토리 및 상태 제어 스크립트</li>
+  </ul>
+</section>
+
+<section class="detail-section-card editorial-body" id="retrospective">
+  <div class="detail-section-header"><h2>회고</h2><span class="detail-section-badge">06 · RETROSPECTIVE</span></div>
+  <div class="easy-box-grid">
+    <div class="easy-box">
+      <span class="easy-box-title">잘된 점 · 배운 점</span>
+      <p>제약이 있는 교육용 웹 플랫폼 위에서도 기본 이동 블록에 안주하지 않고 보간 물리 수식, 누적 확률 테이블, 팩토리 복제 패턴을 직접 구현해 혼자 13스테이지 완결 빌드를 출시하며 큰 성취감을 얻었습니다.</p>
+    </div>
+    <div class="easy-box">
+      <span class="easy-box-title">아쉬운 점 · 다음 프로젝트에 반영한 것</span>
+      <p>JavaScript 동적 타입과 문자열 시그널에 의존하면서 코드 규모가 커질 때 오타와 데이터 오염을 컴파일 타임에 잡기 어렵다는 한계를 체감했습니다. 이 경험은 이후 Unity C# 프로젝트에서 불변 데이터와 강타입 이벤트 경계를 엄격히 나누는 밑거름이 되었습니다.</p>
+    </div>
+  </div>
+</section><footer class="detail-footer-nav"><a class="detail-nav-btn" href="../index.html#other-projects">프로젝트 목록</a></footer></main></div><div class="floating-theme-fab" id="floatingThemeFab" aria-label="테마 설정">
     <div class="theme-fab-spheres" aria-hidden="true" id="theme-options" inert="">
       <button class="theme-fab-sphere" data-theme-set="light" title="라이트 모드" aria-label="라이트 모드" type="button" tabindex="-1">
         <span class="mono-icon mono-icon-stroke"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span>

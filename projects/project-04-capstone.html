@@ -1,14 +1,13 @@
 <!doctype html>
-<html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>비드 앤 디펜스 · RootMarket | 조준수 포트폴리오</title><meta name="description" content="Unity 클라이언트·공용 프로토콜·C# TCP 서버를 분리하고 서버가 로비 상태를 판정하는 멀티플레이 캡스톤입니다."><script src="../assets/js/theme-init.js"></script><link rel="stylesheet" href="../assets/css/portfolio-system.css"><link rel="stylesheet" href="../assets/css/project-detail.css"></head><body><a class="skip-link" href="#main-content">본문 바로가기</a><header class="mobile-header"><a class="back-link-btn" href="../index.html#projects">← 프로젝트 목록</a><span class="header-caption">JUNSU JO / PORTFOLIO</span></header><div class="detail-layout-container"><aside class="toc-rail-container" aria-label="페이지 목차"><div class="toc-rail-title">ON THIS PAGE</div><nav class="toc-track-line" aria-label="상세 목차"><a class="toc-item-link" href="#overview">1. 프로젝트 쇼케이스</a><a class="toc-item-link" href="#core">2. 내가 만든 핵심</a><a class="toc-item-link" href="#troubleshooting">3. 문제 해결 이야기</a><a class="toc-item-link" href="#result">4. 결과물 &amp; 회고</a></nav></aside><main class="detail-main-content" id="main-content"><div class="detail-page-heading"><span class="eyebrow">PROJECT 04 · MULTIPLAYER CAPSTONE</span><h1>비드 앤 디펜스 · RootMarket</h1><p class="detail-sub-title">각자 몬스터 웨이브를 막으면서 공용 경매로 좋은 무기를 빼앗아 오는 멀티플레이 타워 디펜스 게임입니다.</p></div>
-
+<html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>비드 앤 디펜스 · RootMarket | 조준수 포트폴리오</title><meta name="description" content="각자의 독립 전장에서 몰려오는 몬스터 웨이브를 막으면서, 5웨이브마다 열리는 공용 비공개 경매로 핵심 무기와 애드온을 쟁탈하는 서버 권한 멀티플레이 타워 디펜스 캡스톤입니다."><script src="../assets/js/theme-init.js"></script><link rel="stylesheet" href="../assets/css/portfolio-system.css"><link rel="stylesheet" href="../assets/css/project-detail.css"></head><body><a class="skip-link" href="#main-content">본문 바로가기</a><header class="mobile-header"><a class="back-link-btn" href="../index.html#projects">← 프로젝트 목록</a><span class="header-caption">JUNSU JO / PORTFOLIO</span></header><div class="detail-layout-container"><aside class="toc-rail-container" aria-label="페이지 목차"><div class="toc-rail-title">ON THIS PAGE</div><nav class="toc-track-line" aria-label="상세 목차"><a class="toc-item-link" href="#overview">1. 프로젝트 쇼케이스</a><a class="toc-item-link" href="#intent">2. 기획 의도</a><a class="toc-item-link" href="#architecture">3. 핵심 아키텍처</a><a class="toc-item-link" href="#code-habits">4. 코드 습관 리뷰</a><a class="toc-item-link" href="#troubleshooting">5. 문제 해결</a><a class="toc-item-link" href="#deliverables">6. 개발 현황 &amp; 산출물</a><a class="toc-item-link" href="#retrospective">7. 회고</a></nav></aside><main class="detail-main-content" id="main-content"><div class="detail-page-heading"><span class="eyebrow">PROJECT 04 · MULTIPLAYER CAPSTONE</span><h1>비드 앤 디펜스 · RootMarket</h1><p class="detail-sub-title">각자의 독립 전장에서 몰려오는 몬스터 웨이브를 막으면서, 5웨이브마다 열리는 공용 비공개 경매로 핵심 무기와 애드온을 쟁탈하는 서버 권한 멀티플레이 타워 디펜스입니다.</p></div>
 
 <section class="steam-showcase-card" id="overview" aria-label="프로젝트 쇼케이스 및 프로필">
   <div class="steam-header-bar">
     <div class="steam-title-group">
-      <div class="steam-app-icon"><span>P04</span></div>
+      <div class="steam-app-icon"><img src="../assets/capstone/capstone-boot.png" alt="비드 앤 디펜스 타이틀 이미지"></div>
       <div class="steam-title-copy">
         <h2>비드 앤 디펜스 · RootMarket</h2>
-        <p>Unity · C# .NET TCP 멀티플레이 타워 디펜스</p>
+        <p>Bid &amp; Defence · Unity Client + Pure C# Protocol + .NET TCP Dedicated Server</p>
       </div>
     </div>
     <span class="detail-section-badge">01 · OVERVIEW</span>
@@ -16,69 +15,239 @@
   <div class="steam-showcase-grid">
     <div class="steam-gallery">
       <div class="steam-stage">
-        <div class="steam-stage-empty"><strong>갤러리 · 영상 준비 중</strong>실제 플레이 영상과 핵심 스크린샷을 이곳에 순서대로 채울 예정입니다.</div>
+        <img src="../assets/capstone/capstone-lobby.png" alt="비드 앤 디펜스 4인 멀티플레이 로비 화면">
+        <button class="steam-nav-btn" type="button" data-steam-prev aria-label="이전 이미지">‹</button>
+        <button class="steam-nav-btn" type="button" data-steam-next aria-label="다음 이미지">›</button>
       </div>
-      <div class="steam-caption-bar"><span class="steam-caption-text">이미지 및 영상 추가 예정</span><span class="steam-counter">0 / 0</span></div></div>
+      <div class="steam-caption-bar"><span class="steam-caption-text">P1~P4 4인 참가자 준비 동기화와 방 목록·실시간 채팅 패널을 갖춘 길드 레이어 로비 화면</span><span class="steam-counter">1 / 5</span></div>
+      <div class="steam-thumbs" aria-label="갤러리 리스트"><button type="button" class="steam-thumb" data-src="../assets/capstone/capstone-lobby.png" data-alt="비드 앤 디펜스 4인 멀티플레이 로비 화면" data-caption="P1~P4 4인 참가자 준비 동기화와 방 목록·실시간 채팅 패널을 갖춘 길드 레이어 로비 화면" aria-pressed="true"><img src="../assets/capstone/capstone-lobby.png" alt="4인 멀티플레이 로비 화면"></button><button type="button" class="steam-thumb" data-src="../assets/capstone/capstone-connect.png" data-alt="길드 접수처 TCP 서버 접속 UI" data-caption="전용 C# TCP 서버 주소 입력 및 프로토콜 핸드셰이크(Hello) 진입을 수행하는 길드 접수처 접속 화면" aria-pressed="false"><img src="../assets/capstone/capstone-connect.png" alt="길드 접수처 TCP 접속 화면"></button><button type="button" class="steam-thumb" data-src="../assets/capstone/capstone-boot.png" data-alt="비드 앤 디펜스 부트 및 초기화 씬" data-caption="콘텐츠 카탈로그와 네트워크 세션을 초기화하는 Bid &amp; Defence 부트 화면" aria-pressed="false"><img src="../assets/capstone/capstone-boot.png" alt="부트 및 초기화 화면"></button><button type="button" class="steam-thumb" data-src="../assets/capstone/capstone-prototype.png" data-alt="1~30웨이브 및 5웨이브 경매 검증용 솔로 테스트 프로토타입" data-caption="서버 없이 루프백 전송 계층으로 1~30웨이브 스폰과 5웨이브 경매 UX를 즉시 검증하는 개발자 테스트 화면" aria-pressed="false"><img src="../assets/capstone/capstone-prototype.png" alt="솔로 컴뱃 테스트 프로토타입"></button><button type="button" class="steam-thumb" data-src="../assets/capstone/capstone-early-concept.png" data-alt="초기 기획안 ConsoleAuction 생장판 테트리미노 조립 콘셉트" data-caption="타워 디펜스 피벗 이전 초기 기획안(ConsoleAuction)에서 출발해 현재 애드온 테트리미노 보드로 계승된 생장판 콘셉트" aria-pressed="false"><img src="../assets/capstone/capstone-early-concept.png" alt="초기 생장판 조립 콘셉트"></button></div>
+    </div>
     <div class="steam-meta-panel">
-      <div class="steam-meta-block"><span class="steam-meta-label">프로젝트 목표</span><p class="steam-meta-text">2~4명이 각자 전장에서 몬스터를 막고 5웨이브마다 공용 경매로 경쟁하는 멀티플레이 게임과 서버 권한 TCP 로비를 직접 구축하는 것이 목표였습니다.</p></div>
-      <div class="steam-meta-block"><span class="steam-meta-label">기간</span><p class="steam-meta-text">2026.03 ~ 진행 중 (2026.09 로비·네트워크 1차 구현 완료)</p></div>
-      <div class="steam-meta-block"><span class="steam-meta-label">장르</span><div class="steam-genre-chips"><span class="steam-genre-chip">#멀티플레이</span><span class="steam-genre-chip">#타워 디펜스</span><span class="steam-genre-chip">#경매 전략</span></div></div>
-      <div class="steam-meta-block"><span class="steam-meta-label">역할</span><p class="steam-meta-text">4인 캡스톤 팀 · 팀장 / 클라이언트·C# 서버 개발 (공용 프로토콜, TCP 서버, Unity 로비 연동, 테스트 구축)</p></div>
-          <div class="steam-meta-block"><span class="steam-meta-label">핵심 결론</span><p class="steam-meta-text">16바이트 길이 프리픽스 프레이밍과 서버 권한 RoomSnapshot 구조를 구현해 로비 단위/통합 테스트를 통과했고, 캡스톤 디자인 우수작품으로 선정되었습니다.</p></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">프로젝트 목표</span><p class="steam-meta-text">엔진 고수준 네트워크 에셋에 의존하지 않고 순수 C# 공용 프로토콜과 .NET TCP 전용 서버를 밑바닥부터 구축해, 로비부터 실시간 웨이브 방어·2라운드 비공개 경매·관전까지 서버 권한(Server-Authoritative)으로 판정하는 멀티플레이 게임을 구현하는 것이 목표였습니다.</p></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">기간</span><p class="steam-meta-text">2026.03 ~ 진행 중 (2026.12 기준 1~15웨이브 수직 슬라이스 및 서버 권한 전투·경매 로컬 구현 완료)</p></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">장르</span><div class="steam-genre-chips"><span class="steam-genre-chip">#멀티플레이</span><span class="steam-genre-chip">#타워 디펜스</span><span class="steam-genre-chip">#비공개 경매</span><span class="steam-genre-chip">#C# TCP 전용서버</span></div></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">역할</span><p class="steam-meta-text">4인 캡스톤 팀 · 팀장 / 클라이언트·서버 아키텍트 (Feature .asmdef 모듈 설계, PacketFraming v4 및 TCP 서버 보호 계층, 서버 권한 전투·경매·로비 동기화, Postgres 콘텐츠 해시 검증, 단위·통합 테스트 구축)</p></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">핵심 결론</span><p class="steam-meta-text">16B 헤더 프레이밍·코얼레싱 송신 큐·수신자별 입찰 마스킹 투영 등 서버 권한 한 판 루프와 대규모 자동화 테스트를 구축해 교내 캡스톤 디자인 우수작품(대표 팀)으로 선정되었습니다.</p></div>
     </div>
   </div>
 </section>
 
-<section class="detail-section-card editorial-body" id="core">
-  <div class="detail-section-header"><h2>내가 만든 핵심 기능</h2><span class="detail-section-badge">02 · NETWORK &amp; C#</span></div>
+<section class="detail-section-card editorial-body" id="intent">
+  <div class="detail-section-header"><h2>기획 의도</h2><span class="detail-section-badge">02 · INTENT</span></div>
+  <p>처음 팀에 가져갔던 초기 기획안은 2D 탑뷰 서바이버 액션과 테트리미노 공간 조립(생장판), 비공개 경매(뿌리 장터)를 결합한 <code>ConsoleAuction</code>이었습니다. 하지만 첫 피드백 회의에서 팀원들과 객관적인 기준으로 검증하며 초기안을 스스로 내려놓고 더 나은 장르로 피벗했습니다.</p>
   <div class="easy-box-grid">
-    <div class="easy-box">
-      <span class="easy-box-title">1) 게임 규칙: 100마리 탈락 &amp; 5웨이브 경매</span>
-      <p>내 전장에 몬스터가 100마리 이상 쌓이면 바로 탈락합니다. 5웨이브마다 나오는 전리품(참가자 수 + 2개)을 두고 다른 사람과 눈치 싸움 입찰을 벌입니다.</p>
+    <div class="easy-box"><span class="easy-box-title">팀원 피드백을 수용한 타워 디펜스 피벗</span><p>실시간 회피 조작에 시선이 묶이면 상대 전장과 재화를 살피며 입찰 심리전을 벌일 여유가 없다는 의견을 수용해, 4가지 평가 기준으로 타워 디펜스 전환에 합의했습니다.</p></div>
+    <div class="easy-box"><span class="easy-box-title">100마리 누적 '웨이브 붕괴' 생존 경쟁</span><p>독립된 전장에서 웨이브를 막되 미처리 몬스터가 100마리 이상 쌓이면 즉시 탈락합니다. 당장 방어선을 보강할지 경매용 골드를 아낄지 매 순간 줄타기하게 만들었습니다.</p></div>
+    <div class="easy-box"><span class="easy-box-title">5웨이브 주기 2라운드 비공개 공용 경매</span><p>5·10웨이브 등 고비마다 공용 경매장이 열립니다. 상대의 잔여 골드와 위기도를 살피며 1·2라운드 비공개 입찰로 핵심 무기와 테트리미노 애드온을 쟁탈합니다.</p></div>
+    <div class="easy-box"><span class="easy-box-title">클라이언트를 믿지 않는 서버 권한 판정</span><p>치트나 네트워크 지연으로 골드가 이중 차감되거나 타인의 비공개 입찰가가 노출되지 않도록, 모든 경제·전투·경매 판정을 전용 C# 서버가 단독 확정합니다.</p></div>
+  </div>
+</section>
+
+<section class="detail-section-card editorial-body" id="architecture">
+  <div class="detail-section-header"><h2>핵심 시스템 &amp; 아키텍처</h2><span class="detail-section-badge">03 · CORE ARCHITECTURE</span></div>
+  <div class="easy-box-grid">
+    <article class="mechanic-visual-card">
+      <div class="mechanic-diagram" aria-hidden="true">
+        <svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg">
+          <rect x="14" y="34" width="98" height="112" rx="8" fill="var(--panel)" stroke="var(--line-strong)" stroke-width="1.4"/>
+          <text x="63" y="55" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">Unity Client</text>
+          <text x="63" y="75" text-anchor="middle" font-size="8.8" fill="var(--text-sub)">ApplicationFlow</text>
+          <text x="63" y="91" text-anchor="middle" font-size="8.8" fill="var(--text-sub)">Lobby · Combat</text>
+          <text x="63" y="107" text-anchor="middle" font-size="8.8" fill="var(--text-sub)">R3 / UniTask View</text>
+          <text x="63" y="129" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--blue-text)">Feature .asmdef</text>
+          <path d="M114 90h18" stroke="var(--blue-text)" stroke-width="1.8"/>
+          <rect x="132" y="28" width="96" height="124" rx="8" fill="var(--blue-subtle)" stroke="var(--blue-text)" stroke-width="1.5"/>
+          <text x="180" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="var(--blue-text)">Pure C# Shared</text>
+          <text x="180" y="72" text-anchor="middle" font-size="8.8" fill="var(--text)">RootMarket.Protocol</text>
+          <text x="180" y="88" text-anchor="middle" font-size="8.8" fill="var(--text)">Combat.Domain</text>
+          <text x="180" y="110" text-anchor="middle" font-size="8.6" font-weight="700" fill="var(--green-text)">UnityEngine 참조 0</text>
+          <text x="180" y="126" text-anchor="middle" font-size="8.4" fill="var(--muted)">.NET Standard 2.1</text>
+          <path d="M228 90h18" stroke="var(--blue-text)" stroke-width="1.8"/>
+          <rect x="246" y="34" width="100" height="112" rx="8" fill="var(--panel)" stroke="var(--gold-text)" stroke-width="1.5"/>
+          <text x="296" y="55" text-anchor="middle" font-size="10" font-weight="700" fill="var(--gold-text)">.NET TCP Server</text>
+          <text x="296" y="75" text-anchor="middle" font-size="8.8" fill="var(--text-sub)">MatchCoordinator</text>
+          <text x="296" y="91" text-anchor="middle" font-size="8.8" fill="var(--text-sub)">ServerCombatWorld</text>
+          <text x="296" y="107" text-anchor="middle" font-size="8.8" fill="var(--text-sub)">MatchAuction</text>
+          <text x="296" y="129" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--gold-text)">Postgres 카탈로그</text>
+        </svg>
+      </div>
+      <div class="mechanic-card-body">
+        <span class="easy-box-title">1) 엔진 독립 3계층 분리와 Feature .asmdef 모듈화</span>
+        <p>프로토콜과 전투 도메인을 <code>UnityEngine</code> 참조가 없는 순수 C#으로 분리하고 클라이언트도 기능별 <code>.asmdef</code>로 쪼개, 에디터를 켜지 않고도 <code>.NET</code> 테스트 러너로 서버·패킷 규칙을 수초 내에 검증합니다.</p>
+      </div>
+    </article>
+
+    <article class="mechanic-visual-card">
+      <div class="mechanic-diagram" aria-hidden="true">
+        <svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg">
+          <rect x="14" y="24" width="332" height="52" rx="7" fill="var(--panel)" stroke="var(--blue-text)" stroke-width="1.4"/>
+          <text x="24" y="42" font-size="9.5" font-weight="700" fill="var(--blue-text)">PacketFraming v4 · 16B 고정 헤더 + UTF-8 JSON (최대 512KB · 완료 데드라인)</text>
+          <rect x="24" y="50" width="54" height="18" rx="3" fill="var(--blue-subtle)"/><text x="51" y="62" text-anchor="middle" font-size="8.2" font-weight="700" fill="var(--blue-text)">Body 4B</text>
+          <rect x="82" y="50" width="46" height="18" rx="3" fill="var(--blue-subtle)"/><text x="105" y="62" text-anchor="middle" font-size="8.2" font-weight="700" fill="var(--blue-text)">Ver 2B</text>
+          <rect x="132" y="50" width="52" height="18" rx="3" fill="var(--blue-subtle)"/><text x="158" y="62" text-anchor="middle" font-size="8.2" font-weight="700" fill="var(--blue-text)">Type 2B</text>
+          <rect x="188" y="50" width="56" height="18" rx="3" fill="var(--blue-subtle)"/><text x="216" y="62" text-anchor="middle" font-size="8.2" font-weight="700" fill="var(--blue-text)">ReqId 4B</text>
+          <rect x="248" y="50" width="88" height="18" rx="3" fill="var(--panel-strong)"/><text x="292" y="62" text-anchor="middle" font-size="8.2" fill="var(--text)">Payload 4B+N</text>
+          <rect x="14" y="92" width="160" height="62" rx="7" fill="var(--green-subtle)" stroke="var(--green-text)" stroke-width="1.3"/>
+          <text x="94" y="114" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--green-text)">ReliableControl 큐</text>
+          <text x="94" y="132" text-anchor="middle" font-size="8.6" fill="var(--text-sub)">입찰·준비·씬 제어 패킷 순서 보장</text>
+          <rect x="186" y="92" width="160" height="62" rx="7" fill="var(--gold-subtle)" stroke="var(--gold-text)" stroke-width="1.3"/>
+          <text x="266" y="114" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--gold-text)">ReplaceableState 병합</text>
+          <text x="266" y="132" text-anchor="middle" font-size="8.6" fill="var(--text-sub)">CoalesceKey로 최신 전장만 유지</text>
+        </svg>
+      </div>
+      <div class="mechanic-card-body">
+        <span class="easy-box-title">2) 16바이트 길이 프리픽스(PacketFraming v4)와 송신 큐 코얼레싱</span>
+        <p>첫 바이트 도착 후 프레임 완료 데드라인으로 지연 연결을 차단하고, 송신 큐는 필수 제어 패킷과 최신 값만 유효한 전장 스냅샷(<code>CoalesceKey</code> 덮어쓰기)을 분리해 지연 시에도 큐 폭주를 막았습니다.</p>
+      </div>
+    </article>
+
+    <article class="mechanic-visual-card">
+      <div class="mechanic-diagram" aria-hidden="true">
+        <svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg">
+          <rect x="18" y="44" width="122" height="92" rx="9" fill="var(--panel)" stroke="var(--blue-text)" stroke-width="1.5"/>
+          <text x="79" y="66" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--blue-text)">MatchAuction</text>
+          <text x="79" y="85" text-anchor="middle" font-size="8.8" fill="var(--text)">P1 입찰: 140G</text>
+          <text x="79" y="101" text-anchor="middle" font-size="8.8" fill="var(--text)">P2 입찰: 210G</text>
+          <text x="79" y="119" text-anchor="middle" font-size="8.4" fill="var(--muted)">Snapshot(playerId)</text>
+          <path d="M140 72h36m-5-4 5 4-5 4M140 108h36m-5-4 5 4-5 4" fill="none" stroke="var(--blue-text)" stroke-width="1.6" stroke-linecap="round"/>
+          <rect x="180" y="28" width="162" height="54" rx="7" fill="var(--panel-strong)" stroke="var(--green-text)" stroke-width="1.4"/>
+          <text x="261" y="48" text-anchor="middle" font-size="9.6" font-weight="700" fill="var(--green-text)">P1 수신 스냅샷 (개별 투영)</text>
+          <text x="261" y="66" text-anchor="middle" font-size="8.8" fill="var(--text)">내 입찰 140G / P2 입찰: 0 (은닉)</text>
+          <rect x="180" y="98" width="162" height="54" rx="7" fill="var(--panel-strong)" stroke="var(--gold-text)" stroke-width="1.4"/>
+          <text x="261" y="118" text-anchor="middle" font-size="9.6" font-weight="700" fill="var(--gold-text)">P2 수신 스냅샷 (개별 투영)</text>
+          <text x="261" y="136" text-anchor="middle" font-size="8.8" fill="var(--text)">P1 입찰: 0 (은닉) / 내 입찰 210G</text>
+        </svg>
+      </div>
+      <div class="mechanic-card-body">
+        <span class="easy-box-title">3) 수신자별 비공개 입찰 마스킹 투영(MatchAuction)</span>
+        <p>패킷 스니핑으로 타인의 비공개 입찰가를 엿볼 수 없도록 <code>MatchAuction.Snapshot(playerId)</code>이 수신자별 스냅샷을 개별 투영해 미공개 라운드의 타인 입찰액을 원천 마스킹하고 이탈자 입찰금은 즉시 환불합니다.</p>
+      </div>
+    </article>
+
+    <article class="mechanic-visual-card">
+      <div class="mechanic-diagram" aria-hidden="true">
+        <svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg">
+          <rect x="16" y="28" width="152" height="124" rx="8" fill="var(--panel)" stroke="var(--blue-text)" stroke-width="1.4"/>
+          <text x="92" y="50" text-anchor="middle" font-size="10" font-weight="700" fill="var(--blue-text)">CatalogHash 무결성 검증</text>
+          <text x="92" y="72" text-anchor="middle" font-size="8.8" fill="var(--text)">ReleaseId + SHA 해시 대조</text>
+          <text x="92" y="90" text-anchor="middle" font-size="8.8" fill="var(--text-sub)">불일치 시 ContentMismatch</text>
+          <rect x="30" y="106" width="124" height="30" rx="5" fill="var(--blue-subtle)"/>
+          <text x="92" y="125" text-anchor="middle" font-size="8.8" font-weight="700" fill="var(--blue-text)">DeepCopy 매치별 격리</text>
+          <rect x="188" y="28" width="156" height="124" rx="8" fill="var(--panel)" stroke="var(--green-text)" stroke-width="1.4"/>
+          <text x="266" y="50" text-anchor="middle" font-size="10" font-weight="700" fill="var(--green-text)">Loopback 솔로 테스트 씬</text>
+          <text x="266" y="72" text-anchor="middle" font-size="8.8" fill="var(--text)">ICombatOnlineTransport</text>
+          <text x="266" y="90" text-anchor="middle" font-size="8.8" fill="var(--text-sub)">서버 없이 로컬 루프백 구동</text>
+          <rect x="202" y="106" width="128" height="30" rx="5" fill="var(--green-subtle)"/>
+          <text x="266" y="125" text-anchor="middle" font-size="8.8" font-weight="700" fill="var(--green-text)">1~30W · 경매 즉시 검증</text>
+        </svg>
+      </div>
+      <div class="mechanic-card-body">
+        <span class="easy-box-title">4) 콘텐츠 해시(CatalogHash) 검증과 루프백 솔로 테스트 씬</span>
+        <p>전투 진입 시 서버·클라이언트의 <code>CatalogHash</code>를 대조해 밸런스 불일치를 차단하고, <code>ICombatOnlineTransport</code> 루프백 구현체로 서버 구동 없이도 1~30웨이브·경매 UX를 즉시 반복 테스트합니다.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="detail-section-card editorial-body" id="code-habits">
+  <div class="detail-section-header"><h2>인사팀 · 기술면접관 시선의 코드 습관 리뷰</h2><span class="detail-section-badge">CODE REVIEW · HABITS</span></div>
+  <p>실제 저장소의 프로토콜·전용 서버·클라이언트 코드(<code>PacketFraming.cs</code>, <code>ClientConnection.cs</code>, <code>OutboundMessageQueue.cs</code>, <code>MatchCoordinator.cs</code>, <code>MatchAuction.cs</code>, <code>SceneTransitionQueue.cs</code>)에서 확인되는 5가지 엔지니어링 습관입니다.</p>
+  <div class="code-habit-stack">
+    <div class="rule-icon-card">
+      <div class="rule-icon-box"><span class="rule-icon-num">01</span></div>
+      <div class="rule-icon-content">
+        <span class="easy-box-title">시간(IMatchClock)과 전송 계층을 추상화해 결정론적(Deterministic) 테스트를 짜는 습관</span>
+        <p>경매 마감(20초)이나 시작 카운트다운을 시스템 시계에 직접 묶지 않고 <code>IMatchClock</code>을 주입해 시간 경과를 코드로 즉시 시뮬레이션하며, <code>AuctionCycleTests</code>·<code>ServerAuthoritativeCombatSliceTests</code> 등 수십 개의 자동화 단위·통합 테스트로 규칙을 검증합니다.</p>
+      </div>
     </div>
-    <div class="easy-box">
-      <span class="easy-box-title">2) 클라이언트 · 공용 약속 · 서버 3단 분리</span>
-      <p><code>Unity 클라이언트</code>와 <code>C# TCP 서버</code>가 같은 메시지 약속(<code>RootMarket.Protocol</code>)만 공유하도록 나누어, Unity를 켜지 않고도 서버 로직을 빠르게 테스트할 수 있습니다.</p>
+    <div class="rule-icon-card">
+      <div class="rule-icon-box"><span class="rule-icon-num">02</span></div>
+      <div class="rule-icon-content">
+        <span class="easy-box-title">네트워크 경계에서 느리거나 비정상적인 연결을 기본값으로 의심하는 보호 습관</span>
+        <p><code>checked(offset + count)</code> 오버플로우 검사, 첫 바이트 수신 직후 프레임 완료 데드라인 가동, 미인증 세션 <code>HelloTimeout</code>, <code>ClientRequestRateLimiter</code>, <code>WriteTimeout(5초)</code> + <code>SemaphoreSlim(1,1)</code> 송신 직렬화까지 운영 환경의 장애 시나리오를 코드 레벨에서 방어했습니다.</p>
+      </div>
     </div>
-    <div class="easy-box">
-      <span class="easy-box-title">3) 데이터 잘림 방지 (16바이트 길이 표지판)</span>
-      <p>TCP 통신은 데이터가 중간에 잘리거나 뭉쳐서 올 수 있습니다. 패킷 맨 앞에 <strong>16바이트 헤더(길이 표지판)</strong>를 붙이고, 5가지 안전 검사를 통과한 데이터만 읽도록 직접 짰습니다.</p>
+    <div class="rule-icon-card">
+      <div class="rule-icon-box"><span class="rule-icon-num">03</span></div>
+      <div class="rule-icon-content">
+        <span class="easy-box-title">상태 동기화에서 멱등성(Idempotency), 단조 증가 리비전, 백프레셔를 챙기는 습관</span>
+        <p>중복 준비 패킷이 카운트다운을 재시작하지 못하도록 멱등성을 보장하고, 매 상태 변경마다 <code>MatchRevision</code>·<code>PhaseRevision</code>·<code>GoldRevision</code>을 단조 증가시키며 구형 스냅샷을 <code>CoalesceKey</code>로 병합해 비동기 경합을 통제했습니다.</p>
+      </div>
     </div>
-    <div class="easy-box">
-      <span class="easy-box-title">4) 서버가 직접 결정하는 방 상태</span>
-      <p>방 만들기, 입장, 준비, 채팅은 내 화면에서 마음대로 바꾸지 않고, 서버가 정원 초과나 방장 권한을 확인한 뒤 보내주는 <code>RoomSnapshot</code>을 받아 화면에 그립니다.</p>
+    <div class="rule-icon-card">
+      <div class="rule-icon-box"><span class="rule-icon-num">04</span></div>
+      <div class="rule-icon-content">
+        <span class="easy-box-title">공유 참조 오염을 막는 깊은 복사(DeepCopy)와 읽기 전용 뷰 렌더링 습관</span>
+        <p>매치 생성 시 원본 밸런스 카탈로그를 <code>ContentCopies.DeepCopy</code>로 매치별 격리하고, 클라이언트 뷰(<code>AuthoritativeCombatViewController</code>)는 서버가 내려준 키프레임 스냅샷을 읽기 전용으로 그리기만 하도록 단방향 흐름을 강제했습니다.</p>
+      </div>
+    </div>
+    <div class="rule-icon-card">
+      <div class="rule-icon-box"><span class="rule-icon-num">05</span></div>
+      <div class="rule-icon-content">
+        <span class="easy-box-title">'소스 존재'와 '플레이 검증 완료'를 엄격히 구분해 기술 부채를 통제하는 정직성</span>
+        <p>로드맵 문서에 소스가 존재하는 것과 다중 플레이어 실검수가 끝난 것을 섞어 부르지 않는다는 원칙을 명시해, 팀장으로서 로컬 구현 완료 범위와 잔여 밸런싱 과제를 투명하게 관리했습니다.</p>
+      </div>
     </div>
   </div>
-  <p><em>※ 향후 이 섹션에서 <code>PacketFraming.cs</code>, <code>TcpLobbyServer.cs</code> 등 핵심 C# 코드 리뷰 페이지로 바로 연결할 예정입니다.</em></p>
 </section>
 
 <section class="detail-section-card editorial-body" id="troubleshooting">
-  <div class="detail-section-header"><h2>문제 해결 이야기</h2><span class="detail-section-badge">03 · TROUBLESHOOTING</span></div>
+  <div class="detail-section-header"><h2>직면한 문제와 해결책</h2><span class="detail-section-badge">04 · TROUBLESHOOTING</span></div>
   <div class="easy-box-grid">
     <div class="easy-box">
-      <span class="easy-box-title">사례 1. 팀원 의견으로 게임 장르를 바꾼 경험</span>
+      <span class="easy-box-title">사례 1. 초기 기획안(ConsoleAuction)에 대한 이견과 4대 기준 장르 피벗</span>
       <ul>
-        <li><strong>무슨 문제?</strong> 처음엔 제가 낸 '탑뷰 액션 + 경매' 안을 밀었으나, 팀원이 "액션 조작하느라 상대 경매 상황을 볼 여유가 없다"고 피드백했습니다.</li>
-        <li><strong>어떻게 고쳤나?</strong> 내 고집을 부리지 않고 <strong>재미 · 개발 난이도 · 팀원 관심도</strong> 4가지 기준으로 두 안을 비교해 <strong>타워 디펜스 + 경매</strong>로 모두 합의해 바꿨습니다.</li>
+        <li><strong>무슨 문제?</strong> 제가 제안한 탑뷰 서바이버+경매 안에 대해 전투 회피 조작에 시선이 묶여 경매 심리전이 살지 않는다는 팀원 이견이 제기되었습니다.</li>
+        <li><strong>어떻게 고쳤나?</strong> 취향 대립으로 흐르지 않도록 <strong>핵심 재미 전달력 · 동기화 구현 위험 · 기대 효과 · 팀원 관심도</strong> 4가지 평가표로 기존안과 타워 디펜스 대안을 나란히 비교해 <code>비드 앤 디펜스</code> 피벗에 합의했습니다.</li>
       </ul>
     </div>
     <div class="easy-box">
-      <span class="easy-box-title">사례 2. 여러 데이터를 한꺼번에 보낼 때 글자가 섞이던 위험</span>
+      <span class="easy-box-title">사례 2. TCP 스트림 파편화, 동시 송신 바이트 섞임 및 느린 수신자 적체</span>
       <ul>
-        <li><strong>무슨 문제?</strong> TCP 소켓에 여러 비동기 요청이 동시에 쓰기를 시도하면 패킷 바이트가 뒤섞여 JSON 오류가 날 수 있었습니다.</li>
-        <li><strong>어떻게 고쳤나?</strong> <code>SemaphoreSlim</code>으로 한 번에 한 패킷씩만 순서대로 보내게 막고, 조각난 데이터를 강제로 넣어보는 자동 테스트로 먼저 검증했습니다.</li>
+        <li><strong>무슨 문제?</strong> TCP 특성상 패킷이 쪼개지거나 붙어서 도착해 역직렬화가 깨질 수 있고, 멀티스레드 동시 송신 시 바이트가 섞이거나 느린 클라이언트의 큐가 밀릴 위험이 있었습니다.</li>
+        <li><strong>어떻게 고쳤나?</strong> 16B 헤더 <code>PacketFraming</code>을 조각 바이트 주입 단위 테스트로 검증하고, <code>SemaphoreSlim</code> 직렬화 위에 제어 패킷 보장·전장 스냅샷 병합(<code>OutboundMessageQueue</code>) 구조를 얹어 해결했습니다.</li>
+      </ul>
+    </div>
+    <div class="easy-box">
+      <span class="easy-box-title">사례 3. 비동기 씬 전환 경합으로 인한 로비 튕김 및 중복 진입 버그</span>
+      <ul>
+        <li><strong>무슨 문제?</strong> 매치 시작 카운트다운·퇴장·복귀 이벤트가 짧은 간격으로 겹칠 때 이전 씬 전환 태스크가 뒤늦게 실행되어 로비가 튕기는 문제가 발생했습니다.</li>
+        <li><strong>어떻게 고쳤나?</strong> <code>SceneTransitionQueue</code>에 단일 실행 게이트와 <code>allowed(destination)</code>, <code>stillCurrent</code> 유효성 콜백 및 동일 씬 조기 반환 가드를 두어 유효한 전환만 순차 실행되도록 안정화했습니다.</li>
+      </ul>
+    </div>
+    <div class="easy-box">
+      <span class="easy-box-title">사례 4. 멀티플레이 전투·경매 UI 반복 수정 시 서버 기동 대기 병목</span>
+      <ul>
+        <li><strong>무슨 문제?</strong> 애드온 테트리미노 회전·반전 보드나 경매 숫자패드 UX를 다듬을 때마다 매번 전용 서버와 다중 클라이언트를 띄워 확인하느라 반복 속도가 느렸습니다.</li>
+        <li><strong>어떻게 고쳤나?</strong> 온라인 전송 인터페이스를 인메모리 루프백으로 대체한 <code>SoloCombatTestScene</code>을 구축해 1~30웨이브와 경매 라운드를 에디터 단독으로 즉시 검증할 수 있게 했습니다.</li>
       </ul>
     </div>
   </div>
 </section>
 
-<section class="detail-section-card editorial-body" id="result">
-  <div class="detail-section-header"><h2>개발 현황 &amp; 회고</h2><span class="detail-section-badge">04 · STATUS &amp; TAKEAWAY</span></div>
+<section class="detail-section-card editorial-body" id="deliverables">
+  <div class="detail-section-header"><h2>개발 현황 및 산출물 (2026.12 기준)</h2><span class="detail-section-badge">05 · DELIVERABLES</span></div>
   <ul>
-    <li><strong>현재 완료 (2026.09 기준)</strong>: 공용 프로토콜(<code>PacketFraming</code>), C# TCP 서버(<code>TcpLobbyServer</code>), Unity 로비 MVVM 연동 및 단위/통합 테스트 완료</li>
-    <li><strong>앞으로 할 일</strong>: 실시간 웨이브 전투, 1~5성 무기 장착, 5웨이브 주기 서버 공용 경매 연동</li>
+    <li><strong>선정 성과</strong>: 2026학년도 교내 캡스톤 디자인 <strong>우수작품 (대표 팀)</strong> 선정</li>
+    <li><strong>공용 프로토콜 (<code>RootMarket.Protocol</code> v4 · 로컬 구현 및 단위 테스트 완료)</strong>: 16B 길이 프리픽스 프레이밍(512KB 상한, 프레임 완료 타임아웃), 로비·전투·경제·경매·관전 DTO 계약</li>
+    <li><strong>전용 서버 (<code>RootMarket.Server</code> · 로컬 구현 및 통합 테스트 완료)</strong>: TCP 세션 보호(<code>HelloTimeout</code>, 레이트 리미터, 코얼레싱 큐), 서버 권한 로비·전투 월드(<code>ServerCombatWorld</code>), 2라운드 비공개 경매(<code>MatchAuction</code>), Postgres 콘텐츠 로더 및 <code>CatalogHash</code> 무결성 검증</li>
+    <li><strong>Unity 클라이언트 (<code>Assets/Features/*</code> · 1~15웨이브 수직 슬라이스 구현 완료)</strong>: Feature <code>.asmdef</code> 모듈 아키텍처, R3·UniTask 기반 길드 로비·전투 HUD·테트리미노 애드온 보드·경매 UI, <code>SoloCombatTestScene</code> 및 EditMode 테스트</li>
+    <li><strong>잔여 출하 게이트 과제</strong>: 상점 3·4티어 및 7~30웨이브 전체판 밸런스 확정, 종료 매치 정리 정책 마무리, 2~4인 다중 클라이언트 실전 통합 QA 및 사운드 연결</li>
   </ul>
-  <p><strong>남긴 점</strong>: 엔진 네트워크 도구에만 기대지 않고 패킷 길이 검사와 동시 쓰기 제한을 밑바닥부터 직접 짜보면서 멀티플레이의 원리를 몸으로 익혔습니다.</p>
+</section>
+
+<section class="detail-section-card editorial-body" id="retrospective">
+  <div class="detail-section-header"><h2>회고</h2><span class="detail-section-badge">06 · RETROSPECTIVE</span></div>
+  <div class="easy-box-grid">
+    <div class="easy-box">
+      <span class="easy-box-title">잘된 점 · 배운 점</span>
+      <p>고수준 네트워크 에셋 없이 TCP 프레이밍, 송신 큐 코얼레싱, 수신자별 비공개 경매 마스킹 투영, 콘텐츠 해시 검증까지 직접 설계하며 멀티플레이 신뢰 경계의 원리를 체득했습니다. 특히 직전 약국 프로젝트에서 아쉬웠던 자동화 테스트 부재를 순수 C# 도메인 분리와 <code>IMatchClock</code> 주입 테스트로 설욕했습니다.</p>
+    </div>
+    <div class="easy-box">
+      <span class="easy-box-title">현재 집중하고 있는 마무리 과제</span>
+      <p>서버 권한 판정 구조와 클라이언트 UI 파이프라인을 견고하게 세운 만큼, 남은 캡스톤 마감까지는 확정된 루프 위에서 1~15웨이브(및 확장 30웨이브) 실플레이 밸런스 감각과 사운드·다중 참가자 실전 QA 완성도를 끌어올리는 데 집중하고 있습니다.</p>
+    </div>
+  </div>
 </section><footer class="detail-footer-nav"><a class="detail-nav-btn" href="../index.html#projects">프로젝트 목록</a></footer></main></div><div class="floating-theme-fab" id="floatingThemeFab" aria-label="테마 설정">
     <div class="theme-fab-spheres" aria-hidden="true" id="theme-options" inert="">
       <button class="theme-fab-sphere" data-theme-set="light" title="라이트 모드" aria-label="라이트 모드" type="button" tabindex="-1">

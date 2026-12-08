@@ -42,8 +42,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
  await row2.hover();const hovered2=await row2.evaluate(x=>getComputedStyle(x).backgroundColor);
  assert.equal(hovered1,hovered2,'odd/even hovered row colors match');assert.notEqual(before[1],hovered2,'even row changes color on hover');
  await page.goto(origin+'/index.html');await page.locator('.theme-fab-trigger').click();await page.locator('[data-theme-set="dark"]').click();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
- await page.locator('.sidebar-play-history summary').click();
- await page.locator('.play-history-more').click();assert(page.url().endsWith('/game-experience.html'),'persistent link opens real experience page');
+ await page.locator('.site-mode-switch a[href="game-experience.html"]').click();assert(page.url().endsWith('/game-experience.html'),'persistent link opens real experience page');
  await page.goto(origin+'/projects/sub-11-coursework.html');assert.equal(await page.locator('.coursework-card').count(),11);
  await page.screenshot({path:path.join(output,'portfolio-coursework-hub.png'),fullPage:false});
  for(const file of files.filter(f=>f.startsWith('assignments/'))){await page.goto(origin+'/'+file);assert(await page.locator('a[href="../projects/sub-11-coursework.html#overview"]').count(),file+' returns to its hub');}

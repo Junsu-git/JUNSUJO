@@ -1,0 +1,384 @@
+{
+  "updatedAt": "2026-12-09",
+  "projects": [
+    {
+      "route": "projects/project-01-pharmacy.html",
+      "source": "docs/portfolio_md/main-01_내_약국에는_정상이_없다.md",
+      "title": "내 약국에는 정상이 없다",
+      "gallery": [],
+      "missingGallery": true
+    },
+    {
+      "route": "projects/project-02-nuri.html",
+      "source": "docs/portfolio_md/main-02_누리살이.md",
+      "title": "누리살이",
+      "gallery": [
+        {
+          "src": "assets/nuri/nuri-shop-slicing.png",
+          "alt": "AI 원본 SHOP UI와 부품 단위 슬라이싱 후가공 비교",
+          "caption": "AI 통짜 SHOP UI 원본(좌)을 외곽선 기준으로 분해·슬라이싱해 UGUI 조립형 부품(우)으로 변환한 파이프라인"
+        },
+        {
+          "src": "assets/nuri/nuri-spirit-and-cards.png",
+          "alt": "농장 수확 정령 및 도감 카드 UI 리소스",
+          "caption": "청벼를 수확하는 농장 정령 캐릭터와 클립 스튜디오 후가공을 거친 도감·아이콘 카드 파츠"
+        },
+        {
+          "src": "assets/nuri/nuri-dialogue-ui.jpg",
+          "alt": "누리살이 인게임 선형 미션 대화 연출 화면",
+          "caption": "슬라이싱한 목재 UGUI 패널을 적용한 인게임 선형 스토리 대화 화면"
+        },
+        {
+          "src": "assets/nuri/nuri-protagonist.jpg",
+          "alt": "Creative Reference 기반 주인공 캐릭터 원화",
+          "caption": "Creative Reference 파생 모션 제작의 기준이 된 주인공 캐릭터 아트워크"
+        },
+        {
+          "src": "assets/nuri/nuri-gameaify-workspace.jpg",
+          "alt": "GameAIfy 에셋 생성 및 관리 워크스페이스 증빙",
+          "caption": "공모전 기술 증빙으로 제출한 GameAIfy 에셋 생성·분류 워크스페이스"
+        }
+      ],
+      "missingGallery": false
+    },
+    {
+      "route": "projects/project-03-warrior.html",
+      "source": "docs/portfolio_md/main-03_최후의_전사_라스트_워리어_스탠딩.md",
+      "title": "최후의 전사",
+      "gallery": [
+        {
+          "src": "assets/warrior/warrior-real-board.jpg",
+          "alt": "실물 4층 피라미드 보드판",
+          "caption": "직접 제작한 7×7×4 4단계 입체 피라미드 보드판 실물"
+        },
+        {
+          "src": "assets/warrior/warrior-real-cards.jpg",
+          "alt": "실물 카드 풀 세트",
+          "caption": "황금 카드·기본 카드·4대 클래스 스킬 카드와 6색 범위 격자 실물"
+        },
+        {
+          "src": "assets/warrior/warrior-real-pieces.jpg",
+          "alt": "실제 3D 프린팅 기물 실물",
+          "caption": "3D 프린터로 직접 출력한 4대 클래스 기물 실물"
+        },
+        {
+          "src": "assets/warrior/warrior-3d-pieces.jpg",
+          "alt": "3D 프린팅 기물 모델링",
+          "caption": "실제 3D 프린팅으로 출력한 4대 클래스(궁수·검객·검투사·야만전사) 기물 모델링"
+        },
+        {
+          "src": "assets/warrior/warrior-figma-prototype.jpg",
+          "alt": "Figma 디지털 보드게임 프로토타입",
+          "caption": "Figma 환경에서 제작한 디지털 보드게임 웹 프로토타입 및 플레이테스트 보드"
+        },
+        {
+          "src": "assets/warrior/warrior-rulebook.jpg",
+          "alt": "Figma 공식 룰북 원페이저",
+          "caption": "Figma를 통해 직접 디자인·제작한 공식 룰북 원페이저"
+        }
+      ],
+      "missingGallery": false
+    },
+    {
+      "route": "projects/project-04-capstone.html",
+      "source": "docs/portfolio_md/main-04_2026_캡스톤_디자인_RootMarket.md",
+      "title": "비드 앤 디펜스 · RootMarket",
+      "gallery": [
+        {
+          "src": "assets/capstone/capstone-lobby.png",
+          "alt": "비드 앤 디펜스 4인 멀티플레이 로비 화면",
+          "caption": "P1~P4 4인 참가자 준비 동기화와 방 목록·실시간 채팅 패널을 갖춘 길드 레이어 로비 화면"
+        },
+        {
+          "src": "assets/capstone/capstone-connect.png",
+          "alt": "길드 접수처 TCP 서버 접속 UI",
+          "caption": "전용 C# TCP 서버 주소 입력 및 프로토콜 핸드셰이크(Hello) 진입을 수행하는 길드 접수처 접속 화면"
+        },
+        {
+          "src": "assets/capstone/capstone-boot.png",
+          "alt": "비드 앤 디펜스 부트 및 초기화 씬",
+          "caption": "콘텐츠 카탈로그와 네트워크 세션을 초기화하는 Bid &amp; Defence 부트 화면"
+        },
+        {
+          "src": "assets/capstone/capstone-prototype.png",
+          "alt": "1~30웨이브 및 5웨이브 경매 검증용 솔로 테스트 프로토타입",
+          "caption": "서버 없이 루프백 전송 계층으로 1~30웨이브 스폰과 5웨이브 경매 UX를 즉시 검증하는 개발자 테스트 화면"
+        },
+        {
+          "src": "assets/capstone/capstone-early-concept.png",
+          "alt": "초기 기획안 ConsoleAuction 생장판 테트리미노 조립 콘셉트",
+          "caption": "타워 디펜스 피벗 이전 초기 기획안(ConsoleAuction)에서 출발해 현재 애드온 테트리미노 보드로 계승된 생장판 콘셉트"
+        }
+      ],
+      "missingGallery": false
+    },
+    {
+      "route": "projects/sub-01-pawn.html",
+      "source": "docs/portfolio_md/sub-01_Pawn의_거짓.md",
+      "title": "P(Pawn)의 거짓",
+      "gallery": [
+        {
+          "src": "assets/pawn/pawn-boss-battle.png",
+          "alt": "P(Pawn)의 거짓 인게임 보스전 전투 화면",
+          "caption": "3D 체스판 아레나 위에서 보스의 체스 기물 소환 패턴과 맞서는 Unity 인게임 전투 화면"
+        },
+        {
+          "src": "assets/pawn/pawn-3d-pieces.png",
+          "alt": "흑색 적 체스 기물 6종과 백색 플레이어 폰 3D 모델 라인업",
+          "caption": "관절 리소스 한계를 컨셉으로 전환한 흑색 기물 6종(킹·퀸·비숍·나이트·룩·폰)과 플레이어 백색 폰 3D 모델"
+        },
+        {
+          "src": "assets/pawn/pawn-unity-level.png",
+          "alt": "Unity 3D 스테이지 진입로 및 크리스탈 포털 배치",
+          "caption": "보스 아레나 진입 전 긴장감을 조성하는 다크 판타지 조명과 크리스탈 포털 레벨 배치"
+        },
+        {
+          "src": "assets/pawn/pawn-sword-anim.png",
+          "alt": "백색 폰 플레이어 검격 키프레임 애니메이션 작업 화면",
+          "caption": "관절 없는 체스 기물에 묵직한 타격감을 부여한 플레이어 검격 키프레임 제작 화면"
+        },
+        {
+          "src": "assets/pawn/pawn-first-concept.png",
+          "alt": "초기 기획안 킹 슬레이어 콘셉트 원페이저",
+          "caption": "가장 약한 기물인 폰이 왕좌를 되찾기 위해 맞선다는 초기 기획안 '킹 슬레이어' 콘셉트 시트"
+        }
+      ],
+      "missingGallery": false
+    },
+    {
+      "route": "projects/sub-02-otter.html",
+      "source": "docs/portfolio_md/sub-02_아기_해달_뀨아.md",
+      "title": "아기 해달 뀨아",
+      "gallery": [],
+      "missingGallery": true
+    },
+    {
+      "route": "projects/sub-03-damda.html",
+      "source": "docs/portfolio_md/sub-03_앱_기획서_담다_DamDa.md",
+      "title": "담다 (DamDa) 앱 기획",
+      "gallery": [
+        {
+          "src": "assets/damda/damda-lobby-flow.png",
+          "alt": "담다 송출 기기 로비 생성 화면과 촬영 기기 로비 참가 화면",
+          "caption": "HOST(송출 기기)의 로비 타입·방 코드·송출 방식 설정 화면(좌)과 CLIENT(촬영 기기)의 로비 참가 팝업(우)"
+        },
+        {
+          "src": "assets/damda/damda-pip-switching.png",
+          "alt": "송출 대기실 연결 기기 점검 화면과 PIP 썸네일 전환 화면",
+          "caption": "연결 기기별 해상도·지연율(ms)을 확인하는 송출 대기실(좌)과 하단 썸네일로 앵글을 전환하는 PIP 송출 화면(우)"
+        },
+        {
+          "src": "assets/damda/damda-modes-comparison.png",
+          "alt": "로컬 송출 PIP 제어 화면과 1:1 감성 연결 듀얼 뷰 화면",
+          "caption": "하단 슬라이드업 툴바로 PIP를 제어하는 로컬 송출 화면(좌)과 서로의 시선을 동시에 담는 1:1 감성 연결 듀얼 뷰(우)"
+        },
+        {
+          "src": "assets/damda/damda-room-list.png",
+          "alt": "촬영 기기 로비 코드 입력 및 방 목록 화면",
+          "caption": "비로그인 게스트도 코드 입력만으로 합류할 수 있는 촬영 기기(CLIENT) 로비 목록 화면"
+        }
+      ],
+      "missingGallery": false
+    },
+    {
+      "route": "projects/sub-04-limbus-ui.html",
+      "source": "docs/portfolio_md/sub-04_림버스_컴퍼니_도감_앱_UX_UI_설계.md",
+      "title": "림버스 컴퍼니 도감 앱 UX/UI 설계",
+      "gallery": [],
+      "missingGallery": true
+    },
+    {
+      "route": "projects/sub-05-chuseok.html",
+      "source": "docs/portfolio_md/sub-05_추석_이벤트_기획서_마비노기_모바일.md",
+      "title": "마비노기 모바일 추석 이벤트 기획",
+      "gallery": [
+        {
+          "src": "assets/chuseok/chuseok-attendance-ui.png",
+          "alt": "추석 14일 출석 이벤트 UI 목업",
+          "caption": "한복 차림 NPC와 보따리 고양이 상인이 등장하는 14일 추석 출석 이벤트 UI 목업 (생성형 AI 시안)"
+        },
+        {
+          "src": "assets/chuseok/chuseok-merchant-npc.png",
+          "alt": "보따리 고양이 상인 NPC 대화 목업",
+          "caption": "추석 이벤트 재화 교환을 담당하는 보따리 고양이 상인 NPC 인게임 대화 목업"
+        },
+        {
+          "src": "assets/chuseok/chuseok-songpyeon-tooltip.png",
+          "alt": "추석 이벤트 아이템 송편 툴팁 UI 목업",
+          "caption": "생활 채집·가공으로 얻는 명절 재료 아이템 툴팁 UI 목업"
+        },
+        {
+          "src": "assets/chuseok/chuseok-rabbit-mount.png",
+          "alt": "추석 한정 보상 달맞이 토끼 콘셉트 시안",
+          "caption": "연휴 리텐션을 위한 한정 외형 보상 콘셉트 시안"
+        },
+        {
+          "src": "assets/chuseok/chuseok-hanbok-costume.png",
+          "alt": "추석 달빛 한복 의상 콘셉트 시안",
+          "caption": "명절 분위기를 전달하기 위해 제작한 한정 의상 콘셉트 시안"
+        }
+      ],
+      "missingGallery": false
+    },
+    {
+      "route": "projects/sub-06-winter.html",
+      "source": "docs/portfolio_md/sub-06_겨울_이벤트_기획서_마비노기_모바일.md",
+      "title": "마비노기 모바일 겨울 이벤트 기획",
+      "gallery": [
+        {
+          "src": "assets/winter/winter-landing-main.png",
+          "alt": "겨울 이벤트 다시 쓰는 약속 랜딩 페이지 메인 시안",
+          "caption": "연말 이벤트 다시 쓰는 약속 랜딩 페이지 메인 비주얼 시안"
+        },
+        {
+          "src": "assets/winter/winter-landing-coupon.png",
+          "alt": "겨울 이벤트 감사 선물 상자 쿠폰 페이지 시안",
+          "caption": "소통 방송 쿠폰으로 지급하는 감사 선물 상자 구성 안내 페이지 시안"
+        },
+        {
+          "src": "assets/winter/winter-landing-ost.png",
+          "alt": "마음을 잇는 선물 스페셜 음원 공개 페이지 시안",
+          "caption": "예산을 집중 투자한 연말 오리지널 OST·연주 악보 3종 공개 페이지 시안"
+        },
+        {
+          "src": "assets/winter/winter-snow-golem.png",
+          "alt": "스노우 미스틱 골렘 보스 콘셉트",
+          "caption": "기존 골렘 에셋 리텍스처링으로 비용을 압축한 보스 스노우 미스틱 골렘 콘셉트"
+        },
+        {
+          "src": "assets/winter/winter-mystic-key.png",
+          "alt": "미스틱 던전 차원의 열쇠 아이템 툴팁 시안",
+          "caption": "크리스마스 미스틱 던전 진입용 아이템 툴팁 시안"
+        }
+      ],
+      "missingGallery": false
+    },
+    {
+      "route": "projects/sub-07-maple.html",
+      "source": "docs/portfolio_md/sub-07_메이플_키우기_데이터_분석.md",
+      "title": "메이플 키우기 데이터 분석",
+      "gallery": [
+        {
+          "src": "assets/maple/maple-growth-dashboard.png",
+          "alt": "4개 레벨 계층 14일 성장 지표 대시보드",
+          "caption": "4개 레벨 계층의 14일간 일별 지표를 시계열 차트와 표로 정리한 분석 대시보드"
+        },
+        {
+          "src": "assets/maple/maple-excel-log.png",
+          "alt": "레벨 계층별 일일 로깅 마스터 시트",
+          "caption": "레벨·공격력·치명타·표기 전투력·실제 데미지를 동일 기준으로 기록한 일별 로깅 마스터 시트"
+        },
+        {
+          "src": "assets/maple/maple-dps-analysis.png",
+          "alt": "치명적인 피해 및 DPS 분석 화면",
+          "caption": "실제 사냥 화력(DPS)과 피해량 구성을 확인하기 위해 수집한 인게임 데미지 분석 화면"
+        },
+        {
+          "src": "assets/maple/maple-arena-delay-chart.png",
+          "alt": "필드 대 아레나 진입 프로세스 타임라인 차트",
+          "caption": "필드와 아레나 진입 시 서버 응답·UI 대기 구간을 비교한 프로세스 타임라인 (QA 관점)"
+        },
+        {
+          "src": "assets/maple/maple-relic-preset.png",
+          "alt": "장착 유물 프리셋 화면",
+          "caption": "성장 병목 진단을 위해 기록한 장비·유물 구성 화면"
+        }
+      ],
+      "missingGallery": false
+    },
+    {
+      "route": "projects/sub-08-limbus-analysis.html",
+      "source": "docs/portfolio_md/sub-08_림버스_컴퍼니_거울던전_클리어_타임_분석.md",
+      "title": "림버스 거울던전 클리어 타임 분석",
+      "gallery": [
+        {
+          "src": "assets/limbus-analysis/limbus-keyword-comparison.png",
+          "alt": "8종 키워드 덱 전투 1회당 평균 시간과 비전투 시간 비교",
+          "caption": "원본 보고서 통합 통계: 색욕 출혈 평균 전투 1분 6초, 화상 1분 11초. 누적 전투 시간과 구분합니다."
+        },
+        {
+          "src": "assets/limbus-analysis/limbus-burn-timing.png",
+          "alt": "화상 덱 층별 전투·비전투 시간과 총 25분 49초 기록",
+          "caption": "화상 원본 기록: 전투 합계 17분 43초 + 비전투 8분 6초 = 총 25분 49초"
+        },
+        {
+          "src": "assets/limbus-analysis/limbus-bleed-timing.png",
+          "alt": "색욕 출혈 덱 층별 기록과 총 28분 36초 클리어 시간",
+          "caption": "색욕 출혈 원본 기록: 전투 합계 18분 46초 + 비전투 9분 50초 = 총 28분 36초"
+        },
+        {
+          "src": "assets/limbus-analysis/limbus-charge-timing.png",
+          "alt": "충전 덱 층별 측정 시트와 전투 시간 차트",
+          "caption": "충전 덱 원본 기록: 층별 시간·전투 횟수·사용 인격을 함께 정리한 측정 시트"
+        },
+        {
+          "src": "assets/limbus-analysis/limbus-dungeon-select.png",
+          "alt": "림버스 컴퍼니 거울 던전 노말 4층 선택 화면",
+          "caption": "분석 대상 콘텐츠: 거울 던전 시뮬레이션 노말 4층 선택 화면"
+        }
+      ],
+      "missingGallery": false
+    },
+    {
+      "route": "projects/sub-09-wow.html",
+      "source": "docs/portfolio_md/sub-09_WOW_레벨링_데이터_분석.md",
+      "title": "WOW 레벨링 데이터 분석",
+      "gallery": [
+        {
+          "src": "assets/wow/wow-test-characters.png",
+          "alt": "실험용 종족·직업 캐릭터 생성 목록",
+          "caption": "종족·직업 변인 실험을 위해 생성한 테스트 캐릭터 목록 화면"
+        },
+        {
+          "src": "assets/wow/wow-server-control.png",
+          "alt": "서버 인구 밀도 비교를 위한 서버 선택 화면",
+          "caption": "1단계 실험: 인구 과밀 서버와 쾌적 서버를 비교하기 위한 서버 선택 화면"
+        },
+        {
+          "src": "assets/wow/wow-addons-setup.png",
+          "alt": "이동 거리 및 레벨 타이밍 측정 애드온 설치 화면",
+          "caption": "구간별 레벨링 시간과 누적 이동 거리(Mile)를 기록하기 위해 통일 설치한 측정 애드온"
+        },
+        {
+          "src": "assets/wow/wow-exiles-reach.png",
+          "alt": "추방자의 해안 시작 지역 화면",
+          "caption": "1~10레벨 탈것 불가 도보 구간인 시작 지역 추방자의 해안"
+        },
+        {
+          "src": "assets/wow/wow-dragonriding.png",
+          "alt": "영웅 직업 드랙티르 비행 화면",
+          "caption": "4단계 번외 비교군으로 분리한 영웅 직업 드랙티르의 비행 이동"
+        }
+      ],
+      "missingGallery": false
+    },
+    {
+      "route": "projects/sub-10-emoticons.html",
+      "source": "docs/portfolio_md/sub-10_이모티콘_제작.md",
+      "title": "개발자 공감 이모티콘 제작",
+      "gallery": [
+        {
+          "src": "assets/emoticons/emoticon-15-grid.jpg",
+          "alt": "개발자 공감 이모티콘 15종 전체 시트",
+          "caption": "단독 감정 표현과 연속 전송 시퀀스를 함께 배치한 15종 이모티콘 완성 시트"
+        },
+        {
+          "src": "assets/emoticons/emoticon-characters.jpg",
+          "alt": "준수와 엔진 사랑단 캐릭터 설정 시트",
+          "caption": "낙천적인 메인 캐릭터 '준수'와 매사에 부정적인 '엔진 사랑단'의 캐릭터 설정·스토리 시트"
+        },
+        {
+          "src": "assets/emoticons/emoticon-linked-highlight.jpg",
+          "alt": "연속 전송 시퀀스 및 개발자 밈 이모티콘",
+          "caption": "연달아 보내면 콩트가 완성되는 연계 시퀀스와 멀?록(malloc) 같은 전공생 밈 이모티콘"
+        },
+        {
+          "src": "assets/emoticons/emoticon-full-sheet.jpg",
+          "alt": "이모티콘 최종 제출 전체 시트",
+          "caption": "캐릭터 설정과 15종 이모티콘을 한 장에 정리한 최종 제출 시트"
+        }
+      ],
+      "missingGallery": false
+    }
+  ]
+}

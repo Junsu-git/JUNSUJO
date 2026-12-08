@@ -1,14 +1,13 @@
 <!doctype html>
-<html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>누리살이 | 조준수 포트폴리오</title><meta name="description" content="7단계 곡물 가공과 운반 대기열, 강화·도감 수집을 연결한 2D 방치형 게임입니다. GameAIfy AI 기술상을 수상했습니다."><script src="../assets/js/theme-init.js"></script><link rel="stylesheet" href="../assets/css/portfolio-system.css"><link rel="stylesheet" href="../assets/css/project-detail.css"></head><body><a class="skip-link" href="#main-content">본문 바로가기</a><header class="mobile-header"><a class="back-link-btn" href="../index.html#projects">← 프로젝트 목록</a><span class="header-caption">JUNSU JO / PORTFOLIO</span></header><div class="detail-layout-container"><aside class="toc-rail-container" aria-label="페이지 목차"><div class="toc-rail-title">ON THIS PAGE</div><nav class="toc-track-line" aria-label="상세 목차"><a class="toc-item-link" href="#overview">1. 프로젝트 쇼케이스</a><a class="toc-item-link" href="#core">2. 내가 만든 핵심</a><a class="toc-item-link" href="#troubleshooting">3. 문제 해결 이야기</a><a class="toc-item-link" href="#result">4. 결과물 &amp; 회고</a></nav></aside><main class="detail-main-content" id="main-content"><div class="detail-page-heading"><span class="eyebrow">PROJECT 02 · UNITY 2D IDLE GAME</span><h1>누리살이</h1><p class="detail-sub-title">수확한 벼를 7단계 건물로 옮겨 다듬고 도감을 모으는 2D 방치형 게임입니다.</p></div>
-
+<html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>누리살이 | 조준수 포트폴리오</title><meta name="description" content="오염된 대지에서 수확한 청벼를 7단계 건물과 운반 대기열로 정제하고 도감을 채워 나가는 2D 방치형 시뮬레이션 게임입니다. GameAIfy 2025 AI 기술상 수상작."><script src="../assets/js/theme-init.js"></script><link rel="stylesheet" href="../assets/css/portfolio-system.css"><link rel="stylesheet" href="../assets/css/project-detail.css"></head><body><a class="skip-link" href="#main-content">본문 바로가기</a><header class="mobile-header"><a class="back-link-btn" href="../index.html#projects">← 프로젝트 목록</a><span class="header-caption">JUNSU JO / PORTFOLIO</span></header><div class="detail-layout-container"><aside class="toc-rail-container" aria-label="페이지 목차"><div class="toc-rail-title">ON THIS PAGE</div><nav class="toc-track-line" aria-label="상세 목차"><a class="toc-item-link" href="#overview">1. 프로젝트 쇼케이스</a><a class="toc-item-link" href="#intent">2. 기획 의도</a><a class="toc-item-link" href="#architecture">3. 핵심 시스템 &amp; 아키텍처</a><a class="toc-item-link" href="#code-habits">4. 설계 습관 노트</a><a class="toc-item-link" href="#troubleshooting">5. 문제 해결</a><a class="toc-item-link" href="#deliverables">6. 결과물</a><a class="toc-item-link" href="#retrospective">7. 회고</a></nav></aside><main class="detail-main-content" id="main-content"><div class="detail-page-heading"><span class="eyebrow">PROJECT 02 · UNITY 2D IDLE GAME</span><h1>누리살이</h1><p class="detail-sub-title">오염된 대지에서 수확한 마법의 '청벼'를 7단계 건물과 운반 대기열(BuildingQueue)로 정제하고 도감을 채워 나가는 2D 방치형 시뮬레이션 게임입니다. (GameAIfy 2025 AI 기술상 수상)</p></div>
 
 <section class="steam-showcase-card" id="overview" aria-label="프로젝트 쇼케이스 및 프로필">
   <div class="steam-header-bar">
     <div class="steam-title-group">
-      <div class="steam-app-icon"><span>P02</span></div>
+      <div class="steam-app-icon"><img src="../assets/nuri/nuri-protagonist.jpg" alt="누리살이 주인공 캐릭터"></div>
       <div class="steam-title-copy">
         <h2>누리살이</h2>
-        <p>Unity 6.0 · 2D 방치형 시뮬레이션</p>
+        <p>Unity 6 · 2D 물류 자동화 방치형 시뮬레이션 · GameAIfy AI 기술상</p>
       </div>
     </div>
     <span class="detail-section-badge">01 · OVERVIEW</span>
@@ -16,72 +15,219 @@
   <div class="steam-showcase-grid">
     <div class="steam-gallery">
       <div class="steam-stage">
-        <div class="steam-stage-empty"><strong>갤러리 · 영상 준비 중</strong>실제 플레이 영상과 핵심 스크린샷을 이곳에 순서대로 채울 예정입니다.</div>
+        <img src="../assets/nuri/nuri-shop-slicing.png" alt="AI 원본 SHOP UI와 부품 단위 슬라이싱 후가공 비교">
+        <button class="steam-nav-btn" type="button" data-steam-prev aria-label="이전 이미지">‹</button>
+        <button class="steam-nav-btn" type="button" data-steam-next aria-label="다음 이미지">›</button>
       </div>
-      <div class="steam-caption-bar"><span class="steam-caption-text">이미지 및 영상 추가 예정</span><span class="steam-counter">0 / 0</span></div></div>
+      <div class="steam-caption-bar"><span class="steam-caption-text">AI 통짜 SHOP UI 원본(좌)을 외곽선 기준으로 분해·슬라이싱해 UGUI 조립형 부품(우)으로 변환한 파이프라인</span><span class="steam-counter">1 / 5</span></div>
+      <div class="steam-thumbs" aria-label="갤러리 리스트"><button type="button" class="steam-thumb" data-src="../assets/nuri/nuri-shop-slicing.png" data-alt="AI 원본 SHOP UI와 부품 단위 슬라이싱 후가공 비교" data-caption="AI 통짜 SHOP UI 원본(좌)을 외곽선 기준으로 분해·슬라이싱해 UGUI 조립형 부품(우)으로 변환한 파이프라인" aria-pressed="true"><img src="../assets/nuri/nuri-shop-slicing.png" alt="SHOP UI 슬라이싱 비교"></button><button type="button" class="steam-thumb" data-src="../assets/nuri/nuri-spirit-and-cards.png" data-alt="농장 수확 정령 및 도감 카드 UI 리소스" data-caption="청벼를 수확하는 농장 정령 캐릭터와 클립 스튜디오 후가공을 거친 도감·아이콘 카드 파츠" aria-pressed="false"><img src="../assets/nuri/nuri-spirit-and-cards.png" alt="농장 정령 및 카드 파츠"></button><button type="button" class="steam-thumb" data-src="../assets/nuri/nuri-dialogue-ui.jpg" data-alt="누리살이 인게임 선형 미션 대화 연출 화면" data-caption="슬라이싱한 목재 UGUI 패널을 적용한 인게임 선형 스토리 대화 화면" aria-pressed="false"><img src="../assets/nuri/nuri-dialogue-ui.jpg" alt="인게임 대화 UI 화면"></button><button type="button" class="steam-thumb" data-src="../assets/nuri/nuri-protagonist.jpg" data-alt="Creative Reference 기반 주인공 캐릭터 원화" data-caption="Creative Reference 파생 모션 제작의 기준이 된 주인공 캐릭터 아트워크" aria-pressed="false"><img src="../assets/nuri/nuri-protagonist.jpg" alt="주인공 캐릭터 원화"></button><button type="button" class="steam-thumb" data-src="../assets/nuri/nuri-gameaify-workspace.jpg" data-alt="GameAIfy 에셋 생성 및 관리 워크스페이스 증빙" data-caption="공모전 기술 증빙으로 제출한 GameAIfy 에셋 생성·분류 워크스페이스" aria-pressed="false"><img src="../assets/nuri/nuri-gameaify-workspace.jpg" alt="GameAIfy 에셋 워크스페이스"></button></div>
+    </div>
     <div class="steam-meta-panel">
-      <div class="steam-meta-block"><span class="steam-meta-label">프로젝트 목표</span><p class="steam-meta-text">황폐해진 땅에서 청벼를 수확해 7단계 건물로 가공하고 도감을 모으는 2D 방치형 게임을 2인 팀으로 끝까지 완성하는 것이 목표였습니다.</p></div>
-      <div class="steam-meta-block"><span class="steam-meta-label">기간</span><p class="steam-meta-text">2025.06 ~ 2025.08 (집중 개발 07.15 ~ 08.31 · 수상 09.15)</p></div>
-      <div class="steam-meta-block"><span class="steam-meta-label">장르</span><div class="steam-genre-chips"><span class="steam-genre-chip">#2D 방치형</span><span class="steam-genre-chip">#경영 시뮬레이션</span><span class="steam-genre-chip">#수집형</span></div></div>
-      <div class="steam-meta-block"><span class="steam-meta-label">역할</span><p class="steam-meta-text">2인 팀 (현명한 청년들) · PM / 메인 C# 프로그래머 (전체 루프 기획, 대기열·세이브·강화소·미션 구현)</p></div>
-          <div class="steam-meta-block"><span class="steam-meta-label">핵심 결론</span><p class="steam-meta-text">PC 실행 빌드를 완성하고, AI 에셋 한계를 후가공 파이프라인으로 극복해 GameAIfy AI 기술상을 수상했습니다.</p></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">프로젝트 목표</span><p class="steam-meta-text">방학 기간 2인 소규모 팀이라는 리소스 한계 속에서, 단순 클릭이 아닌 7단계 물류 이동·가공이 맞물려 돌아가는 2D 방치형 게임을 끝까지 완성해 공모전에 출품하는 것이 목표였습니다.</p></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">기간</span><p class="steam-meta-text">2025.06 ~ 2025.08 (집중 개발 07.15 ~ 08.31 · 수상 2025.09.15)</p></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">장르</span><div class="steam-genre-chips"><span class="steam-genre-chip">#2D 방치형</span><span class="steam-genre-chip">#물류 자동화</span><span class="steam-genre-chip">#도감 수집</span><span class="steam-genre-chip">#AI 파이프라인</span></div></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">역할</span><p class="steam-meta-text">2인 팀(현명한 청년들) · PM / 메인 C# 프로그래머 (전체 루프 기획, ScriptableObject 데이터 분리, BuildingQueue 7단계 물류 전이·강화소·도감·선형 미션·오프라인 보상·세이브 전담 구현)</p></div>
+      <div class="steam-meta-block"><span class="steam-meta-label">핵심 결론</span><p class="steam-meta-text">99.3MB PC 실행 빌드와 플레이 영상을 완주하고, 생성형 AI 리소스의 실무 적용 한계를 후가공 파이프라인으로 돌파해 앵커노드 주최 GameAIfy 공모전 2025 AI 기술상을 수상했습니다.</p></div>
     </div>
   </div>
 </section>
 
-<section class="detail-section-card editorial-body" id="core">
-  <div class="detail-section-header"><h2>내가 만든 핵심 기능</h2><span class="detail-section-badge">02 · ARCHITECTURE &amp; C#</span></div>
+<section class="detail-section-card editorial-body" id="intent">
+  <div class="detail-section-header"><h2>기획 의도</h2><span class="detail-section-badge">02 · INTENT</span></div>
+  <p>평소 즐겨 하던 '마비노기 모바일'의 채집·가공 생활 콘텐츠에서 아이디어를 얻었습니다. 바쁜 일상 속에서도 화면을 켜두기만 하면 내가 키운 일꾼들이 분주하게 곡물을 나르고, 공정이 한 단계씩 업그레이드될 때마다 눈에 보이는 물류 라인이 풍성해지는 힐링 방치형 게임을 만들고 싶었습니다.</p>
   <div class="easy-box-grid">
-    <div class="easy-box">
-      <span class="easy-box-title">1) 7단계 곡물 가공 &amp; 대기열(BuildingQueue)</span>
-      <p>수확 → 건조 → 탈곡 → 왕겨 제거 → 미강 제거 → 세척·살균 → 마법 부여로 이어집니다. 이전 건물에서 나온 곡물을 운반 알바가 주워 다음 건물 줄(<code>BuildingQueue</code>)에 넣어줍니다.</p>
+    <div class="easy-box"><span class="easy-box-title">숫자만 오르는 클리커를 넘어선 물류 라인</span><p>버튼만 연타해 숫자를 불리는 대신, 수확한 청벼가 7단계 건물을 거치며 실제로 운반·정제되는 시각적 자동화 재미를 중심에 두었습니다.</p></div>
+    <div class="easy-box"><span class="easy-box-title">황폐한 땅을 되살리는 '청벼' 세계관</span><p>마력 폭주로 오염된 대지에서 정화의 힘을 지닌 '청벼'를 수확해 건조·탈곡·세척·마법 부여까지 정제하며 생태계를 복원하는 서사를 담았습니다.</p></div>
+    <div class="easy-box"><span class="easy-box-title">2인 팀 한계를 깨는 AI 후가공 파이프라인</span><p>생성형 AI가 뽑아낸 결과물을 그대로 쓰지 않고, 외곽선 통제·부품 슬라이싱·파생 프레임 기법으로 엔진 규격에 맞게 재조립했습니다.</p></div>
+    <div class="easy-box"><span class="easy-box-title">도감 수집과 8챕터 선형 미션 동기</span><p>상위 공정으로 전이될수록 희귀 등급 곡물이 도감에 해금되고, 선형 미션 대화가 열리며 다음 단계 건물을 열어야 할 명확한 목표를 제공합니다.</p></div>
+  </div>
+</section>
+
+<section class="detail-section-card editorial-body" id="architecture">
+  <div class="detail-section-header"><h2>핵심 시스템 &amp; 아키텍처</h2><span class="detail-section-badge">03 · CORE MECHANICS</span></div>
+  <div class="easy-box-grid">
+    <article class="mechanic-visual-card">
+      <div class="mechanic-diagram" aria-hidden="true">
+        <svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg">
+          <rect x="14" y="28" width="76" height="36" rx="6" fill="var(--panel)" stroke="var(--line-strong)" stroke-width="1.3"/>
+          <text x="52" y="50" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--text)">1. 논 수확</text>
+          <path d="M90 46h12" stroke="var(--blue-text)" stroke-width="1.6"/>
+          <rect x="102" y="28" width="76" height="36" rx="6" fill="var(--panel)" stroke="var(--line-strong)" stroke-width="1.3"/>
+          <text x="140" y="50" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--text)">2. 건조</text>
+          <path d="M178 46h12" stroke="var(--blue-text)" stroke-width="1.6"/>
+          <rect x="190" y="28" width="76" height="36" rx="6" fill="var(--panel)" stroke="var(--line-strong)" stroke-width="1.3"/>
+          <text x="228" y="50" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--text)">3. 탈곡</text>
+          <path d="M266 46h12" stroke="var(--blue-text)" stroke-width="1.6"/>
+          <rect x="278" y="28" width="68" height="36" rx="6" fill="var(--panel)" stroke="var(--line-strong)" stroke-width="1.3"/>
+          <text x="312" y="50" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">4. 왕겨제거</text>
+          <path d="M312 64v18H60v14" fill="none" stroke="var(--blue-text)" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <rect x="20" y="96" width="88" height="38" rx="6" fill="var(--panel)" stroke="var(--line-strong)" stroke-width="1.3"/>
+          <text x="64" y="119" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--text)">5. 미강 제거</text>
+          <path d="M108 115h16" stroke="var(--blue-text)" stroke-width="1.6"/>
+          <rect x="124" y="96" width="88" height="38" rx="6" fill="var(--panel)" stroke="var(--line-strong)" stroke-width="1.3"/>
+          <text x="168" y="119" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--text)">6. 세척·살균</text>
+          <path d="M212 115h16" stroke="var(--blue-text)" stroke-width="1.6"/>
+          <rect x="228" y="94" width="116" height="42" rx="7" fill="var(--gold-subtle)" stroke="var(--gold-text)" stroke-width="1.6"/>
+          <text x="286" y="113" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--gold-text)">7. 마법 부여</text>
+          <text x="286" y="128" text-anchor="middle" font-size="8.8" fill="var(--text-sub)">최상위 도감 해금</text>
+          <text x="180" y="160" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--blue-text)">건물 강화 시 가공 단가 상승 + 상위 공정 전이(Transfer) 확률 증가</text>
+        </svg>
+      </div>
+      <div class="mechanic-card-body">
+        <span class="easy-box-title">1) 7단계 곡물 도정 &amp; 확률 전이 파이프라인</span>
+        <p>논에서 수확한 청벼는 7단계 건물을 거칠수록 가치와 희귀 도감 등장 확률이 높아집니다. 건물을 강화하면 가공 단가뿐 아니라 다음 공정으로 넘어가는 전이 확률이 함께 오릅니다.</p>
+      </div>
+    </article>
+
+    <article class="mechanic-visual-card">
+      <div class="mechanic-diagram" aria-hidden="true">
+        <svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg">
+          <rect x="16" y="64" width="86" height="52" rx="8" fill="var(--panel)" stroke="var(--line-strong)" stroke-width="1.4"/>
+          <text x="59" y="86" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">운반 알바 AI</text>
+          <text x="59" y="102" text-anchor="middle" font-size="8.8" fill="var(--muted)">드랍 곡물 픽업</text>
+          <path d="M102 90h24m-5-5 5 5-5 5" fill="none" stroke="var(--blue-text)" stroke-width="1.8" stroke-linecap="round"/>
+          <rect x="128" y="56" width="96" height="68" rx="8" fill="var(--blue-subtle)" stroke="var(--blue-text)" stroke-width="1.5"/>
+          <text x="176" y="80" text-anchor="middle" font-size="10" font-weight="700" fill="var(--blue-text)">BuildingQueue</text>
+          <rect x="140" y="92" width="18" height="18" rx="3" fill="var(--panel)" stroke="var(--blue-text)"/>
+          <rect x="162" y="92" width="18" height="18" rx="3" fill="var(--panel)" stroke="var(--blue-text)"/>
+          <rect x="184" y="92" width="18" height="18" rx="3" fill="var(--panel)" stroke="var(--blue-text)"/>
+          <path d="M224 72h22M224 108h22" fill="none" stroke="var(--line-strong)" stroke-width="1.5"/>
+          <rect x="246" y="34" width="98" height="46" rx="7" fill="var(--green-subtle)" stroke="var(--green-text)" stroke-width="1.4"/>
+          <text x="295" y="54" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--green-text)">슬롯 여유 시</text>
+          <text x="295" y="69" text-anchor="middle" font-size="8.8" fill="var(--text-sub)">큐 등록 · 정제 진행</text>
+          <rect x="246" y="98" width="98" height="50" rx="7" fill="var(--gold-subtle)" stroke="var(--gold-text)" stroke-width="1.4"/>
+          <text x="295" y="117" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--gold-text)">큐 만석(Full) 시</text>
+          <text x="295" y="132" text-anchor="middle" font-size="8.6" fill="var(--text-sub)">재시도 후 즉시 환산</text>
+        </svg>
+      </div>
+      <div class="mechanic-card-body">
+        <span class="easy-box-title">2) 운반 알바 픽업과 BuildingQueue 만석 방어</span>
+        <p>후반부 배출 속도가 빨라져 다음 건물의 <code>BuildingQueue</code>가 가득 찼을 때 알바가 멈추거나 곡물이 증발하지 않도록, 대기 재시도 후 해당 단계 가치의 재화로 즉시 환산하는 방어 로직을 넣었습니다.</p>
+      </div>
+    </article>
+
+    <article class="mechanic-visual-card">
+      <div class="mechanic-diagram" aria-hidden="true">
+        <svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg">
+          <rect x="18" y="28" width="136" height="54" rx="8" fill="var(--panel)" stroke="var(--blue-text)" stroke-width="1.4"/>
+          <text x="86" y="49" text-anchor="middle" font-size="10" font-weight="700" fill="var(--blue-text)">ScriptableObject</text>
+          <text x="86" y="66" text-anchor="middle" font-size="8.8" fill="var(--text-sub)">건물·알바 불변 기본 스펙</text>
+          <rect x="18" y="98" width="136" height="54" rx="8" fill="var(--panel)" stroke="var(--gold-text)" stroke-width="1.4"/>
+          <text x="86" y="119" text-anchor="middle" font-size="10" font-weight="700" fill="var(--gold-text)">Runtime Save Data</text>
+          <text x="86" y="136" text-anchor="middle" font-size="8.8" fill="var(--text-sub)">레벨·재화·도감·미접속 시간</text>
+          <path d="M154 55h34v35M154 125h34V90M188 90h20" fill="none" stroke="var(--blue-text)" stroke-width="1.6"/>
+          <rect x="208" y="42" width="134" height="96" rx="10" fill="var(--blue-subtle)" stroke="var(--blue-text)" stroke-width="1.5"/>
+          <text x="275" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="var(--blue-text)">통합 Forge UI</text>
+          <text x="275" y="88" text-anchor="middle" font-size="9.2" fill="var(--text)">클리커 효율 강화</text>
+          <text x="275" y="105" text-anchor="middle" font-size="9.2" fill="var(--text)">건물 처리·전이율 강화</text>
+          <text x="275" y="122" text-anchor="middle" font-size="9.2" fill="var(--text)">운반 알바 속도·인원 강화</text>
+        </svg>
+      </div>
+      <div class="mechanic-card-body">
+        <span class="easy-box-title">3) ScriptableObject 템플릿 분리 &amp; 통합 강화소(Forge UI)</span>
+        <p>건물 7종과 일꾼의 불변 기본 스펙은 <code>ScriptableObject</code>에 두고, 실시간 레벨·재화·오프라인 시간만 세이브로 분리해 밸런스 패치 시에도 세이브 호환성이 깨지지 않도록 설계했습니다.</p>
+      </div>
+    </article>
+
+    <article class="mechanic-visual-card">
+      <div class="mechanic-diagram" aria-hidden="true">
+        <svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg">
+          <rect x="16" y="48" width="90" height="84" rx="8" fill="var(--panel)" stroke="var(--line-strong)" stroke-width="1.4"/>
+          <text x="61" y="74" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">생성형 AI 원본</text>
+          <text x="61" y="92" text-anchor="middle" font-size="8.8" fill="var(--muted)">통짜 UI 비트맵</text>
+          <text x="61" y="108" text-anchor="middle" font-size="8.8" fill="var(--muted)">정지 캐릭터 원화</text>
+          <path d="M106 90h20m-5-5 5 5-5 5" fill="none" stroke="var(--blue-text)" stroke-width="1.8" stroke-linecap="round"/>
+          <rect x="130" y="22" width="212" height="40" rx="7" fill="var(--panel)" stroke="var(--blue-text)" stroke-width="1.3"/>
+          <text x="236" y="40" text-anchor="middle" font-size="9.6" font-weight="700" fill="var(--blue-text)">Bold Outline + 부품 슬라이싱</text>
+          <text x="236" y="54" text-anchor="middle" font-size="8.6" fill="var(--text-sub)">해상도 대응 모듈형 UGUI 조립</text>
+          <rect x="130" y="70" width="212" height="40" rx="7" fill="var(--panel)" stroke="var(--green-text)" stroke-width="1.3"/>
+          <text x="236" y="88" text-anchor="middle" font-size="9.6" font-weight="700" fill="var(--green-text)">Creative Reference + Cartoon FX</text>
+          <text x="236" y="102" text-anchor="middle" font-size="8.6" fill="var(--text-sub)">Open Pose 부재 극복 파생 작업 모션</text>
+          <rect x="130" y="118" width="212" height="40" rx="7" fill="var(--gold-subtle)" stroke="var(--gold-text)" stroke-width="1.4"/>
+          <text x="236" y="136" text-anchor="middle" font-size="9.6" font-weight="700" fill="var(--gold-text)">Udio AI 사운드 + 엔진 최적화</text>
+          <text x="236" y="150" text-anchor="middle" font-size="8.6" fill="var(--text-sub)">GameAIfy 공모전 AI 기술상 수상</text>
+        </svg>
+      </div>
+      <div class="mechanic-card-body">
+        <span class="easy-box-title">4) 생성형 AI 한계 돌파 후가공 파이프라인</span>
+        <p>굵은 외곽선 프롬프트 + 클립 스튜디오 부품 슬라이싱으로 가변 크기 UGUI를 조립하고, <code>Creative Reference</code> 파생 프레임과 파티클 결합으로 작업 애니메이션을 완성해 AI 기술상을 수상했습니다.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="detail-section-card editorial-body" id="code-habits">
+  <div class="detail-section-header"><h2>인사팀 · 기술면접관 시선의 코드·설계 습관 노트</h2><span class="detail-section-badge">CODE &amp; DESIGN HABITS</span></div>
+  <p>공모전 제출 기술 증빙(<code>현명한 청년들_증빙자료.pdf</code> 개발일지 <code>07.15 ~ 08.31</code>)과 아키텍처 회고에서 검증된 설계 습관과 차기작으로의 발전 궤적입니다.</p>
+  <div class="code-habit-stack">
+    <div class="rule-icon-card">
+      <div class="rule-icon-box"><span class="rule-icon-num">01</span></div>
+      <div class="rule-icon-content">
+        <span class="easy-box-title">정적 밸런스 템플릿(SO)과 동적 유저 상태(Save)를 개발 첫 주에 먼저 분리하는 습관</span>
+        <p><code>MonoBehaviour</code> 필드에 기본 능력치와 현재 강화 레벨을 뒤섞지 않고, 첫 마일스톤(<code>07.15 ~ 07.25</code>)부터 건물·일꾼 템플릿과 런타임 진행 데이터를 분리해 8챕터 선형 미션과 오프라인 보상 정산을 안정적으로 확장했습니다.</p>
+      </div>
     </div>
-    <div class="easy-box">
-      <span class="easy-box-title">2) 기본 정보와 저장 데이터 분리</span>
-      <p>건물과 알바의 기본 능력치는 변하지 않는 틀(<code>ScriptableObject</code>)에 두고, 플레이하면서 바뀌는 레벨·돈·해금 기록만 따로 저장해 밸런스 수정이 편하게 만들었습니다.</p>
+    <div class="rule-icon-card">
+      <div class="rule-icon-box"><span class="rule-icon-num">02</span></div>
+      <div class="rule-icon-content">
+        <span class="easy-box-title">장시간 방치·초기화에서 터지는 병목과 잔존 데이터 엣지 케이스를 끝까지 막는 습관</span>
+        <p>큐 초과 시 즉시 재화 환산 폴백, 세이브 초기화 시 이전 세션 잔존 해금 상태 클렌징, 선형 미션 보상 중복 수령 방지 플래그 등 장시간 실행·재시작 시 발생하는 예외 시나리오를 출시 전 폴리싱 주간에 집중 방어했습니다.</p>
+      </div>
     </div>
-    <div class="easy-box">
-      <span class="easy-box-title">3) 강화소(Forge UI) · 도감 · 미션 체인</span>
-      <p>건물을 누르면 열리는 강화소에서 클리커·건물·알바를 한꺼번에 업그레이드합니다. 미션을 깨면 NPC 대화가 이어지고, 끈 시간만큼 오프라인 보상도 계산해 줍니다.</p>
-    </div>
-    <div class="easy-box">
-      <span class="easy-box-title">4) 2인 팀을 위한 AI 에셋 제작 파이프라인</span>
-      <p>그림은 <code>GameAIfy</code> + 클립 스튜디오로, 배경음과 효과음은 <code>Udio AI</code>로 만들어 2명만으로도 모든 화면과 소리를 채웠습니다.</p>
+    <div class="rule-icon-card">
+      <div class="rule-icon-box"><span class="rule-icon-num">03</span></div>
+      <div class="rule-icon-content">
+        <span class="easy-box-title">수동 UI 갱신(Load 직접 호출)의 결합도 문제를 3학년 이벤트·MVVM 아키텍처로 진화시킨 학습력</span>
+        <p>재화나 레벨이 바뀔 때마다 UI 갱신 메서드를 직접 호출하며 겪었던 높은 결합도를 정확히 진단하고, 이 경험을 발판 삼아 3학년 <code>내 약국에는 정상이 없다</code>(C# <code>event</code> 브로드캐스팅)와 <code>비드 앤 디펜스</code>(<code>R3</code> 기반 MVVM)로 UI 결합도를 단계적으로 끊어냈습니다.</p>
+      </div>
     </div>
   </div>
-  <p><em>※ 향후 이 섹션에서 <code>BuildingQueue</code>, 데이터 저장, 미션 체인 C# 코드 리뷰 페이지로 바로 연결할 예정입니다.</em></p>
 </section>
 
 <section class="detail-section-card editorial-body" id="troubleshooting">
-  <div class="detail-section-header"><h2>문제 해결 이야기</h2><span class="detail-section-badge">03 · TROUBLESHOOTING</span></div>
+  <div class="detail-section-header"><h2>직면한 문제와 해결책</h2><span class="detail-section-badge">04 · TROUBLESHOOTING</span></div>
   <div class="easy-box-grid">
     <div class="easy-box">
-      <span class="easy-box-title">사례 1. AI가 통짜 그림으로만 UI와 캐릭터를 주던 문제</span>
+      <span class="easy-box-title">사례 1. AI 통짜 UI 비트맵 한계와 Open Pose 부재로 인한 모션 제작 난관</span>
       <ul>
-        <li><strong>무슨 문제?</strong> AI가 버튼과 글자를 한 장의 그림으로 묶어 버려서 Unity에서 버튼 크기를 늘릴 수 없었고, 캐릭터 움직임도 만들기 어려웠습니다.</li>
-        <li><strong>어떻게 고쳤나?</strong> '굵은 선' 조건으로 뽑은 뒤 클립 스튜디오에서 테두리별로 잘라 조립형 UI로 바꿨고, 같은 캐릭터를 참고시켜 눈 감은 모습·일하는 모습 프레임을 뽑아 애니메이션으로 만들었습니다.</li>
+        <li><strong>무슨 문제?</strong> AI가 텍스트와 버튼 프레임을 한 장의 그림으로 뭉개서 생성해 Unity에서 크기 조절이 불가능했고, <code>Open Pose</code> 미지원으로 정지 원화를 작업 모션으로 바꾸기 어려웠습니다.</li>
+        <li><strong>어떻게 고쳤나?</strong> <strong>굵은 외곽선(Bold Outline)</strong> 프롬프트로 경계가 선명한 시안을 뽑아 클립 스튜디오에서 테두리·배경·버튼 부품으로 슬라이싱해 UGUI로 재조립했고, <code>Creative Reference</code> 파생 표정·동작 프레임에 <code>Cartoon FX</code>를 결합해 생산 연출을 완성했습니다.</li>
       </ul>
     </div>
     <div class="easy-box">
-      <span class="easy-box-title">사례 2. 대기열이 꽉 차거나 저장 데이터가 꼬이던 문제</span>
+      <span class="easy-box-title">사례 2. 후반부 BuildingQueue 포화 병목과 세이브 초기화 잔존 데이터 충돌</span>
       <ul>
-        <li><strong>무슨 문제?</strong> 다음 건물의 대기열이 꽉 차면 곡물이 사라지거나 멈추는 위험이 있었고, 게임 초기화 시 예전 저장 기록이 남아 미션이 꼬였습니다.</li>
-        <li><strong>어떻게 고쳤나?</strong> 대기열이 꽉 차면 바로 돈으로 바꿔주도록 막았고, 초기화 시 잔존 데이터를 지우고 보상 중복 수령 방지 장치를 넣었습니다.</li>
+        <li><strong>무슨 문제?</strong> 앞 공정 강화가 누적되자 다음 건물의 <code>BuildingQueue</code>가 가득 차 운반 알바가 멈추거나 곡물이 유실될 위험이 생겼고, 새 게임 초기화 시 이전 해금·미션 상태가 남는 버그가 있었습니다.</li>
+        <li><strong>어떻게 고쳤나?</strong> 만석 시 일정 횟수 대기·재시도 후 즉시 해당 공정 가치의 재화로 자동 환산해 병목과 증발을 함께 막았으며, 세이브 초기화 검증·미션 중복 보상 차단 플래그·알바 이동 벡터 <code>flipX</code> 보정까지 마감했습니다.</li>
       </ul>
     </div>
   </div>
 </section>
 
-<section class="detail-section-card editorial-body" id="result">
-  <div class="detail-section-header"><h2>결과물 링크 &amp; 회고</h2><span class="detail-section-badge">04 · RESULT &amp; TAKEAWAY</span></div>
+<section class="detail-section-card editorial-body" id="deliverables">
+  <div class="detail-section-header"><h2>결과물</h2><span class="detail-section-badge">05 · DELIVERABLES</span></div>
   <ul>
-    <li><strong>공모전 전체 폴더</strong>: <a href="https://drive.google.com/drive/folders/1rjeZ_7pTQD0LA6gi8YFiXn-aO8zhfR0r?usp=drive_link" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li>
-    <li><strong>기획서 PDF</strong>: <a href="https://drive.google.com/file/d/1HTh0tr88M5W5NuMBjVj4bVfie03aJ72s/view?usp=drive_link" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li>
-    <li><strong>개발 일지 &amp; AI 증빙자료</strong>: <a href="https://drive.google.com/file/d/1teIQwFexBMw1RThzQ0LEyH3dkeSaUohz/view?usp=drive_link" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li>
-    <li><strong>인게임 플레이 영상 (.mp4)</strong>: <a href="https://drive.google.com/file/d/1d7AEnCYodCg1QVBBF5FjoElMdFnXo1Tx/view?usp=drive_link" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li>
-    <li><strong>게임 실행 빌드 (.zip)</strong>: <a href="https://drive.google.com/file/d/1i7GT-XDToGwggMsS2VX0tp0ZpJReJHr-/view?usp=drive_link" target="_blank" rel="noopener noreferrer">원본 자료 보기</a></li>
+    <li><strong>공모전 수상</strong>: <code>GameAIfy AI 기반 게임제작 공모전 2025</code> <strong>AI 기술상</strong> 수상 (2025.09.15, 앵커노드 주최)</li>
+    <li><strong>PC 실행 게임 빌드 (<code>현명한 청년들_게임빌드.zip</code>, 99.3MB)</strong>: <a href="https://drive.google.com/file/d/1i7GT-XDToGwggMsS2VX0tp0ZpJReJHr-/view?usp=drive_link" target="_blank" rel="noopener noreferrer">게임 빌드 다운로드 ↗</a></li>
+    <li><strong>인게임 플레이 영상 (<code>현명한 청년들_플레이 영상.mp4</code>, 145.7MB)</strong>: <a href="https://drive.google.com/file/d/1d7AEnCYodCg1QVBBF5FjoElMdFnXo1Tx/view?usp=drive_link" target="_blank" rel="noopener noreferrer">플레이 영상 보기 ↗</a></li>
+    <li><strong>공식 기획서 PDF (<code>현명한 청년들_기획서.pdf</code>)</strong>: <a href="https://drive.google.com/file/d/1HTh0tr88M5W5NuMBjVj4bVfie03aJ72s/view?usp=drive_link" target="_blank" rel="noopener noreferrer">기획서 보기 ↗</a></li>
+    <li><strong>개발 일지 &amp; AI 한계 극복 증빙 PDF (<code>현명한 청년들_증빙자료.pdf</code>)</strong>: <a href="https://drive.google.com/file/d/1teIQwFexBMw1RThzQ0LEyH3dkeSaUohz/view?usp=drive_link" target="_blank" rel="noopener noreferrer">증빙자료 보기 ↗</a> · <a href="https://drive.google.com/file/d/1hKJnkVEsGxN1v3w64d5fy-Gag632CgYo/view?usp=drive_link" target="_blank" rel="noopener noreferrer">에셋 리스트 보기 ↗</a></li>
+    <li><strong>Google Drive 공모전 제출 전체 폴더</strong>: <a href="https://drive.google.com/drive/folders/1rjeZ_7pTQD0LA6gi8YFiXn-aO8zhfR0r?usp=drive_link" target="_blank" rel="noopener noreferrer">원본 폴더 보기 ↗</a></li>
   </ul>
-  <p><strong>남긴 점</strong>: 이때는 숫자가 바뀔 때마다 화면(UI)을 일일이 수동으로 새로고침해야 해서 번거로웠습니다. 이 불편함 덕분에 다음 프로젝트부터는 값이 바뀌면 화면이 알아서 바뀌는 이벤트 구조를 쓰게 되었습니다.</p>
+</section>
+
+<section class="detail-section-card editorial-body" id="retrospective">
+  <div class="detail-section-header"><h2>회고</h2><span class="detail-section-badge">06 · RETROSPECTIVE</span></div>
+  <div class="easy-box-grid">
+    <div class="easy-box">
+      <span class="easy-box-title">잘된 점 · 배운 점</span>
+      <p>2인 팀의 PM이자 메인 프로그래머로서 기획, <code>ScriptableObject</code> 데이터 설계, 7단계 <code>BuildingQueue</code> 물류 구현, PC 빌드 안정화, 공모전 수상까지 전 주기를 완주했습니다. AI 도구의 한계를 그대로 감수하지 않고 후가공 슬라이싱·파생 프레임 설계로 실제 엔진 부품으로 바꾸는 감각을 익혔습니다.</p>
+    </div>
+    <div class="easy-box">
+      <span class="easy-box-title">아쉬운 점 · 다음 프로젝트에 반영한 것</span>
+      <p>수치가 매 순간 변하는 방치형임에도 반응형 이벤트 구조를 미리 도입하지 못해 데이터 변경 지점마다 UI의 <code>Load</code> 함수를 직접 호출해야 했습니다. 이때 겪은 강한 결합의 불편함 덕분에 3학년 프로젝트에서는 처음부터 C# <code>event</code>와 MVVM 패턴으로 데이터와 UI를 철저히 분리하게 되었습니다.</p>
+    </div>
+  </div>
 </section><footer class="detail-footer-nav"><a class="detail-nav-btn" href="../index.html#projects">프로젝트 목록</a></footer></main></div><div class="floating-theme-fab" id="floatingThemeFab" aria-label="테마 설정">
     <div class="theme-fab-spheres" aria-hidden="true" id="theme-options" inert="">
       <button class="theme-fab-sphere" data-theme-set="light" title="라이트 모드" aria-label="라이트 모드" type="button" tabindex="-1">

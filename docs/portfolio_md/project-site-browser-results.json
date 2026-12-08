@@ -1,0 +1,20 @@
+{
+  "pages": 29,
+  "viewports": [
+    390,
+    1440
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "pageChecks": 116,
+  "failures": [],
+  "errors": [],
+  "tableHover": {
+    "odd": "rgb(37, 47, 64)",
+    "even": "rgb(37, 47, 64)"
+  },
+  "themeAndNavigation": true,
+  "assignmentHubReturns": true
+}

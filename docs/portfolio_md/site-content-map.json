@@ -73,5 +73,8 @@
     "Fifty planned logs are not fifty completed days",
     "Winter metrics are assumed exercise data",
     "Erins Fragments is an event proposal"
-  ]
+  ],
+  "updatedAt": "2026-12-09",
+  "mediaManifest": "docs/portfolio_md/project-media-manifest.json",
+  "latestHandoff": "docs/portfolio_md/03_홈페이지_반영_결과_및_다음_작업.md"
 }
